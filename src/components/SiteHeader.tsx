@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { BrandIcon } from './BrandIcon';
 import { OrderPartners } from './OrderPartners';
+import { BrandIllustration } from './BrandIllustration';
 
 const links = [
   { label: 'Home', href: '/home' },
@@ -86,9 +87,9 @@ export function SiteHeader({ page = 'menu' }: { page?: 'menu' | 'home' | 'story'
           ))}
         </nav>
         <p className="eyebrow">A LITTLE JOY IN EVERY BOWL</p>
-        <img
+        <BrandIllustration
           className="nav-mascot"
-          src="/images/mascot-original.webp"
+          name="mascot-noodles"
           alt="Our noodle-loving mascot"
         />
         <div className="navigation-dialog-bottom">

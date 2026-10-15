@@ -4,6 +4,7 @@ import { TakeoutBand } from '../components/TakeoutBand';
 import { FoodImage } from '../components/FoodImage';
 import { BrandIcon } from '../components/BrandIcon';
 import { categories } from '../data/menu';
+import { BrandIllustration } from '../components/BrandIllustration';
 export function HomePage() {
   return (
     <>
@@ -31,9 +32,10 @@ export function HomePage() {
             alt="Friends sharing a Rollin’ Asia takeout spread"
             eager
           />
-          <img
+          <BrandIllustration
             className="home-mascot"
-            src="/images/mascot-original.webp"
+            name="mascot-noodles"
+            loading="eager"
             alt="Rollin’ Asia’s noodle-loving mascot"
           />
         </section>

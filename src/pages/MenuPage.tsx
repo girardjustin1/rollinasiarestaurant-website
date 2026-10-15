@@ -17,6 +17,7 @@ import { PhotoDialog } from '../components/PhotoDialog';
 import { FoodImage } from '../components/FoodImage';
 import { TakeoutBand } from '../components/TakeoutBand';
 import { SiteFooter } from '../components/SiteFooter';
+import { BrandIllustration } from '../components/BrandIllustration';
 
 export function MenuPage({
   includeConcepts = false,
@@ -88,8 +89,8 @@ export function MenuPage({
                   </a>
                 ))}
               </nav>
-              <img
-                src="/images/brand-04-small.webp"
+              <BrandIllustration
+                name="mascot-dumplings"
                 alt="Our mascot hugging a dumpling"
                 className="sidebar-mascot"
               />
@@ -195,7 +196,10 @@ export function MenuPage({
               </div>
             )}
             <div className="menu-closing">
-              <img src="/images/brand-10-small.webp" alt="Our smiling mascot saying thank you" />
+              <BrandIllustration
+                name="mascot-thank-you"
+                alt="Our smiling mascot saying thank you"
+              />
               <div>
                 <p className="eyebrow">FROM JOY, WITH LOVE</p>
                 <h2>

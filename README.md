@@ -73,6 +73,10 @@ Tests cover actual menu/concept separation, search/reset, image preview, mobile-
 
 All required images are committed. Normal development and builds do not contact the original image CDN. To regenerate the optimized generated assets from the recorded URLs, run `npm run assets:prepare`; existing assets are retained. The original logos and family portrait are already local assets and do not need that command.
 
+Standalone mascot artwork uses real transparent SVGs in `public/illustrations/`, with a single `#C63B16` fill. Use the typed `BrandIllustration` component to place an illustration by name. Storybook’s Brand → Asset library → Mascot shows all 11 on a transparency checkerboard, with additional cream and sage background stories and SVG download links. These SVGs contain paths, not embedded raster images.
+
+To retrace the supplied PNGs, run `npm run assets:vectorize` (defaults to the sibling `brand-illustrations` directory), or pass another folder: `npm run assets:vectorize -- "/path/to/illustrations"`. The command preserves the PNGs, writes the website SVGs and source/validation manifest, and exports matching standalone copies to the input directory’s `svg/` folder. The original noodle mascot is traced from its retained local source as well. Normal builds only use the committed SVGs and do not require the source PNG directory or tracing tool.
+
 ## Build output
 
 `npm run build` produces `dist/`; `npm run build-storybook` produces `storybook-static/`. A future static host should serve `index.html` for `/home`, `/menu`, and `/our-story` (SPA fallback). Deployment is intentionally left for a later step.

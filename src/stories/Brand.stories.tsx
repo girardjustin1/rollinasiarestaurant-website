@@ -2,10 +2,14 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { BrandIcon, iconNames } from '../components/BrandIcon';
 import { FoodImage } from '../components/FoodImage';
 import { menuItems, noodleConcepts } from '../data/menu';
+import { BrandIllustration } from '../components/BrandIllustration';
+import { illustrations } from '../data/illustrations';
 function BrandLibrary({
   mode,
+  surface = 'checkerboard',
 }: {
   mode: 'icons' | 'illustrations' | 'photography' | 'logos' | 'icon-directions';
+  surface?: 'checkerboard' | 'cream' | 'sage';
 }) {
   if (mode === 'logos')
     return (
@@ -65,16 +69,20 @@ function BrandLibrary({
       <div className="library-page">
         <p className="eyebrow">OUR NOODLE-LOVING MASCOT</p>
         <h1>A little character.</h1>
-        <div className="image-library">
-          {[
-            ['brand-01', 'A warm welcome'],
-            ['brand-03', 'Wok star'],
-            ['brand-04', 'Dumpling love'],
-            ['brand-10', 'Thank you'],
-          ].map(([id, title]) => (
-            <figure key={id}>
-              <FoodImage image={id} alt={title} />
-              <figcaption>{title}</figcaption>
+        <p>
+          Transparent vector paths. One exact ink color: #C63B16. Choose any SVG to use it at any
+          size.
+        </p>
+        <div className="image-library illustration-library">
+          {illustrations.map((illustration) => (
+            <figure key={illustration.id}>
+              <div className={`illustration-preview illustration-preview--${surface}`}>
+                <BrandIllustration name={illustration.id} alt={illustration.title} />
+              </div>
+              <figcaption>{illustration.title}</figcaption>
+              <a className="text-link" href={illustration.file} download>
+                Download SVG ↓
+              </a>
             </figure>
           ))}
         </div>
@@ -121,4 +129,6 @@ export const Logos: Story = { args: { mode: 'logos' } };
 export const Icons: Story = { args: { mode: 'icons' } };
 export const OriginalIconDirections: Story = { args: { mode: 'icon-directions' } };
 export const Mascot: Story = { args: { mode: 'illustrations' } };
+export const MascotOnCream: Story = { args: { mode: 'illustrations', surface: 'cream' } };
+export const MascotOnSage: Story = { args: { mode: 'illustrations', surface: 'sage' } };
 export const Photography: Story = { args: { mode: 'photography' } };

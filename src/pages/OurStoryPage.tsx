@@ -2,6 +2,7 @@ import { SiteHeader } from '../components/SiteHeader';
 import { SiteFooter } from '../components/SiteFooter';
 import { TakeoutBand } from '../components/TakeoutBand';
 import { FoodImage } from '../components/FoodImage';
+import { BrandIllustration } from '../components/BrandIllustration';
 export function OurStoryPage() {
   return (
     <>
@@ -51,7 +52,7 @@ export function OurStoryPage() {
               then bringing them together to enjoy it.
             </p>
           </div>
-          <img src="/images/brand-03.webp" alt="Our mascot cooking at a wok" />
+          <BrandIllustration name="mascot-wok" alt="Our mascot cooking at a wok" />
         </section>
         <section className="story-chapter story-chapter--second">
           <div className="chapter-number">02 / A NEW CHAPTER</div>

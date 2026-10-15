@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
+import { readFile, mkdir, access } from 'node:fs/promises';
 import sharp from 'sharp';
 
 // Rebuild the optimized, local-only image library from recorded source URLs.
@@ -38,7 +38,3 @@ async function worker() {
   }
 }
 await Promise.all(Array.from({ length: 4 }, worker));
-await writeFile(
-  new URL('../assets/README.md', import.meta.url),
-  `# Asset provenance\n\nThe source manifest records the approved Rollin’ Asia concept imagery generated in the earlier Higgsfield exploration. Optimized WebP copies are committed under public/images; the app never requires the source CDN. These are illustrative mockups, not photographs of the final dishes.\n\nEnglish and Chinese SVG logos are the supplied originals. Joy’s family portrait is the supplied, unaltered photograph (resized and encoded as WebP). The original mascot is retained as a separate brand asset. The functional SVG icon family in src/components/BrandIcon.tsx is drawn for this website, following the rounded line style of the earlier icon sheets.\n`,
-);

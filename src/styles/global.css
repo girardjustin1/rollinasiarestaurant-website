@@ -301,7 +301,6 @@
     max-height: 145px;
     object-fit: contain;
     margin: 24px auto;
-    mix-blend-mode: multiply;
   }
   .navigation-dialog-bottom {
     max-width: 410px;
@@ -532,7 +531,6 @@
     max-height: 195px;
     object-fit: contain;
     margin: 35px auto 15px;
-    mix-blend-mode: multiply;
   }
   .sidebar-tagline {
     font-family: var(--serif);
@@ -833,7 +831,6 @@
     width: 155px;
     height: 155px;
     object-fit: contain;
-    mix-blend-mode: multiply;
   }
   .menu-closing h2 {
     font-size: 36px;
@@ -1158,8 +1155,7 @@
     object-fit: contain;
     position: absolute;
     bottom: 5px;
-    left: calc(48% - 95px);
-    mix-blend-mode: multiply;
+    left: calc(48% - 175px);
     transform: rotate(-10deg);
   }
   .brand-marquee {
@@ -1283,7 +1279,6 @@
   }
   .story-chapter > img {
     width: 100%;
-    mix-blend-mode: multiply;
   }
   .story-chapter--second {
     background: #e8e5c8;
@@ -1340,6 +1335,40 @@
   .image-library figcaption {
     margin-top: 10px;
     font-size: 12px;
+  }
+  .illustration-preview {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    padding: 14px;
+    border: 1px solid var(--line);
+    background-color: var(--cream);
+  }
+  .illustration-preview--checkerboard {
+    background-color: var(--white);
+    background-image:
+      linear-gradient(45deg, #e2e7e3 25%, transparent 25%),
+      linear-gradient(-45deg, #e2e7e3 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #e2e7e3 75%),
+      linear-gradient(-45deg, transparent 75%, #e2e7e3 75%);
+    background-size: 24px 24px;
+    background-position:
+      0 0,
+      0 12px,
+      12px -12px,
+      -12px 0;
+  }
+  .illustration-preview--sage {
+    background-color: #e8e5c8;
+  }
+  .illustration-preview > img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: none;
+  }
+  .illustration-library .text-link {
+    margin-top: 10px;
   }
   .token-swatches {
     display: grid;
