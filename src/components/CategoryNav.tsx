@@ -5,9 +5,11 @@ import { BrandIcon } from './BrandIcon';
 export function CategoryNav({
   active = 'noodles',
   onSelect,
+  motion = 'auto',
 }: {
   active?: CategoryId;
   onSelect?: (id: CategoryId) => void;
+  motion?: 'auto' | 'off';
 }) {
   const track = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -28,7 +30,7 @@ export function CategoryNav({
         <span className="status-dot" /> MADE FOR TAKEOUT{' '}
         <span className="service-note-divider">/</span> GOOD ANYWHERE
       </div>
-      <nav className="category-nav" aria-label="Menu categories">
+      <nav className="category-nav" aria-label="Menu categories" data-motion={motion}>
         <button
           className="category-arrow icon-button"
           aria-label="Previous categories"
@@ -50,7 +52,7 @@ export function CategoryNav({
                 }
               }}
             >
-              <BrandIcon name={category.id} />
+              <BrandIcon name={category.id} className="category-icon" />
               <span>{category.shortName}</span>
               <span className="category-dot" />
             </a>

@@ -29,11 +29,11 @@ function InteractiveMenuItem() {
     </div>
   );
 }
-function InteractiveCategoryNav() {
+function InteractiveCategoryNav({ motion = 'auto' }: { motion?: 'auto' | 'off' }) {
   const [active, setActive] = useState<
     'noodles' | 'dumplings' | 'rice-bowls' | 'crispy-favorites' | 'frozen-packs'
   >('noodles');
-  return <CategoryNav active={active} onSelect={setActive} />;
+  return <CategoryNav active={active} onSelect={setActive} motion={motion} />;
 }
 export const Header: Story = { render: () => <SiteHeader /> };
 export const MobileHeader: Story = {
@@ -41,6 +41,13 @@ export const MobileHeader: Story = {
   globals: { viewport: { value: 'mobile', isRotated: false } },
 };
 export const Categories: Story = { render: () => <InteractiveCategoryNav /> };
+export const CategoriesReducedMotion: Story = {
+  render: () => <InteractiveCategoryNav motion="off" />,
+};
+export const CategoriesMobile: Story = {
+  render: () => <InteractiveCategoryNav />,
+  globals: { viewport: { value: 'mobile', isRotated: false } },
+};
 export const Hero: Story = { render: () => <MenuHero /> };
 export const HeroMobile: Story = {
   render: () => <MenuHero />,

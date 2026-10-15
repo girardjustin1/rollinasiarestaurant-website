@@ -1,0 +1,280 @@
+@layer components {
+  .category-link {
+    transition:
+      background-color 160ms ease,
+      color 160ms ease;
+  }
+  .category-icon {
+    overflow: visible;
+    pointer-events: none;
+  }
+  .category-icon > g,
+  .category-icon-snowflake,
+  .category-icon-rice-steam {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+
+/* One short gesture per entry. Removing hover/focus resets the next play.
+   System reduced motion skips all icon choreography, including preview stories. */
+@media (prefers-reduced-motion: no-preference) {
+  @layer components {
+    .category-nav[data-motion='auto']
+      .category-link:is(:hover, :focus-visible)
+      .category-icon-noodles {
+      animation: noodle-lift 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .category-nav[data-motion='auto']
+      .category-link:is(:hover, :focus-visible)
+      .category-icon-bowl {
+      animation: noodle-bowl-rock 900ms ease-in-out both;
+    }
+    .category-nav[data-motion='auto']
+      .category-link:is(:hover, :focus-visible)
+      .category-icon-steam {
+      animation: noodle-steam 1100ms ease-out both;
+    }
+    .category-nav[data-motion='auto']
+      .category-link:is(:hover, :focus-visible)
+      .category-icon-dumpling {
+      animation: dumpling-hop 880ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .category-nav[data-motion='auto']
+      .category-link:is(:hover, :focus-visible)
+      .category-icon-sparkles {
+      animation: dumpling-sparkles 880ms ease-out both;
+    }
+    .category-nav[data-motion='auto']
+      .category-link:is(:hover, :focus-visible)
+      .category-icon-rice {
+      animation: rice-pop 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .category-nav[data-motion='auto']
+      .category-link:is(:hover, :focus-visible)
+      .category-icon-rice-bowl {
+      animation: rice-bowl-settle 900ms ease-in-out both;
+    }
+    .category-nav[data-motion='auto']
+      .category-link:is(:hover, :focus-visible)
+      .category-icon-rice-steam {
+      animation: rice-steam 1000ms ease-out both;
+    }
+    .category-nav[data-motion='auto']
+      .category-link:is(:hover, :focus-visible)
+      .category-icon-chicken {
+      animation: crispy-wiggle 900ms ease-in-out both;
+    }
+    .category-nav[data-motion='auto']
+      .category-link:is(:hover, :focus-visible)
+      .category-icon-crumbs {
+      animation: crispy-crumbs 900ms ease-out both;
+    }
+    .category-nav[data-motion='auto']
+      .category-link:is(:hover, :focus-visible)
+      .category-icon-pack {
+      animation: freezer-tilt 1000ms ease-in-out both;
+    }
+    .category-nav[data-motion='auto']
+      .category-link:is(:hover, :focus-visible)
+      .category-icon-snowflake {
+      animation: frosty-shimmer 1000ms ease-in-out both;
+    }
+    .category-nav[data-motion='auto']
+      .category-link:is(:hover, :focus-visible)
+      .category-icon-frost {
+      animation: frost-twinkle 1000ms ease-out both;
+    }
+  }
+}
+
+@keyframes noodle-lift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  32% {
+    transform: translateY(-4px) rotate(-4deg);
+  }
+  65% {
+    transform: translateY(-1px) rotate(2deg);
+  }
+}
+@keyframes noodle-bowl-rock {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  35% {
+    transform: rotate(3deg);
+  }
+  65% {
+    transform: rotate(-2deg);
+  }
+}
+@keyframes noodle-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(3px) scaleX(0.8);
+  }
+  28% {
+    opacity: 0.9;
+  }
+  65% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-7px) scaleX(1.1);
+  }
+}
+@keyframes dumpling-hop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1) rotate(0);
+  }
+  15% {
+    transform: translateY(1px) scale(1.08, 0.9);
+  }
+  40% {
+    transform: translateY(-7px) scale(0.97, 1.04) rotate(-7deg);
+  }
+  68% {
+    transform: translateY(1px) scale(1.06, 0.94) rotate(3deg);
+  }
+  85% {
+    transform: translateY(-1px) scale(1, 1);
+  }
+}
+@keyframes dumpling-sparkles {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  38% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.1);
+  }
+  75% {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.9);
+  }
+}
+@keyframes rice-pop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  25% {
+    transform: translateY(1px) scale(1.04, 0.95);
+  }
+  45% {
+    transform: translateY(-4px) scale(1.04);
+  }
+  70% {
+    transform: translateY(1px) scale(0.98, 1);
+  }
+}
+@keyframes rice-bowl-settle {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  45% {
+    transform: translateY(1px) rotate(-3deg);
+  }
+  75% {
+    transform: translateY(0) rotate(2deg);
+  }
+}
+@keyframes rice-steam {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  51% {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+}
+@keyframes crispy-wiggle {
+  0%,
+  100% {
+    transform: rotate(0) scale(1);
+  }
+  20% {
+    transform: rotate(-11deg) scale(1.05);
+  }
+  40% {
+    transform: rotate(10deg) scale(1.08);
+  }
+  60% {
+    transform: rotate(-7deg) scale(1.05);
+  }
+  80% {
+    transform: rotate(3deg) scale(1.02);
+  }
+}
+@keyframes crispy-crumbs {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.1);
+  }
+  75% {
+    opacity: 0;
+    transform: translateY(-5px) scale(1.25);
+  }
+}
+@keyframes freezer-tilt {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  30% {
+    transform: rotate(-4deg);
+  }
+  65% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes frosty-shimmer {
+  0%,
+  100% {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+  35% {
+    opacity: 0.6;
+    transform: rotate(-25deg) scale(0.85);
+  }
+  65% {
+    opacity: 1;
+    transform: rotate(25deg) scale(1.15);
+  }
+}
+@keyframes frost-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  70% {
+    opacity: 0.3;
+    transform: scale(0.9);
+  }
+}

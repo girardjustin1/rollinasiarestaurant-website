@@ -27,32 +27,62 @@ export type IconName = (typeof iconNames)[number];
 const paths: Record<IconName, React.ReactNode> = {
   noodles: (
     <>
-      <path d="M6 24h36c-2 12-8 17-18 17S8 36 6 24Z" />
-      <path d="M18 24V9q0-4 3-4t3 4v15m5 0V9q0-4 3-4t3 4v8M12 18h28M15 44h18" />
+      <g className="category-icon-bowl">
+        <path d="M6 24h36c-2 12-8 17-18 17S8 36 6 24ZM15 44h18" />
+      </g>
+      <g className="category-icon-noodles">
+        <path d="M18 24V9q0-4 3-4t3 4v15m5 0V9q0-4 3-4t3 4v8M12 18h28" />
+      </g>
+      <g className="category-icon-steam" opacity="0" strokeWidth="1.6">
+        <path d="M9 20c-4-4 3-6 0-10M41 16c-4-4 3-6 0-10" />
+      </g>
     </>
   ),
   dumplings: (
     <>
-      <path d="M5 30C9 10 39 10 43 30c-5 12-33 12-38 0Z" />
-      <path d="m8 26 5 3 2-9 6 7 3-10 4 10 6-7 1 9 5-3M5 30c10 7 28 7 38 0" />
+      <g className="category-icon-dumpling">
+        <path d="M5 30C9 10 39 10 43 30c-5 12-33 12-38 0Z" />
+        <path d="m8 26 5 3 2-9 6 7 3-10 4 10 6-7 1 9 5-3M5 30c10 7 28 7 38 0" />
+      </g>
+      <g className="category-icon-sparkles" opacity="0" strokeWidth="1.5">
+        <path d="M6 13V7m-3 3h6M41 11V5m-3 3h6" />
+      </g>
     </>
   ),
   'rice-bowls': (
     <>
-      <path d="M7 25h34c-1 11-8 17-17 17S8 36 7 25Zm4 0c0-16 26-16 26 0M19 44h10" />
-      <path d="m17 17 2 3m6-6 1 4m5 1-1 2M20 7V3m8 5 2-4" />
+      <g className="category-icon-rice-bowl">
+        <path d="M7 25h34c-1 11-8 17-17 17S8 36 7 25ZM19 44h10" />
+      </g>
+      <g className="category-icon-rice">
+        <path d="M11 25c0-16 26-16 26 0m-20-8 2 3m6-6 1 4m5 1-1 2" />
+      </g>
+      <path className="category-icon-rice-steam" d="M20 7V3m8 5 2-4" />
     </>
   ),
   'crispy-favorites': (
     <>
-      <path d="M13 12c7-8 25-3 26 7s-11 19-21 17S4 22 13 12Z" />
-      <path d="m15 17 2-2m9 0 2 1m3 8-2 2m-11 2-2-1M11 34l-5 5m0 0c-5-2-5 5-1 5 1 4 7 2 5-1l5-6" />
+      <g className="category-icon-chicken">
+        <path d="M13 12c7-8 25-3 26 7s-11 19-21 17S4 22 13 12Z" />
+        <path d="m15 17 2-2m9 0 2 1m3 8-2 2m-11 2-2-1M11 34l-5 5m0 0c-5-2-5 5-1 5 1 4 7 2 5-1l5-6" />
+      </g>
+      <g className="category-icon-crumbs" opacity="0" strokeWidth="1.6">
+        <path d="m5 12 2-2m34 24 2 1m-6 6 2-1" />
+      </g>
     </>
   ),
   'frozen-packs': (
     <>
-      <path d="M11 8h26v35H11zM11 13h26M17 4v4m14-4v4" />
-      <path d="M24 20v16m-7-12 14 8m0-8-14 8m7-12-3 3m3-3 3 3m-10 1 1 4m-1-4 4-1m10 1-4-1m4 1-1 4m-6 8-3-3m3 3 3-3" />
+      <g className="category-icon-pack">
+        <path d="M11 8h26v35H11zM11 13h26M17 4v4m14-4v4" />
+        <path
+          className="category-icon-snowflake"
+          d="M24 20v16m-7-12 14 8m0-8-14 8m7-12-3 3m3-3 3 3m-10 1 1 4m-1-4 4-1m10 1-4-1m4 1-1 4m-6 8-3-3m3 3 3-3"
+        />
+      </g>
+      <g className="category-icon-frost" opacity="0" strokeWidth="1.5">
+        <path d="M4 23v-6m-3 3h6M43 18v-6m-3 3h6" />
+      </g>
     </>
   ),
   leaf: (
