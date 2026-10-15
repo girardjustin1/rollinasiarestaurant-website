@@ -1,1 +1,78 @@
-# rollinasiarestaurant-website
+# Rollin’ Asia — website & Storybook
+
+A local React + TypeScript website and Storybook workshop, beginning with the menu. The visual system combines cream, the supplied orange-red logos, oxblood, expressive serif headings, rounded line icons, the noodle mascot, and the earlier branded takeout imagery.
+
+## Run locally
+
+Use Node 22.12+ (Node 24 LTS recommended; also verified with the installed Node 25.8). From this repository:
+
+```sh
+npm ci
+npm run dev
+```
+
+Website: **http://127.0.0.1:5180/menu**. In a second terminal:
+
+```sh
+npm run storybook
+```
+
+Storybook: **http://127.0.0.1:6006/?path=/story/pages-menu--desktop**.
+
+Both servers bind only to your computer. The dev port is fixed so Storybook’s website shortcut remains reliable. If either port is already occupied, stop the previous instance before restarting it. No cloud website or Storybook publication is configured.
+
+## Pages and stories
+
+- `/` and `/menu`: the full menu, organized into Noodles, Dumplings, Rice Bowls, Crispy Favorites, and Frozen Packs. Search, desktop quick access, mobile category scrolling/select, native image dialogs, and the dietary accordion work.
+- `/home`: a home-page composition using the same components, food library, and family story.
+- `/our-story`: Joy’s story and the supplied original family photograph.
+- Storybook contains page previews at desktop, tablet, 390px, and 320px; search/empty states; an optional five-noodle-concept menu; component examples; brand logos; SVG icons; the three original icon directions; mascot illustrations; and the local photography library.
+
+The reference screenshots inform layout, proportions, sticky navigation, rules, and the footer. The code, icons, brand assets, and restaurant content are specific to Rollin’ Asia. Délice’s dishes, pricing, reservations, gift cards, and contact details are not included.
+
+## Where to edit
+
+| File                    | Purpose                                                                                                      |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `src/data/menu.ts`      | Listed dishes, categories, descriptions, image selections, and separate noodle concepts                      |
+| `src/data/business.ts`  | Confirmed contact details, partner URLs, and daily Eastern Time hours                                        |
+| `src/components/`       | Reusable header, category strip, hero, menu cards, dietary guide, image dialog, delivery band, hours, footer |
+| `src/pages/`            | Customer-facing page compositions                                                                            |
+| `src/stories/`          | Storybook page, component, and brand-library stories                                                         |
+| `src/styles/global.css` | Named brand tokens, component styles, responsive rules, reduced-motion support                               |
+| `.storybook/`           | Local Storybook configuration, theme, and viewport presets                                                   |
+| `assets/sources.json`   | Provenance and source URLs for the generated food/brand imagery                                              |
+| `public/images/`        | Committed optimized WebP assets, served locally                                                              |
+| `public/brand/`         | Supplied original English/Chinese SVG logos and custom favicon                                               |
+
+## Content status
+
+The 11 listed dishes reflect the supplied menu, including the confirmed chicken katsu and frozen dumpling packs. Shaanxi mixed noodles remains a working name; descriptions are draft copy rather than verified recipes.
+
+The five additional noodle ideas live in `noodleConcepts` and appear only in the clearly labeled **With Noodle Concepts** story. They are excluded from the default website menu.
+
+Food images are illustrative generated mockups, not photographs of final restaurant dishes. Joy’s family photograph is the supplied original, resized and encoded for the web. The original image sheets remain in Storybook for review; production icons are scalable SVGs drawn to follow the approved rounded line style. See `assets/README.md`.
+
+Prices, precise ingredients, allergen assignments, contact details, actual hours, and delivery listing URLs need confirmation. The dietary guide is a legend, not a dish filter or a safety certification. No health or “free from” claims are made. The sample-hours story is labeled and separate from the website, which displays “To be confirmed.” Hours use US AM/PM formatting in the sample and `America/New_York` for the current weekday, respecting Eastern daylight saving time.
+
+This is a **display-only website**. DoorDash and Uber Eats will handle ordering/payment through external links. Until listing URLs are supplied, those buttons are visibly inactive; there is no cart, checkout, payment integration, or internal ordering flow.
+
+## Checks
+
+```sh
+npm run typecheck
+npm test
+npm run build
+npm run build-storybook
+npm run format:check
+```
+
+Tests cover actual menu/concept separation, search/reset, image preview, mobile-navigation interaction, pending/external partner links, and Eastern weekday/hour navigation. Storybook includes the accessibility addon. Responsive browser checks cover the menu and shared components; an automated accessibility scan complements manual review and does not certify the entire site.
+
+## Images
+
+All required images are committed. Normal development and builds do not contact the original image CDN. To regenerate the optimized generated assets from the recorded URLs, run `npm run assets:prepare`; existing assets are retained. The original logos and family portrait are already local assets and do not need that command.
+
+## Build output
+
+`npm run build` produces `dist/`; `npm run build-storybook` produces `storybook-static/`. A future static host should serve `index.html` for `/home`, `/menu`, and `/our-story` (SPA fallback). Deployment is intentionally left for a later step.

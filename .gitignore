@@ -1,0 +1,12 @@
+node_modules/
+dist/
+storybook-static/
+.cache/
+.DS_Store
+*.local
+.env
+.env.*
+!.env.example
+coverage/
+artifacts/
+storybook*.log

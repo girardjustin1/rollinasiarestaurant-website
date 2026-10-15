@@ -1,0 +1,84 @@
+import type { MenuItem, categories } from '../data/menu';
+import { BrandIcon } from './BrandIcon';
+import { FoodImage } from './FoodImage';
+export function MenuItemCard({
+  item,
+  featured = false,
+  onView,
+}: {
+  item: MenuItem;
+  featured?: boolean;
+  onView: (item: MenuItem) => void;
+}) {
+  return (
+    <article className={`menu-item ${featured ? 'menu-item--featured' : ''}`}>
+      <button
+        className="menu-item-photo"
+        onClick={() => onView(item)}
+        aria-label={`View ${item.name} image`}
+      >
+        <FoodImage
+          image={item.image}
+          alt={`${item.name} in Rollin’ Asia takeout packaging`}
+          sizes={featured ? '(max-width: 700px) 100vw, 35vw' : '(max-width: 700px) 120px, 180px'}
+        />
+        <span className="photo-open" aria-hidden="true">
+          ↗
+        </span>
+      </button>
+      <div className="menu-item-copy">
+        {(item.note || item.concept) && (
+          <p className="item-note">{item.concept ? 'EXPLORATION · CONCEPT DISH' : item.note}</p>
+        )}
+        <h3>{item.name}</h3>
+        <p>{item.description}</p>
+        <button className="text-link" onClick={() => onView(item)}>
+          Take a closer look <BrandIcon name="arrow" />
+        </button>
+      </div>
+    </article>
+  );
+}
+export function MenuSection({
+  category,
+  items,
+  onView,
+}: {
+  category: (typeof categories)[number];
+  items: MenuItem[];
+  onView: (item: MenuItem) => void;
+}) {
+  return (
+    <section
+      id={category.id}
+      className={`menu-section ${category.id === 'noodles' ? 'menu-section--noodles' : ''}`}
+      aria-labelledby={`${category.id}-title`}
+    >
+      <div className="section-heading">
+        <div>
+          <p className="eyebrow">
+            {category.id === 'noodles' ? 'THE MAIN EVENT' : 'A LITTLE MORE COMFORT'}
+          </p>
+          <h2 id={`${category.id}-title`}>{category.name}</h2>
+        </div>
+        <span
+          className="section-count"
+          aria-label={`${items.length} ${items.length === 1 ? 'dish' : 'dishes'}`}
+        >
+          {String(items.length).padStart(2, '0')}
+        </span>
+      </div>
+      <p className="section-intro">{category.intro}</p>
+      <div className={category.id === 'noodles' ? 'noodle-grid' : 'menu-list'}>
+        {items.map((item) => (
+          <MenuItemCard
+            key={item.id}
+            item={item}
+            featured={category.id === 'noodles'}
+            onView={onView}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
