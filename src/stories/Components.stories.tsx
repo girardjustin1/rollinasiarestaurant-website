@@ -42,6 +42,14 @@ export const MobileHeader: Story = {
 };
 export const Categories: Story = { render: () => <InteractiveCategoryNav /> };
 export const Hero: Story = { render: () => <MenuHero /> };
+export const HeroMobile: Story = {
+  render: () => <MenuHero />,
+  globals: { viewport: { value: 'mobile', isRotated: false } },
+};
+export const HeroSmallMobile: Story = {
+  render: () => <MenuHero />,
+  globals: { viewport: { value: 'smallMobile', isRotated: false } },
+};
 export const FoodCard: Story = { render: () => <InteractiveMenuItem /> };
 export const DietaryCollapsed: Story = { render: () => <DietaryGuide /> };
 export const DietaryExpanded: Story = { render: () => <DietaryGuide defaultOpen /> };
