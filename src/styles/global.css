@@ -1,4 +1,4 @@
-@layer reset, base, components, responsive;
+@layer reset, base, components, responsive, controls;
 @import './category-motion.css';
 @import './menu-hero.css';
 @import './catering.css';
@@ -12,6 +12,7 @@
 @import './scroll-action-bar.css';
 @import './opening-announcement.css';
 @import './localization.css';
+@import './controls.css';
 @layer reset {
   *,
   *::before,

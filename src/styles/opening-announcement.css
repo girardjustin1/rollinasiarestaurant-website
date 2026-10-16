@@ -160,7 +160,7 @@
       flex-direction: column;
       gap: 6px;
       padding: 6px;
-      border-radius: 28px;
+      border-radius: 0;
     }
     .opening-dialog .newsletter-field input {
       padding: 10px 14px;

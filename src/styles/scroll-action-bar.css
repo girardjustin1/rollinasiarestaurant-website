@@ -38,32 +38,6 @@
   .scroll-action-bar a + a {
     border-left: 1px solid var(--brand-red);
   }
-  .scroll-action-bar a::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    background: var(--brand-red);
-    transform: translateY(101%);
-  }
-  .scroll-action-bar a:focus-visible {
-    color: var(--cream);
-    outline: 3px solid var(--oxblood);
-    outline-offset: -5px;
-  }
-  .scroll-action-bar a:focus-visible::before {
-    transform: translateY(0);
-  }
-}
-@media (hover: hover) and (pointer: fine) {
-  @layer components {
-    .scroll-action-bar a:hover {
-      color: var(--cream);
-    }
-    .scroll-action-bar a:hover::before {
-      transform: translateY(0);
-    }
-  }
 }
 @media (prefers-reduced-motion: no-preference) {
   @layer components {
@@ -78,12 +52,6 @@
     }
     .scroll-action-bar[data-motion='auto'][data-visible='true'] {
       transition-delay: 0s;
-    }
-    .scroll-action-bar[data-motion='auto'] a {
-      transition: color 240ms ease;
-    }
-    .scroll-action-bar[data-motion='auto'] a::before {
-      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
     }
   }
 }
