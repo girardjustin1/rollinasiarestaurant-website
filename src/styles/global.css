@@ -12,6 +12,7 @@
 @import './scroll-action-bar.css';
 @import './opening-announcement.css';
 @import './localization.css';
+@import './analytics-consent.css';
 @import './controls.css';
 @layer reset {
   *,

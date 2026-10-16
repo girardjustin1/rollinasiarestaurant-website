@@ -6,6 +6,7 @@ import { NoodleRibbon } from './MenuHero';
 import { InstagramLink } from './InstagramLink';
 import { siteLinks } from '../data/navigation';
 import { NewsletterBand, type NewsletterSubscribe } from './NewsletterBand';
+import { AnalyticsPreferencesButton } from './AnalyticsConsent';
 export function SiteFooter({
   details = business,
   motion = 'auto',
@@ -69,6 +70,7 @@ export function SiteFooter({
             <span>
               © {new Date().getFullYear()} {t(' Rollin’ Asia')}
             </span>
+            <AnalyticsPreferencesButton />
             <a href="#main-content">
               {t('Back to top')} <BrandIcon name="arrow-up" className="ui-icon" />
             </a>

@@ -106,6 +106,24 @@ describe('The opening newsletter popup', () => {
     expect(screen.getByRole('dialog', { name: 'Good things are rollin’.' })).toBeInTheDocument();
   });
 
+  it('waits for an analytics choice before showing the newsletter popup', () => {
+    const view = render(
+      <>
+        <section data-analytics-consent-open="true" />
+        <OpeningAnnouncement key="notice" />
+      </>,
+    );
+    act(() => vi.advanceTimersByTime(openingNotice.delayMs));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    view.rerender(
+      <>
+        <OpeningAnnouncement key="notice" />
+      </>,
+    );
+    act(() => vi.advanceTimersByTime(1000));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+  });
+
   it('updates the modal countdown and changes to a welcome at midnight Eastern', () => {
     vi.setSystemTime(new Date('2026-11-03T04:59:58Z'));
     preview();

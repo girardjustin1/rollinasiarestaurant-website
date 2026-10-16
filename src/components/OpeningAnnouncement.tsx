@@ -60,7 +60,10 @@ export function OpeningAnnouncement({
       const typing = document.activeElement?.matches(
         'input, textarea, select, [contenteditable]:not([contenteditable="false"])',
       );
-      if (document.querySelector('dialog[open]') || (!preview && typing)) {
+      if (
+        document.querySelector('dialog[open]') ||
+        (!preview && (typing || document.querySelector('[data-analytics-consent-open="true"]')))
+      ) {
         wait = 1000;
         schedule();
         return;
