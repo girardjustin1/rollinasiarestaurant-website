@@ -1,6 +1,7 @@
 import type { MenuItem, categories } from '../data/menu';
 import { BrandIcon } from './BrandIcon';
 import { FoodImage } from './FoodImage';
+import { HeatIndicator } from './HeatIndicator';
 export function MenuItemCard({
   item,
   featured = false,
@@ -32,6 +33,14 @@ export function MenuItemCard({
         )}
         <h3>{item.name}</h3>
         <p>{item.description}</p>
+        {item.heatIdea && (
+          <HeatIndicator
+            level={item.heatIdea.level}
+            reaction={item.heatIdea.reaction}
+            dish={item.name}
+            suggested
+          />
+        )}
         <button className="text-link" onClick={() => onView(item)}>
           Take a closer look <BrandIcon name="arrow" />
         </button>

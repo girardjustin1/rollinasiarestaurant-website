@@ -1,0 +1,403 @@
+@layer components {
+  .heat-indicator {
+    --heat-color: #c63b16;
+    position: relative;
+    width: 100%;
+    color: var(--heat-color);
+  }
+  .heat-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 5px 12px 5px 7px;
+    border: 1px solid #c63b164d;
+    border-radius: 12px;
+    background: var(--cream);
+    text-align: left;
+    color: var(--heat-color);
+    touch-action: manipulation;
+  }
+  .heat-trigger:hover {
+    border-color: var(--heat-color);
+    background: var(--white);
+  }
+  .heat-trigger:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  .dietary-guide .heat-trigger:focus-visible {
+    outline-color: var(--cream);
+  }
+  .heat-art {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    min-height: 32px;
+    pointer-events: none;
+  }
+  .heat-art > img {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+  .heat-art > img + img {
+    margin-left: -9px;
+  }
+  .heat-pepper {
+    --pepper-sway: 1;
+    --pepper-delay: 0ms;
+    transform-origin: 65% 85%;
+  }
+  .heat-pepper--2 {
+    --pepper-sway: -1;
+    --pepper-delay: 80ms;
+  }
+  .heat-pepper--3 {
+    --pepper-delay: 160ms;
+  }
+  .heat-art--extra-hot {
+    width: 68px;
+    height: 50px;
+  }
+  .heat-art--extra-hot > svg {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 68px;
+    height: 68px;
+    overflow: visible;
+  }
+  .heat-art--extra-hot .heat-pepper,
+  .heat-flame {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+  }
+  .heat-pop {
+    position: absolute;
+    top: -8px;
+    left: 1px;
+    font-size: 12px;
+    line-height: 1;
+    opacity: 0;
+  }
+  .heat-pop--two {
+    top: 2px;
+    left: auto;
+    right: -5px;
+    font-size: 9px;
+  }
+  .heat-label {
+    display: grid;
+    min-width: 0;
+    gap: 2px;
+    line-height: 1.15;
+  }
+  .heat-label small {
+    font-size: 8px;
+    letter-spacing: 0.06em;
+    font-weight: 550;
+    text-transform: uppercase;
+  }
+  .heat-label strong {
+    font-size: 11px;
+    font-weight: 650;
+  }
+  .heat-reaction {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 8px);
+    z-index: 8;
+    display: grid;
+    gap: 7px;
+    width: max-content;
+    max-width: min(245px, 100%);
+    padding: 12px 14px;
+    border: 1px solid var(--heat-color);
+    border-radius: 0 14px 14px;
+    background: var(--cream);
+    color: var(--oxblood);
+    box-shadow: 0 5px 0 #77262212;
+    font-size: 12px;
+    line-height: 1.45;
+    visibility: hidden;
+  }
+  /* The invisible bridge keeps the bubble reachable while moving the pointer. */
+  .heat-reaction::before {
+    position: absolute;
+    content: '';
+    inset: -9px 0 auto;
+    height: 9px;
+  }
+  .heat-reaction small {
+    font-size: 10px;
+    line-height: 1.4;
+    opacity: 0.8;
+  }
+  .heat-indicator:not([data-dismissed='true']):is(
+      :has(.heat-trigger:is(:hover, :focus-visible)),
+      :has(.heat-reaction:hover),
+      [data-tapped='true']
+    )
+    .heat-reaction {
+    visibility: visible;
+  }
+  .menu-item-copy > .heat-indicator {
+    margin-top: 15px;
+  }
+  .spice-key {
+    margin-top: 25px;
+    padding-top: 22px;
+    border-top: 1px solid #a76255;
+  }
+  .spice-key-heading {
+    font-family: var(--serif);
+    font-size: 30px;
+    line-height: 1.1;
+  }
+  .spice-key-hint {
+    margin-top: 9px;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  .spice-key-options {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .spice-key-options .heat-trigger {
+    width: 100%;
+    min-height: 66px;
+  }
+  .heat-gallery {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 65px 6% 120px;
+  }
+  .heat-gallery h1 {
+    max-width: 700px;
+    font-size: clamp(48px, 7vw, 86px);
+    margin: 14px 0 24px;
+    color: var(--red-ink);
+  }
+  .heat-gallery-intro {
+    max-width: 500px;
+    font-size: 15px;
+  }
+  .heat-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 42px;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+  .heat-gallery-card {
+    padding: 28px;
+    min-width: 0;
+    border-bottom: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+  }
+  .heat-gallery-card h2 {
+    font-size: 29px;
+    margin: 10px 0 20px;
+  }
+  .heat-gallery-card > p {
+    font-size: 12px;
+  }
+  .heat-gallery-card .heat-trigger {
+    min-height: 72px;
+    padding-inline: 16px;
+    gap: 16px;
+  }
+  .heat-gallery-card .heat-label strong {
+    font-size: 14px;
+  }
+  .heat-gallery-note {
+    max-width: 580px;
+    margin-top: 26px;
+    font-size: 12px;
+  }
+}
+
+/* Brief gestures only: hover/focus runs once, and each tap replays.
+   CSS owns motion so a live system-preference change stops it immediately. */
+@media (prefers-reduced-motion: no-preference) {
+  @layer components {
+    .heat-indicator[data-motion='auto']:not([data-dismissed='true']):is(
+        :has(.heat-trigger:is(:hover, :focus-visible)),
+        [data-tapped='true']
+      ) {
+      &[data-level='1'] .heat-pepper {
+        animation: pepper-hello 1000ms ease-in-out var(--pepper-delay) both;
+      }
+      &[data-level='2'] .heat-pepper {
+        animation: pepper-tango 1200ms ease-in-out var(--pepper-delay) both;
+      }
+      &[data-level='3'] .heat-pepper {
+        animation: pepper-conga 1250ms ease-in-out var(--pepper-delay) both;
+      }
+      &[data-level='extra-hot'] .heat-pepper {
+        animation: pepper-hot-feet 1400ms ease-in-out var(--pepper-delay) both;
+      }
+      &[data-level='extra-hot'] .heat-flame {
+        animation: pepper-flame 1500ms ease-in-out both;
+      }
+      .heat-pop {
+        animation: pepper-sparkle 1100ms ease-out both;
+      }
+      .heat-pop--two {
+        animation-delay: 180ms;
+      }
+    }
+  }
+}
+
+@keyframes pepper-hello {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(-13deg);
+  }
+  38% {
+    transform: rotate(12deg);
+  }
+  56% {
+    transform: rotate(-8deg);
+  }
+  76% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes pepper-tango {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  20% {
+    transform: translateY(2px) scale(1.08, 0.92);
+  }
+  40% {
+    transform: translate(calc(var(--pepper-sway) * 2px), -8px)
+      rotate(calc(var(--pepper-sway) * -15deg));
+  }
+  62% {
+    transform: translateY(1px) rotate(calc(var(--pepper-sway) * 10deg));
+  }
+  82% {
+    transform: translateY(-3px) rotate(calc(var(--pepper-sway) * -5deg));
+  }
+}
+@keyframes pepper-conga {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0) scale(1);
+  }
+  15% {
+    transform: translateY(2px) scale(1.1, 0.9);
+  }
+  34% {
+    transform: translate(3px, -10px) rotate(-17deg);
+  }
+  53% {
+    transform: translate(-2px, 0) rotate(14deg) scale(1.05, 0.95);
+  }
+  74% {
+    transform: translate(2px, -6px) rotate(-9deg);
+  }
+  88% {
+    transform: translateY(1px) rotate(3deg);
+  }
+}
+@keyframes pepper-hot-feet {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  18% {
+    transform: translate(1px, -8px) rotate(-10deg);
+  }
+  34% {
+    transform: translate(-1px, 1px) rotate(10deg);
+  }
+  50% {
+    transform: translate(1px, -6px) rotate(-8deg);
+  }
+  68% {
+    transform: translate(-1px, 0) rotate(7deg);
+  }
+  84% {
+    transform: translateY(-3px) rotate(-3deg);
+  }
+}
+@keyframes pepper-flame {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(0.86, 1.17) rotate(-6deg);
+  }
+  45% {
+    transform: scale(1.12, 0.9) rotate(6deg);
+  }
+  65% {
+    transform: scale(0.92, 1.12) rotate(-3deg);
+  }
+  82% {
+    transform: scale(1.04, 0.98);
+  }
+}
+@keyframes pepper-sparkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(2px) scale(0.5);
+  }
+  36% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.1);
+  }
+  72% {
+    opacity: 0;
+    transform: translateY(-7px) scale(0.8);
+  }
+}
+
+@layer responsive {
+  @media (max-width: 1050px) {
+    .spice-key-options {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 700px) {
+    .heat-gallery {
+      padding-top: 35px;
+    }
+    .heat-gallery-grid {
+      grid-template-columns: 1fr;
+    }
+    .heat-gallery-card {
+      padding: 24px;
+    }
+    .spice-key-heading {
+      font-size: 26px;
+    }
+    .spice-key-options {
+      gap: 8px;
+    }
+    .spice-key-options .heat-trigger {
+      padding-inline: 6px;
+      gap: 5px;
+    }
+    .menu-item-copy .heat-trigger {
+      padding-right: 8px;
+      gap: 4px;
+    }
+  }
+}

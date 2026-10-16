@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { BrandIcon } from '../components/BrandIcon';
+import { SpiceKey } from '../components/SpiceKey';
 import { SiteHeader } from '../components/SiteHeader';
 import { CategoryNav } from '../components/CategoryNav';
 import { MenuHero } from '../components/MenuHero';
@@ -109,16 +109,7 @@ export const SpiceLevels: Story = {
   render: () => (
     <div className="library-page">
       <h2>Find your fire.</h2>
-      <div className="spice-key">
-        {['Mild', 'Medium', 'Hot'].map((label, i) => (
-          <span key={label}>
-            {Array.from({ length: i + 1 }, (_, j) => (
-              <BrandIcon key={j} name="chili" />
-            ))}
-            {label}
-          </span>
-        ))}
-      </div>
+      <SpiceKey />
     </div>
   ),
 };

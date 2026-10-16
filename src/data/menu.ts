@@ -1,3 +1,5 @@
+import type { HeatLevel } from './heat';
+
 export type CategoryId =
   | 'noodles'
   | 'dumplings'
@@ -12,6 +14,8 @@ export type MenuItem = {
   image: string;
   note?: string;
   concept?: boolean;
+  // Visual proposals only, until Joy confirms the recipes. Never an ordering option.
+  heatIdea?: { level: HeatLevel; reaction: string };
 };
 export const categories: { id: CategoryId; name: string; shortName: string; intro: string }[] = [
   {
@@ -55,6 +59,7 @@ export const menuItems: MenuItem[] = [
     category: 'noodles',
     image: 'food-01',
     note: 'Noodles first. Always.',
+    heatIdea: { level: 2, reaction: 'A little noodle twirl. A little pepper tango.' },
   },
   {
     id: 'zha-jiang-mian',
@@ -62,6 +67,7 @@ export const menuItems: MenuItem[] = [
     description: 'Chinese noodles with a rich, savory sauce. Toss, twirl, enjoy.',
     category: 'noodles',
     image: 'food-10',
+    heatIdea: { level: 1, reaction: 'More twirl than tingle. Just a friendly little wiggle.' },
   },
   {
     id: 'pork-dumplings',
@@ -118,6 +124,7 @@ export const menuItems: MenuItem[] = [
     description: 'Crispy chicken for sharing. Or keeping all to yourself.',
     category: 'crispy-favorites',
     image: 'food-11',
+    heatIdea: { level: 3, reaction: 'Crunch, crunch… the peppers have started a conga line.' },
   },
   {
     id: 'frozen-dumplings',
@@ -138,6 +145,7 @@ export const noodleConcepts: MenuItem[] = [
     category: 'noodles',
     image: 'food-12',
     concept: true,
+    heatIdea: { level: 1, reaction: 'Scallions take the lead. This pepper is the backup dancer.' },
   },
   {
     id: 'chili-oil',
@@ -146,6 +154,7 @@ export const noodleConcepts: MenuItem[] = [
     category: 'noodles',
     image: 'food-13',
     concept: true,
+    heatIdea: { level: 'extra-hot', reaction: 'Broad noodles. Big moves. Tiny noodle volcano.' },
   },
   {
     id: 'braised-beef',
@@ -154,6 +163,7 @@ export const noodleConcepts: MenuItem[] = [
     category: 'noodles',
     image: 'food-14',
     concept: true,
+    heatIdea: { level: 2, reaction: 'A cozy bowl with a cheeky little kick.' },
   },
   {
     id: 'mushroom-bok-choy',

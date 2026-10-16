@@ -4,6 +4,7 @@
 @import './catering.css';
 @import './catering-menu.css';
 @import './our-story.css';
+@import './heat-motion.css';
 @layer reset {
   *,
   *::before,
@@ -590,24 +591,6 @@
   .dietary-disclaimer {
     font-size: 11px;
     max-width: 650px;
-  }
-  .spice-key {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-    padding-top: 22px;
-    margin-top: 22px;
-    border-top: 1px solid #a76255;
-    font-size: 11px;
-  }
-  .spice-key > span {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .spice-key svg {
-    width: 17px;
-    height: 17px;
   }
   .menu-section {
     padding: 52px 6% 15px;
@@ -1366,10 +1349,6 @@
       gap: 7px;
     }
     .dietary-disclaimer {
-      font-size: 10px;
-    }
-    .spice-key {
-      gap: 12px;
       font-size: 10px;
     }
     .menu-section {

@@ -44,6 +44,42 @@ describe('The display-only menu', () => {
     expect(screen.getByRole('heading', { name: 'Scallion-oil noodles' })).toBeInTheDocument();
     expect(screen.getAllByText('EXPLORATION · CONCEPT DISH')).toHaveLength(5);
   });
+  it('distinguishes proposed heat levels from confirmed recipes and describes each reaction', () => {
+    render(<MenuPage />);
+    expect(screen.getByText(/Heat ideas are design suggestions/)).toBeInTheDocument();
+    const medium = screen.getByRole('button', { name: /Suggested heat: Medium for Shaanxi/ });
+    expect(medium).toHaveAccessibleDescription(
+      'A little noodle twirl. A little pepper tango. Suggested heat. Recipe level to be confirmed.',
+    );
+    expect(
+      screen.getByRole('button', { name: /Suggested heat: Mild for Zha jiang/ }),
+    ).toHaveAccessibleDescription(/More twirl than tingle/);
+    expect(
+      screen.getByRole('button', { name: /Suggested heat: Hot for Fried chicken/ }),
+    ).toHaveAccessibleDescription(/conga line/);
+    expect(
+      screen.queryByRole('button', { name: /Suggested heat:.*for Frozen/ }),
+    ).not.toBeInTheDocument();
+  });
+  it('can play a dish reaction with the keyboard without opening its image', async () => {
+    const user = userEvent.setup();
+    render(<MenuPage />);
+    const photo = screen.getByRole('button', { name: 'View Shaanxi mixed noodles image' });
+    photo.focus();
+    await user.tab();
+    expect(
+      screen.getByRole('button', { name: /Suggested heat: Medium for Shaanxi/ }),
+    ).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    await user.tab();
+    expect(
+      screen.getByRole('button', { name: 'View Shaanxi mixed noodles image' }),
+    ).not.toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(screen.getByRole('dialog', { name: 'Shaanxi mixed noodles' })).toBeInTheDocument();
+  });
   it('keeps unconfirmed ordering URLs inactive, with no checkout', () => {
     const { rerender } = render(<OrderPartners />);
     expect(screen.getByRole('button', { name: 'DoorDash' })).toBeDisabled();

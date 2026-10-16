@@ -1,4 +1,5 @@
 import { BrandIcon, type IconName } from './BrandIcon';
+import { SpiceKey } from './SpiceKey';
 const dietaryIcons: { icon: IconName; label: string }[] = [
   { icon: 'leaf', label: 'Vegetarian' },
   { icon: 'vegan', label: 'Vegan' },
@@ -41,20 +42,11 @@ export function DietaryGuide({ defaultOpen = false }: { defaultOpen?: boolean })
           ))}
         </div>
         <p className="dietary-disclaimer">
-          This is our icon guide. Dish-specific dietary and allergen information is still being
-          confirmed; these symbols are not yet assigned to menu items.
+          Dish-specific dietary and allergen information is still being confirmed; these dietary
+          symbols are not yet assigned to menu items. Any “Heat idea” badges are suggestions for
+          review, not confirmed recipe heat levels.
         </p>
-        <div className="spice-key">
-          <span>Spice key</span>
-          {['Mild', 'Medium', 'Hot'].map((label, i) => (
-            <span key={label}>
-              {Array.from({ length: i + 1 }, (_, j) => (
-                <BrandIcon name="chili" key={j} />
-              ))}
-              {label}
-            </span>
-          ))}
-        </div>
+        <SpiceKey />
       </div>
     </details>
   );

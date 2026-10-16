@@ -160,6 +160,7 @@ export function MenuPage({
                 See delivery apps for current prices and availability. Food images are illustrative
                 mockups.
               </p>
+              <p>Heat ideas are design suggestions. Joy will confirm each dish’s spice level.</p>
             </div>
             {includeConcepts && (
               <div className="concept-notice">

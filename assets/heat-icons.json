@@ -1,0 +1,15 @@
+{
+  "sourceDirectory": "../brand-illustrations/rounded-originals",
+  "websiteDirectory": "public/icons/rounded",
+  "fill": "#C63B16",
+  "format": "Transparent SVG paths; no embedded raster images",
+  "unchangedCopies": ["heat-mild.svg", "heat-medium.svg", "heat-hot.svg"],
+  "extraHot": {
+    "file": "heat-extra-hot.svg",
+    "change": "Original path contours separated into named groups, retaining each pepper’s even-odd holes, for independent CSS transforms",
+    "groups": ["heat-flame", "heat-pepper-1", "heat-pepper-2", "heat-pepper-3"]
+  },
+  "usage": "One to three independently animated mild SVGs, or the grouped extra-hot SVG",
+  "motion": "Finite CSS transforms and sparkle opacity; hover, keyboard focus, and tap; disabled by prefers-reduced-motion or the still preview",
+  "menuHeatStatus": "All heatIdea dish assignments are unconfirmed design suggestions. Catering heat markers remain the source menu’s values."
+}
