@@ -3,6 +3,8 @@ import { SiteFooter } from '../components/SiteFooter';
 import { FoodImage } from '../components/FoodImage';
 import { BrandIllustration } from '../components/BrandIllustration';
 import { StoryVideoHero, type StoryMotion } from '../components/StoryVideoHero';
+import { StoryValues } from '../components/StoryValues';
+import { StoryExplore } from '../components/StoryExplore';
 
 export function OurStoryPage({ motion = 'auto' }: { motion?: StoryMotion }) {
   return (
@@ -93,41 +95,8 @@ export function OurStoryPage({ motion = 'auto' }: { motion?: StoryMotion }) {
             <p className="story-family-signoff">From our family. To your table.</p>
           </div>
         </section>
-        <section className="story-food-moment" aria-label="Food that brings us together">
-          <FoodImage
-            image="campaign-20"
-            alt="Noodles, dumplings, and rice shared around a table in Rollin’ Asia takeout packaging"
-            sizes="100vw"
-          />
-          <p>
-            Good food.
-            <br />
-            <em>Better together.</em>
-          </p>
-        </section>
-        <section className="story-next" aria-labelledby="story-next-title">
-          <BrandIllustration name="mascot-feast" alt="Our mascot sharing a joyful spread of food" />
-          <div>
-            <p className="eyebrow">THERE’S ALWAYS ROOM FOR ANOTHER BOWL</p>
-            <h2 id="story-next-title">
-              Make yourself
-              <br />
-              <em>at home.</em>
-            </h2>
-            <p>
-              A quick lunch. Dinner with your people. A table full of friends. Let’s make it a good
-              meal.
-            </p>
-            <div className="story-next-links">
-              <a className="button" href="/">
-                Explore the menu <span aria-hidden="true">↗</span>
-              </a>
-              <a className="text-link" href="/catering">
-                Bring everyone together <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-        </section>
+        <StoryValues motion={motion} />
+        <StoryExplore motion={motion} />
       </main>
       <SiteFooter motion={motion} />
     </>

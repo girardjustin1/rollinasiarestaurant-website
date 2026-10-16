@@ -197,69 +197,6 @@
     font: italic 25px/1.2 var(--serif);
     padding-top: 12px;
   }
-  .story-food-moment {
-    position: relative;
-    height: clamp(380px, 42vw, 650px);
-    overflow: hidden;
-  }
-  .story-food-moment > img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .story-food-moment::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, #27150e85, #27150e00 75%);
-  }
-  .story-food-moment > p {
-    position: absolute;
-    left: 7%;
-    bottom: 13%;
-    z-index: 1;
-    color: var(--cream);
-    font: clamp(55px, 7vw, 108px) / 1 var(--serif);
-    letter-spacing: -0.045em;
-  }
-  .story-next {
-    display: grid;
-    grid-template-columns: 0.6fr 1fr;
-    align-items: center;
-    gap: 10%;
-    padding: 80px 12%;
-    color: var(--story-red);
-  }
-  .story-next > img {
-    width: 100%;
-    max-width: 310px;
-    height: auto;
-    margin: 0 auto;
-  }
-  .story-next h2 {
-    font-size: clamp(48px, 5vw, 78px);
-    margin: 23px 0;
-  }
-  .story-next p:not(.eyebrow) {
-    color: var(--oxblood);
-    max-width: 530px;
-  }
-  .story-next-links {
-    margin-top: 32px;
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    flex-wrap: wrap;
-  }
-  .story-next-links .button {
-    background: var(--story-red);
-    border-color: var(--story-red);
-    color: var(--cream);
-  }
-  .story-next-links .button:hover {
-    background: var(--cream);
-    color: var(--story-red);
-  }
 }
 @layer responsive {
   @media (max-width: 1000px) {
@@ -277,10 +214,6 @@
     }
     .story-origins p:not(.eyebrow) {
       font-size: 15px;
-    }
-    .story-next {
-      padding: 65px 7%;
-      gap: 7%;
     }
   }
   @media (max-width: 800px) {
@@ -381,35 +314,6 @@
     }
     .story-family-copy .story-family-signoff {
       font-size: 25px;
-    }
-    .story-food-moment {
-      height: 390px;
-    }
-    .story-food-moment > img {
-      object-position: 60% center;
-    }
-    .story-food-moment > p {
-      font-size: 57px;
-      bottom: 11%;
-    }
-    .story-next {
-      grid-template-columns: 1fr;
-      gap: 28px;
-      padding: 48px 7%;
-      text-align: center;
-    }
-    .story-next > img {
-      width: 150px;
-    }
-    .story-next h2 {
-      font-size: 53px;
-    }
-    .story-next-links {
-      flex-direction: column;
-      gap: 22px;
-    }
-    .story-next .eyebrow {
-      font-size: 9px;
     }
   }
 }
