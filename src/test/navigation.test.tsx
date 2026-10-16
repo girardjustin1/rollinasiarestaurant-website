@@ -33,18 +33,22 @@ describe('The menu-first website', () => {
     expect(within(navigation).getByRole('link', { name: 'The menu' })).toHaveAttribute('href', '/');
   });
 
-  it('keeps Joy’s story and the supplied family photograph', () => {
+  it('tells Joy’s journey with Marcus and Leo and uses their supplied family photograph', () => {
     window.history.replaceState({}, '', '/our-story');
     render(<App />);
     expect(
       screen.getByRole('heading', {
-        name: /Love, passed down\.\s*Noodles,\s*passed around\./,
+        name: /From our family\.\s*To your table\./,
         level: 1,
       }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('img', { name: 'Joy and her son sharing a happy moment outdoors' }),
-    ).toHaveAttribute('src', '/images/joy-and-son.webp');
+      screen.getByRole('img', {
+        name: 'Joy, her husband Marcus, and their son Leo sharing a meal at home',
+      }),
+    ).toHaveAttribute('src', '/images/joy-marcus-leo.webp');
+    expect(screen.getByText(/her mother and grandmother/)).toBeInTheDocument();
+    expect(screen.getByText(/After a career in tech/)).toBeInTheDocument();
   });
 
   it('replaces the old navigation and uses the supplied Instagram link on every surface', async () => {

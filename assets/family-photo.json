@@ -1,0 +1,33 @@
+{
+  "sourceFilename": "IMG_5738.HEIC",
+  "sourceSha256": "d98305b4b8237acd5aead4b58152808551063559ecdfd293a9794433d7c22d4d",
+  "people": {
+    "Joy": "Restaurateur; learned Chinese cooking from her mother and grandmother and left a career in tech to pursue cooking",
+    "Marcus": "Joy’s husband",
+    "Leo": "Joy and Marcus’s son"
+  },
+  "description": "The supplied family photograph at home, with a shared meal.",
+  "processing": "Format conversion and proportional resizing only. No generative editing or retouching. Published WebP copies omit source metadata.",
+  "images": [
+    {
+      "file": "public/images/joy-marcus-leo.webp",
+      "format": "webp",
+      "width": 1600,
+      "height": 1200,
+      "channels": 3,
+      "premultiplied": false,
+      "hasAlpha": false,
+      "size": 279988
+    },
+    {
+      "file": "public/images/joy-marcus-leo-small.webp",
+      "format": "webp",
+      "width": 640,
+      "height": 480,
+      "channels": 3,
+      "premultiplied": false,
+      "hasAlpha": false,
+      "size": 53024
+    }
+  ]
+}

@@ -26,7 +26,7 @@ Both servers bind only to your computer. The dev port is fixed so Storybook’s 
 - `/` and `/menu`: the full menu, organized into Noodles, Dumplings, Rice Bowls, Crispy Favorites, and Frozen Packs. Search, desktop quick access, mobile category scrolling/select, native image dialogs, and the dietary accordion work.
 - `/catering`: the editorial catering concept. Storybook → Pages → Catering also includes a bolder celebration concept, with tablet and phone previews of both.
 - `/home`: a compatibility alias for the menu homepage; the previous separate homepage has been replaced by Catering.
-- `/our-story`: Joy’s story and the supplied original family photograph.
+- `/our-story`: Joy’s journey from family cooking to a new chapter after tech, with her husband Marcus, their son Leo, and the supplied family-at-home photograph.
 - Storybook contains page previews at desktop, tablet, 390px, and 320px; search/empty states; an optional five-noodle-concept menu; component examples; brand logos; SVG icons; the three original icon directions; mascot illustrations; and the local photography library.
 
 The reference screenshots inform layout, proportions, sticky navigation, rules, and the footer. The code, icons, brand assets, and restaurant content are specific to Rollin’ Asia. Délice’s dishes, pricing, reservations, gift cards, and contact details are not included.
@@ -60,7 +60,7 @@ The 11 listed dishes reflect the supplied menu, including the confirmed chicken 
 
 The five additional noodle ideas live in `noodleConcepts` and appear only in the clearly labeled **With Noodle Concepts** story. They are excluded from the default website menu.
 
-Food images are illustrative generated mockups, not photographs of final restaurant dishes. Joy’s family photograph is the supplied original, resized and encoded for the web. The original image sheets remain in Storybook for review; production icons are scalable SVGs drawn to follow the approved rounded line style. See `assets/README.md`.
+Food images are illustrative generated mockups, not photographs of final restaurant dishes. The supplied photograph of Joy, Marcus, and Leo sharing a meal at home is proportionally resized and encoded for the web, with source metadata removed. The story uses their confirmed relationships, Joy’s cooking roots with her mother and grandmother, her career change from tech, and her wish to bring friends and community together through food. The earlier Joy-and-son image is retained as an unused asset. The original image sheets remain in Storybook for review; production icons are scalable SVGs drawn to follow the approved rounded line style. See `assets/README.md`.
 
 Prices, precise ingredients, allergen assignments, contact details, actual hours, and delivery listing URLs need confirmation. The dietary guide is a legend, not a dish filter or a safety certification. No health or “free from” claims are made. The sample-hours story is labeled and separate from the website, which displays “To be confirmed.” Hours use US AM/PM formatting in the sample and `America/New_York` for the current weekday, respecting Eastern daylight saving time.
 
