@@ -1,7 +1,14 @@
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 
 type Properties = Record<string, string | number | null>;
-type Contact = { id: string; unsubscribed: boolean; properties?: Properties };
+type Contact = {
+  id: string;
+  unsubscribed: boolean;
+  properties?: Record<
+    string,
+    string | number | null | { value: string | number | null; type: string }
+  >;
+};
 type Locale = 'en' | 'zh-CN';
 type Token = { id: string; language: Locale; issued: number; expires: number };
 type Options = {
@@ -16,6 +23,14 @@ const lifetime = 48 * 60 * 60 * 1000;
 const accepted = () =>
   Response.json({ ok: true }, { status: 202, headers: { 'Cache-Control': 'no-store' } });
 const hash = (value: string) => createHash('sha256').update(value).digest('hex');
+// Resend reads return typed property values; writes use the scalar values.
+const contactProperties = (contact: Contact): Properties =>
+  Object.fromEntries(
+    Object.entries(contact.properties ?? {}).map(([key, property]) => [
+      key,
+      property !== null && typeof property === 'object' ? property.value : property,
+    ]),
+  );
 const escapeHtml = (value: string) =>
   value.replace(
     /[&<>"']/g,
@@ -257,7 +272,7 @@ export function createNewsletterService({
           contact = await api<Contact>(`/contacts/${encodeURIComponent(email)}`);
         }
       }
-      const properties = contact.properties ?? {};
+      const properties = contactProperties(contact);
       // A public signup must never reverse an existing global unsubscribe or reset a confirmed subscription.
       if (
         properties.ra_status === 'confirmed' ||
@@ -340,12 +355,10 @@ export function createNewsletterService({
       // A GET never changes membership: email scanners and link previews cannot confirm a signup.
       if (request.method === 'GET') return landing(language, 'confirm', raw);
       const contact = await api<Contact>(`/contacts/${token.id}`);
-      if (contact.properties?.ra_status === 'confirmed')
+      const properties = contactProperties(contact);
+      if (properties.ra_status === 'confirmed')
         return landing(language, contact.unsubscribed ? 'inactive' : 'success');
-      if (
-        contact.properties?.ra_status !== 'pending' ||
-        contact.properties.ra_token_hash !== hash(raw)
-      )
+      if (properties.ra_status !== 'pending' || properties.ra_token_hash !== hash(raw))
         return landing(language, 'invalid');
       await api(`/contacts/${contact.id}/segments/${config().segment}`, 'POST');
       await api(`/contacts/${contact.id}`, 'PATCH', {

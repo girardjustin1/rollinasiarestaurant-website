@@ -6,10 +6,13 @@ const origin = 'https://rollinasiarestaurant.com';
 const contactId = 'd5820444-39c7-42b0-aa87-a33ea848060b';
 const email = 'subscriber@example.com';
 
-function fixture(initial?: {
-  unsubscribed: boolean;
-  properties: Record<string, string | number | undefined>;
-}) {
+function fixture(
+  initial?: {
+    unsubscribed: boolean;
+    properties: Record<string, string | number | undefined>;
+  },
+  responseShape: 'typed' | 'flat' = 'typed',
+) {
   let time = Date.UTC(2026, 9, 16, 12);
   let contact:
     | {
@@ -47,7 +50,18 @@ function fixture(initial?: {
     }
     if (method === 'GET')
       return contact
-        ? Response.json(contact)
+        ? Response.json({
+            ...contact,
+            properties:
+              responseShape === 'flat'
+                ? contact.properties
+                : Object.fromEntries(
+                    Object.entries(contact.properties).map(([key, value]) => [
+                      key,
+                      { value, type: typeof value },
+                    ]),
+                  ),
+          })
         : Response.json({ message: 'Not found' }, { status: 404 });
     if (method === 'PATCH' && contact) {
       contact = { ...contact, ...body, properties: { ...contact.properties, ...body.properties } };
@@ -100,6 +114,14 @@ function fixture(initial?: {
 }
 
 describe('Resend newsletter signup', () => {
+  it('also accepts scalar contact properties when confirming a pending signup', async () => {
+    const f = fixture(undefined, 'flat');
+    await f.subscribe();
+    expect((await f.confirm()).status).toBe(200);
+    expect(f.contact()?.unsubscribed).toBe(false);
+    expect(f.memberships.size).toBe(1);
+  });
+
   it('keeps new contacts unsubscribed until an explicit confirmation POST, records consent, and does not activate on scanner GETs', async () => {
     const f = fixture();
     expect(
