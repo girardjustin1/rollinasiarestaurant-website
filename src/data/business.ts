@@ -12,7 +12,7 @@ export type Business = {
 export const business: Business = {
   address: '486 Main St, Woburn, MA 01801',
   phone: '(857) 233-7099',
-  email: 'rollingasiafood@gmail.com',
+  email: 'hello@rollinasiarestaurant.com',
   hours: [null, null, null, null, null, null, null],
 };
 export const easternTimeZone = 'America/New_York';
