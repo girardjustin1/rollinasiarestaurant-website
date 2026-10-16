@@ -6,6 +6,7 @@ export const iconNames = [
   'rice-bowls',
   'crispy-favorites',
   'frozen-packs',
+  'takeout',
   'leaf',
   'vegan',
   'chili',
@@ -82,6 +83,23 @@ const paths: Record<IconName, React.ReactNode> = {
       </g>
       <g className="category-icon-frost" opacity="0" strokeWidth="1.5">
         <path d="M4 23v-6m-3 3h6M43 18v-6m-3 3h6" />
+      </g>
+    </>
+  ),
+  takeout: (
+    <>
+      <g className="category-icon-takeout">
+        <path
+          className="category-icon-takeout-handle"
+          d="M14 15V8c0-4 2-5 6-4l12 3c4 1 6 3 6 7v7"
+        />
+        <path d="m7 18 4 21 16 5 10-6 5-22M29 23l-2 21m2-21 9 15M14 31l10 2c-1 6-8 5-10-2Zm3-2 1-5m3 6 1-5" />
+        <g className="category-icon-takeout-lid">
+          <path d="m7 18 12-6 23 4-13 7ZM14 15l3-5 19 4 6 2" />
+        </g>
+      </g>
+      <g className="category-icon-takeout-hearts" opacity="0" fill="currentColor" stroke="none">
+        <path d="M5 12C-1 8 2 4 5 7c3-3 6 1 0 5ZM42 10c-6-4-3-8 0-5 3-3 6 1 0 5Z" />
       </g>
     </>
   ),

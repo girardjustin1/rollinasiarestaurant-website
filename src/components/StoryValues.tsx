@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import { BrandIcon, type IconName } from './BrandIcon';
 import { BrandIllustration } from './BrandIllustration';
+import { AnimatedBrandIcon } from './AnimatedBrandIcon';
 import type { StoryMotion } from './StoryVideoHero';
 
 const values: { id: string; title: string; copy: string; icon: IconName }[] = [
@@ -26,7 +27,7 @@ const values: { id: string; title: string; copy: string; icon: IconName }[] = [
     id: 'joy',
     title: 'A little Joy.',
     copy: 'From a career in tech to a life in the kitchen, Joy followed what she loves. Sharing that feeling with her community is at the heart of it all.',
-    icon: 'leaf',
+    icon: 'takeout',
   },
 ];
 
@@ -62,7 +63,11 @@ export function StoryValues({ motion = 'auto' }: { motion?: StoryMotion }) {
             </span>
             <h3>{value.title}</h3>
             <p>{value.copy}</p>
-            <BrandIcon name={value.icon} className="category-icon story-value-icon" />
+            {value.icon === 'takeout' ? (
+              <AnimatedBrandIcon name="takeout" label="Animate the takeout box" motion={motion} />
+            ) : (
+              <BrandIcon name={value.icon} className="category-icon story-value-icon" />
+            )}
           </article>
         ))}
         <div className="story-values-seal" aria-hidden="true">

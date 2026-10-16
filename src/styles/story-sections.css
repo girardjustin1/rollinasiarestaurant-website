@@ -79,6 +79,15 @@
     margin-top: auto;
     stroke-width: 1.65px;
   }
+  .story-value-card > .animated-brand-icon {
+    align-self: end;
+    width: 95px;
+    height: 95px;
+    margin-top: auto;
+  }
+  .story-value-card > .animated-brand-icon svg {
+    stroke-width: 1.65px;
+  }
   .story-values-seal {
     grid-column: 3;
     grid-row: 3;
@@ -316,6 +325,10 @@
       font-size: 14px;
     }
     .story-value-icon {
+      width: 72px;
+      height: 72px;
+    }
+    .story-value-card > .animated-brand-icon {
       width: 72px;
       height: 72px;
     }
