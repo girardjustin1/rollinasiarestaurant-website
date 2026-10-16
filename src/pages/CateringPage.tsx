@@ -1,5 +1,6 @@
 import { BrandIcon, type IconName } from '../components/BrandIcon';
 import { BrandIllustration } from '../components/BrandIllustration';
+import { DumplingMascot } from '../components/DumplingMascot';
 import { FoodImage } from '../components/FoodImage';
 import { InstagramLink } from '../components/InstagramLink';
 import { SiteFooter } from '../components/SiteFooter';
@@ -216,7 +217,7 @@ export function CateringPage({ concept = 'editorial' }: { concept?: CateringConc
               <br />
               <em>to gather?</em>
             </h2>
-            <BrandIllustration name="mascot-dumplings" alt="Our mascot hugging a dumpling" />
+            <DumplingMascot />
           </div>
           <div className="catering-inquiry-copy">
             <p>

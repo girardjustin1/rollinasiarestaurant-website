@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { promisify } from 'node:util';
 import sharp from 'sharp';
 import potrace from 'potrace';
+import { animateDumplingSvg } from './dumpling-motion.mjs';
 
 const trace = promisify(potrace.trace);
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -61,6 +62,7 @@ for (const item of items) {
     alphaMax: 1,
   });
   svg = svg.replace(/(<svg\b[^>]*>)/, `$1\n<title>Rollin’ Asia — ${item.title}</title>`);
+  if (item.id === 'mascot-dumplings') svg = animateDumplingSvg(svg);
   if (/<(?:image|rect|foreignObject)\b/i.test(svg) || /data:image|base64/i.test(svg)) {
     throw new Error(`Unexpected raster or background element: ${item.id}`);
   }
@@ -109,6 +111,12 @@ for (const item of items) {
     bytes: Buffer.byteLength(svg),
     silhouetteOverlap: Number(overlap.toFixed(5)),
     transparentFraction: Number((transparentPixels / mask.length).toFixed(5)),
+    ...(item.id === 'mascot-dumplings'
+      ? {
+          motion:
+            'Hover/focus happy hug, heartbeat, steam wisps, and floating hearts; respects reduced motion',
+        }
+      : {}),
   });
   console.log(
     `${item.id}: ${Math.round(overlap * 10000) / 100}% silhouette match, ${Math.round(Buffer.byteLength(svg) / 1024)} KB, transparent`,

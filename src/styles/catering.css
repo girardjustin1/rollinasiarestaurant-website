@@ -179,13 +179,24 @@
     font-size: clamp(52px, 5.5vw, 80px);
     margin: 20px 0 25px;
   }
-  .catering-inquiry > div > img {
+  .catering-inquiry > div > :is(img, .dumpling-mascot) {
     width: 150px;
     height: 150px;
     padding: 16px;
     background: var(--cream);
     border-radius: 50%;
     object-fit: contain;
+  }
+  .catering-inquiry .dumpling-mascot {
+    margin: 0;
+  }
+  .catering-inquiry .dumpling-mascot:focus-visible {
+    outline-color: var(--cream);
+  }
+  .catering-inquiry .dumpling-mascot-caption {
+    left: 0;
+    transform: none;
+    text-align: left;
   }
   .catering-inquiry-copy {
     align-self: center;
@@ -519,7 +530,7 @@
     .catering-inquiry h2 {
       font-size: 55px;
     }
-    .catering-inquiry > div > img {
+    .catering-inquiry > div > :is(img, .dumpling-mascot) {
       width: 125px;
       height: 125px;
     }

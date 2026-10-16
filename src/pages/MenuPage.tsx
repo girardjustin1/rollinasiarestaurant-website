@@ -18,6 +18,7 @@ import { FoodImage } from '../components/FoodImage';
 import { TakeoutBand } from '../components/TakeoutBand';
 import { SiteFooter } from '../components/SiteFooter';
 import { BrandIllustration } from '../components/BrandIllustration';
+import { DumplingMascot } from '../components/DumplingMascot';
 
 export function MenuPage({
   includeConcepts = false,
@@ -96,11 +97,7 @@ export function MenuPage({
                   </a>
                 ))}
               </nav>
-              <BrandIllustration
-                name="mascot-dumplings"
-                alt="Our mascot hugging a dumpling"
-                className="sidebar-mascot"
-              />
+              <DumplingMascot alt="Our mascot hugging a dumpling" className="sidebar-mascot" />
               <p className="sidebar-tagline">
                 Little things.
                 <br />

@@ -3,6 +3,7 @@ import { BrandIcon, iconNames } from '../components/BrandIcon';
 import { FoodImage } from '../components/FoodImage';
 import { menuItems, noodleConcepts } from '../data/menu';
 import { BrandIllustration } from '../components/BrandIllustration';
+import { DumplingMascot } from '../components/DumplingMascot';
 import { illustrations } from '../data/illustrations';
 function BrandLibrary({
   mode,
@@ -77,7 +78,11 @@ function BrandLibrary({
           {illustrations.map((illustration) => (
             <figure key={illustration.id}>
               <div className={`illustration-preview illustration-preview--${surface}`}>
-                <BrandIllustration name={illustration.id} alt={illustration.title} />
+                {illustration.id === 'mascot-dumplings' ? (
+                  <DumplingMascot alt={illustration.title} />
+                ) : (
+                  <BrandIllustration name={illustration.id} alt={illustration.title} />
+                )}
               </div>
               <figcaption>{illustration.title}</figcaption>
               <a className="text-link" href={illustration.file} download>

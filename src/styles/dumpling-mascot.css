@@ -1,0 +1,194 @@
+@layer components {
+  .dumpling-mascot {
+    position: relative;
+    display: block;
+    width: 240px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #c63b16;
+    touch-action: manipulation;
+  }
+  .dumpling-mascot > svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .dumpling-mascot:focus-visible {
+    outline: 2px dashed currentColor;
+    outline-offset: 5px;
+    border-radius: 24px;
+  }
+  .dumpling-mascot-body {
+    transform-origin: 1024px 1750px;
+  }
+  .dumpling-mascot-heart {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .dumpling-mascot-steam {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+  }
+  .dumpling-mascot-love {
+    opacity: 0;
+  }
+  .dumpling-mascot-caption {
+    position: absolute;
+    left: 50%;
+    top: calc(100% - 10px);
+    z-index: 8;
+    width: max-content;
+    max-width: min(240px, calc(100vw - 48px));
+    transform: translateX(-50%);
+    padding: 9px 13px;
+    border: 1px solid #c63b16;
+    border-radius: 12px 12px 12px 0;
+    background: var(--cream);
+    color: var(--oxblood);
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: center;
+    visibility: hidden;
+  }
+  .dumpling-mascot:not([data-dismissed='true']):is(:hover, :focus-visible, [data-tapped='true'])
+    .dumpling-mascot-caption {
+    visibility: visible;
+  }
+  .illustration-preview > .dumpling-mascot {
+    width: 100%;
+  }
+  .sidebar-mascot .dumpling-mascot-caption {
+    left: 0;
+    transform: none;
+  }
+  .mascot-motion-preview {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: 45px 24px 100px;
+    text-align: center;
+  }
+  .mascot-motion-preview h1 {
+    font-size: clamp(46px, 7vw, 80px);
+    margin: 14px 0 20px;
+    color: var(--red-ink);
+  }
+  .mascot-motion-preview > div {
+    min-width: 0;
+    width: 100%;
+  }
+  .mascot-motion-preview > div > p:not(.eyebrow) {
+    max-width: 440px;
+    margin: 0 auto;
+    font-size: 14px;
+  }
+  .mascot-motion-preview .dumpling-mascot {
+    width: 360px;
+    margin-top: 35px;
+  }
+}
+
+/* Transform the original body and detached heart/steam independently.
+   One 1.5-second gesture per hover/focus; tapping replays. */
+@media (prefers-reduced-motion: no-preference) {
+  @layer components {
+    .dumpling-mascot[data-motion='auto']:not([data-dismissed='true']):is(
+        :hover,
+        :focus-visible,
+        [data-tapped='true']
+      ) {
+      .dumpling-mascot-body {
+        animation: dumpling-hug 1500ms ease-in-out both;
+      }
+      .dumpling-mascot-heart {
+        animation: dumpling-heartbeat 1500ms ease-in-out both;
+      }
+      .dumpling-mascot-steam--one {
+        animation: dumpling-steam 1500ms ease-out both;
+      }
+      .dumpling-mascot-steam--two {
+        animation: dumpling-steam 1500ms 100ms ease-out both;
+      }
+      .dumpling-mascot-love--left {
+        animation: dumpling-love 1400ms 100ms ease-out both;
+      }
+      .dumpling-mascot-love--right {
+        animation: dumpling-love 1400ms 280ms ease-out both;
+      }
+    }
+  }
+}
+
+@keyframes dumpling-hug {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0) scale(1);
+  }
+  18% {
+    transform: translateY(12px) rotate(-3deg) scale(1.025, 0.97);
+  }
+  38% {
+    transform: translateY(-55px) rotate(3deg) scale(0.99, 1.02);
+  }
+  57% {
+    transform: translateY(5px) rotate(-2deg) scale(1.025, 0.975);
+  }
+  76% {
+    transform: translateY(-20px) rotate(1deg);
+  }
+}
+@keyframes dumpling-heartbeat {
+  0%,
+  100% {
+    transform: translateY(0) scale(1) rotate(0);
+  }
+  24% {
+    transform: translateY(-25px) scale(1.22) rotate(-8deg);
+  }
+  44% {
+    transform: translateY(0) scale(0.94) rotate(5deg);
+  }
+  66% {
+    transform: translateY(-15px) scale(1.12) rotate(-4deg);
+  }
+}
+@keyframes dumpling-steam {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  45% {
+    transform: translate(20px, -65px) scale(0.92, 1.08);
+    opacity: 0.35;
+  }
+  75% {
+    transform: translate(-10px, -20px) scale(1.05, 0.98);
+    opacity: 0.75;
+  }
+}
+@keyframes dumpling-love {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  24% {
+    opacity: 1;
+    transform: translateY(-10px);
+  }
+  72% {
+    opacity: 0.7;
+    transform: translateY(-110px);
+  }
+  100% {
+    transform: translateY(-170px);
+  }
+}

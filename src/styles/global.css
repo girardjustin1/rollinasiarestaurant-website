@@ -5,6 +5,7 @@
 @import './catering-menu.css';
 @import './our-story.css';
 @import './heat-motion.css';
+@import './dumpling-mascot.css';
 @layer reset {
   *,
   *::before,
