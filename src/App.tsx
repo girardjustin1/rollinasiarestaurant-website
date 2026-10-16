@@ -3,6 +3,8 @@ import { CateringPage } from './pages/CateringPage';
 import { OurStoryPage } from './pages/OurStoryPage';
 import { NewsletterConnection } from './components/NewsletterBand';
 import { subscribeToNewsletter } from './lib/newsletter';
+import { AnalyticsConsentProvider } from './components/AnalyticsConsent';
+import { googleAnalyticsMeasurementId } from './data/analytics';
 export default function App() {
   const path = window.location.pathname.replace(/\/$/, '');
   const page =
@@ -14,8 +16,12 @@ export default function App() {
       <MenuPage />
     );
   return (
-    <NewsletterConnection.Provider value={subscribeToNewsletter}>
-      {page}
-    </NewsletterConnection.Provider>
+    <AnalyticsConsentProvider
+      measurementId={import.meta.env.PROD ? googleAnalyticsMeasurementId : undefined}
+    >
+      <NewsletterConnection.Provider value={subscribeToNewsletter}>
+        {page}
+      </NewsletterConnection.Provider>
+    </AnalyticsConsentProvider>
   );
 }

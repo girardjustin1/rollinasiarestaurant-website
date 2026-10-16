@@ -434,5 +434,15 @@
   "I’d like opening news, kitchen stories, and offers. I can unsubscribe anytime.": "我愿意接收开业消息、厨房故事及优惠信息，且可随时退订。",
   "We’ll send a confirmation link before adding you to the newsletter.": "我们会先发送确认链接，确认后即可订阅最新消息。",
   "Please agree to receive the newsletter.": "请先同意订阅最新消息。",
-  "Check your inbox to confirm your signup. If you’re already subscribed, you’re all set.": "请查收邮件并确认订阅。如果您已订阅，则无需再次操作。"
+  "Check your inbox to confirm your signup. If you’re already subscribed, you’re all set.": "请查收邮件并确认订阅。如果您已订阅，则无需再次操作。",
+  "ANALYTICS COOKIES": "分析 Cookie",
+  "Your privacy. Your choice.": "你的隐私，由你决定。",
+  "We’d like to use Google Analytics to understand how visitors use our site. Analytics stays off unless you accept. You can change your choice anytime in the footer.": "我们希望使用 Google Analytics 了解访客如何使用我们的网站。只有在你同意后，分析功能才会开启。你可以随时通过页脚更改选择。",
+  "How Google uses data": "Google 如何使用数据",
+  "Current choice: Accepted": "当前选择：已同意",
+  "Current choice: Denied": "当前选择：已拒绝",
+  "Deny": "拒绝",
+  "Accept": "同意",
+  "Analytics preference saved.": "分析偏好设置已保存。",
+  "Analytics preferences": "分析偏好设置"
 }
