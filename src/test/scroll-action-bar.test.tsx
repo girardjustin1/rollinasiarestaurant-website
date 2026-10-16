@@ -47,10 +47,7 @@ describe('The scroll-up quick links', () => {
         'tel:+18572337099',
       );
       const directions = within(bar).getByRole('link', { name: /Get directions/ });
-      const url = new URL(directions.getAttribute('href')!);
-      expect(url.origin).toBe('https://www.google.com');
-      expect(url.pathname).toBe('/maps/dir/');
-      expect(url.searchParams.get('destination')).toBe('486 Main St, Woburn, MA 01801');
+      expect(directions).toHaveAttribute('href', 'https://maps.app.goo.gl/chTCKRpHdRXErHri7');
       expect(directions).toHaveAttribute('target', '_blank');
       expect(within(bar).getByRole('link', { name: /Follow us/ })).toHaveAttribute(
         'href',
