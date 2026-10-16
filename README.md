@@ -52,7 +52,7 @@ The reference screenshots inform layout, proportions, sticky navigation, rules, 
 
 Navigation is The Menu (homepage), Catering, Our Story, and Follow Us. Follow Us opens the supplied [Instagram profile](https://www.instagram.com/rolling_asia_woburn/) in a new tab from the header, mobile menu, and footer.
 
-Our Story alone uses an oxblood header and mobile navigation dialog with cream lettering, rules, and a cream variant of the supplied logo. Its centered two-line announcement flows into the matching video hero. The original red logo and cream navigation theme remain on Menu and Catering.
+Our Story uses the same announcement alignment, header spacing, and responsive navigation layout as Menu and Catering. Its oxblood header and mobile navigation dialog use cream lettering, rules, and a cream variant of the supplied logo to match the video hero.
 
 Our Story and both Catering concepts share `ScrollActionBar.tsx`: a fixed bottom bar appears after scrolling upward beyond the header, with The menu, the confirmed telephone number, Google Maps directions to 486 Main St, and Instagram. It hides on downward scroll and near the top, ignores tiny direction changes, and retains focused links during keyboard use. Hidden links are inert and excluded from the accessibility tree. Buttons fill upward in #C63B16 on hover or keyboard focus; reduced motion and `motion="off"` remove transitions. The four columns become a two-by-two grid on phones, with safe-area spacing. Styles are in `src/styles/scroll-action-bar.css`; existing Our Story and Catering page stories show the behavior. The menu page does not mount the bar.
 

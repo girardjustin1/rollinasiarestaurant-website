@@ -4,26 +4,13 @@
     background: var(--oxblood);
     color: var(--cream);
   }
-  .site-header.site-header--story {
-    padding-inline: 5%;
-  }
   .site-header--story .announcement {
-    flex-direction: column;
-    justify-content: center;
-    gap: 8px;
-    min-height: 88px;
-    padding-block: 16px;
     border-bottom-color: currentColor;
-    font-size: 11px;
-    text-align: center;
   }
   .site-header--story .desktop-nav a:is([aria-current], :hover) {
     box-shadow: 0 1px currentColor;
   }
   .navigation-dialog--story .nav-mascot {
-    width: 144px;
-    height: 144px;
-    max-height: none;
     padding: 12px;
     border-radius: 50%;
     background: var(--cream);
@@ -228,18 +215,6 @@
   }
 }
 @layer responsive {
-  @media (max-width: 760px) {
-    .site-header.site-header--story {
-      padding-inline: 7%;
-    }
-    .site-header--story .announcement {
-      min-height: 82px;
-      font-size: 10px;
-    }
-    .site-header--story .announcement .announcement-right {
-      display: flex;
-    }
-  }
   @media (max-width: 1000px) {
     .story-video-copy h1 {
       font-size: 10.6vw;
