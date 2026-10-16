@@ -6,6 +6,7 @@ import { promisify } from 'node:util';
 import sharp from 'sharp';
 import potrace from 'potrace';
 import { animateDumplingSvg } from './dumpling-motion.mjs';
+import { animateDeliverySvg } from './delivery-motion.mjs';
 
 const trace = promisify(potrace.trace);
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -63,6 +64,7 @@ for (const item of items) {
   });
   svg = svg.replace(/(<svg\b[^>]*>)/, `$1\n<title>Rollin’ Asia — ${item.title}</title>`);
   if (item.id === 'mascot-dumplings') svg = animateDumplingSvg(svg);
+  if (item.id === 'mascot-delivery') svg = animateDeliverySvg(svg);
   if (/<(?:image|rect|foreignObject)\b/i.test(svg) || /data:image|base64/i.test(svg)) {
     throw new Error(`Unexpected raster or background element: ${item.id}`);
   }
@@ -115,6 +117,12 @@ for (const item of items) {
       ? {
           motion:
             'Hover/focus happy hug, heartbeat, steam wisps, and floating hearts; respects reduced motion',
+        }
+      : {}),
+    ...(item.id === 'mascot-delivery'
+      ? {
+          motion:
+            'Hover/focus scooter ride, rolling wheel details, and trailing speed lines; respects reduced motion',
         }
       : {}),
   });

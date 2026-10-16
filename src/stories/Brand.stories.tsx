@@ -4,6 +4,7 @@ import { FoodImage } from '../components/FoodImage';
 import { menuItems, noodleConcepts } from '../data/menu';
 import { BrandIllustration } from '../components/BrandIllustration';
 import { DumplingMascot } from '../components/DumplingMascot';
+import { DeliveryMascot } from '../components/DeliveryMascot';
 import { illustrations } from '../data/illustrations';
 function BrandLibrary({
   mode,
@@ -80,6 +81,8 @@ function BrandLibrary({
               <div className={`illustration-preview illustration-preview--${surface}`}>
                 {illustration.id === 'mascot-dumplings' ? (
                   <DumplingMascot alt={illustration.title} />
+                ) : illustration.id === 'mascot-delivery' ? (
+                  <DeliveryMascot alt={illustration.title} />
                 ) : (
                   <BrandIllustration name={illustration.id} alt={illustration.title} />
                 )}

@@ -61,9 +61,10 @@
     "width": 2048,
     "height": 2048,
     "color": "#C63B16",
-    "bytes": 43812,
+    "bytes": 46719,
     "silhouetteOverlap": 0.98915,
-    "transparentFraction": 0.85895
+    "transparentFraction": 0.85895,
+    "motion": "Hover/focus scooter ride, rolling wheel details, and trailing speed lines; respects reduced motion"
   },
   {
     "id": "mascot-takeout",

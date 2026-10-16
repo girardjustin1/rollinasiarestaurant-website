@@ -2,6 +2,7 @@ import { useId } from 'react';
 import { BrandIcon, type IconName } from './BrandIcon';
 import { BrandIllustration } from './BrandIllustration';
 import { AnimatedBrandIcon } from './AnimatedBrandIcon';
+import { DeliveryMascot } from './DeliveryMascot';
 import type { StoryMotion } from './StoryVideoHero';
 
 const values: { id: string; title: string; copy: string; icon: IconName }[] = [
@@ -70,14 +71,16 @@ export function StoryValues({ motion = 'auto' }: { motion?: StoryMotion }) {
             )}
           </article>
         ))}
-        <div className="story-values-seal" aria-hidden="true">
-          <span className="eyebrow">FROM OUR FAMILY</span>
-          <p>
+        <div className="story-values-seal">
+          <span className="eyebrow" aria-hidden="true">
+            FROM OUR FAMILY
+          </span>
+          <p aria-hidden="true">
             To your
             <br />
             <em>table.</em>
           </p>
-          <BrandIcon name="noodles" />
+          <DeliveryMascot motion={motion} />
         </div>
       </div>
     </section>

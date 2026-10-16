@@ -97,25 +97,25 @@
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    gap: 14px;
-    width: min(85%, 260px);
+    gap: 8px;
+    width: min(94%, 310px);
     aspect-ratio: 1;
-    padding: 22px;
+    padding: 18px;
     border: 4px double currentColor;
     border-radius: 50%;
     text-align: center;
-    transform: rotate(-9deg);
+    transform: rotate(-5deg);
   }
   .story-values-seal .eyebrow {
     font-size: 9px;
   }
   .story-values-seal > p {
-    font: 42px / 0.95 var(--serif);
+    font: 32px / 0.95 var(--serif);
     letter-spacing: -0.035em;
   }
-  .story-values-seal > svg {
-    width: 34px;
-    height: 34px;
+  .story-values-seal > .delivery-mascot {
+    width: 55%;
+    margin: 0;
   }
   .story-explore {
     color: #c63b16;
@@ -286,9 +286,14 @@
       grid-column: 1 / -1;
       margin-bottom: 12px;
     }
-    .story-values-welcome,
-    .story-values-seal {
+    .story-values-welcome {
       display: none;
+    }
+    .story-values-seal {
+      grid-column: 1 / -1;
+      grid-row: auto;
+      width: min(100%, 260px);
+      margin-top: 14px;
     }
     .story-value-card {
       grid-column: auto;

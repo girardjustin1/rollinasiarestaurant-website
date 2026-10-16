@@ -7,6 +7,7 @@
 @import './story-sections.css';
 @import './heat-motion.css';
 @import './dumpling-mascot.css';
+@import './delivery-mascot.css';
 @import './newsletter.css';
 @layer reset {
   *,
