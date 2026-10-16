@@ -36,6 +36,9 @@
     font-size: 40px;
     line-height: 1;
   }
+  .tiny-star .ui-icon {
+    display: block;
+  }
   .menu-hero-image {
     position: relative;
     overflow: hidden;

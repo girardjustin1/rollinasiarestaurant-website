@@ -1,3 +1,4 @@
+import { BrandIcon } from './BrandIcon';
 import { useLocale } from '../i18n';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
@@ -63,7 +64,9 @@ export function StoryVideoHero({ motion = 'auto' }: { motion?: StoryMotion }) {
       <div className="story-video-footer">
         <a href="#our-family">
           {t('Meet Joy, Marcus & Leo ')}
-          <span aria-hidden="true">↓</span>
+          <span aria-hidden="true">
+            <BrandIcon name="arrow-down" className="ui-icon" />
+          </span>
         </a>
         {!failed && (
           <button

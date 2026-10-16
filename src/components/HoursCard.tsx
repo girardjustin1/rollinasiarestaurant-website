@@ -30,7 +30,7 @@ export function HoursCard({
           aria-label={t('Previous day')}
           onClick={() => setDay((current) => (current + 6) % 7)}
         >
-          ‹
+          <BrandIcon name="chevron-left" className="ui-icon" />
         </button>
         <h3 aria-live="polite">{t(dayNames[day])}</h3>
         <button
@@ -38,7 +38,7 @@ export function HoursCard({
           aria-label={t('Next day')}
           onClick={() => setDay((current) => (current + 1) % 7)}
         >
-          ›
+          <BrandIcon name="chevron-right" className="ui-icon" />
         </button>
       </div>
       <dl>

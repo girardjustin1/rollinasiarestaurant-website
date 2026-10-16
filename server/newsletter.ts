@@ -210,10 +210,12 @@ export function createNewsletterService({
     } catch {
       /* Keep the error page usable with incomplete configuration. */
     }
+    const arrow =
+      '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-left:8px"><path d="m11 37 26-26M11 11h26v26"/></svg>';
     const content =
       state === 'confirm'
-        ? `<form method="post" action="/api/newsletter-confirm"><input type="hidden" name="token" value="${escapeHtml(token)}"><button type="submit">${copy[2]} ↗</button></form>`
-        : `<a href="${site}">${copy[2]} ↗</a>`;
+        ? `<form method="post" action="/api/newsletter-confirm"><input type="hidden" name="token" value="${escapeHtml(token)}"><button type="submit">${copy[2]} ${arrow}</button></form>`
+        : `<a href="${site}">${copy[2]} ${arrow}</a>`;
     return new Response(
       `<!doctype html><html lang="${language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${copy[0]} — Rollin’ Asia</title><style>body{margin:0;background:#772622;color:#C63B16;font-family:Arial,sans-serif;min-height:100svh;display:grid;place-items:center}main{box-sizing:border-box;margin:24px;padding:clamp(28px,6vw,64px);max-width:640px;background:#F8F0DD;border:1px solid #C63B16}small{font-weight:bold;letter-spacing:.12em}h1{font:clamp(36px,6vw,58px)/1.05 Georgia,serif}p{font-size:18px;line-height:1.6;color:#772622}button,a{display:inline-block;margin-top:18px;background:#C63B16;color:#F8F0DD;border:0;border-radius:0;padding:18px 24px;font:700 16px Arial,sans-serif;text-decoration:none;cursor:pointer}button:hover,a:hover{background:#772622}button:focus-visible,a:focus-visible{outline:3px solid #772622;outline-offset:4px}</style></head><body><main><small>ROLLIN’ ASIA</small><h1>${copy[0]}</h1><p>${copy[1]}</p>${content}</main></body></html>`,
       {
@@ -321,7 +323,7 @@ export function createNewsletterService({
             ? '请确认订阅 Rollin’ Asia 的最新消息'
             : 'Confirm your signup — a little Joy is on the way',
           text: `Rollin’ Asia\n\n${title}\n\n${description}\n\n${button}: ${link}\n\n${ignore}\n486 Main St, Woburn, MA 01801`,
-          html: `<!doctype html><html lang="${language}"><body style="margin:0;background:#772622;padding:32px 16px;font-family:Arial,sans-serif"><table role="presentation" style="width:100%;max-width:600px;margin:auto;background:#F8F0DD;color:#C63B16;border-collapse:collapse"><tr><td style="padding:40px"><p style="font-weight:bold;letter-spacing:2px">ROLLIN’ ASIA</p><h1 style="font-family:Georgia,serif;font-size:40px;line-height:1.1">${title}</h1><p style="font-size:17px;line-height:1.6;color:#772622">${description}</p><p style="margin:32px 0"><a href="${escapeHtml(link)}" style="display:inline-block;padding:18px 24px;background:#C63B16;color:#F8F0DD;text-decoration:none;font-weight:bold">${button} ↗</a></p><p style="font-size:13px;line-height:1.6;color:#772622">${ignore}<br>486 Main St, Woburn, MA 01801</p></td></tr></table></body></html>`,
+          html: `<!doctype html><html lang="${language}"><body style="margin:0;background:#772622;padding:32px 16px;font-family:Arial,sans-serif"><table role="presentation" style="width:100%;max-width:600px;margin:auto;background:#F8F0DD;color:#C63B16;border-collapse:collapse"><tr><td style="padding:40px"><p style="font-weight:bold;letter-spacing:2px">ROLLIN’ ASIA</p><h1 style="font-family:Georgia,serif;font-size:40px;line-height:1.1">${title}</h1><p style="font-size:17px;line-height:1.6;color:#772622">${description}</p><p style="margin:32px 0"><a href="${escapeHtml(link)}" style="display:inline-block;padding:18px 24px;background:#C63B16;color:#F8F0DD;text-decoration:none;font-weight:bold">${button}</a></p><p style="font-size:13px;line-height:1.6;color:#772622">${ignore}<br>486 Main St, Woburn, MA 01801</p></td></tr></table></body></html>`,
         },
         `newsletter-confirm/${hash(email)}/${issued}`,
       );

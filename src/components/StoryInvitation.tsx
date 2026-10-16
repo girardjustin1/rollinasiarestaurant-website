@@ -1,3 +1,4 @@
+import { BrandIcon } from './BrandIcon';
 import { useLocale } from '../i18n';
 import { useId } from 'react';
 import { business } from '../data/business';
@@ -21,7 +22,9 @@ export function StoryInvitation() {
         <div className="story-invitation-actions">
           <a className="button" href="/">
             {t('Explore the menu ')}
-            <span aria-hidden="true">↗</span>
+            <span aria-hidden="true">
+              <BrandIcon name="arrow-up-right" className="ui-icon" />
+            </span>
           </a>
           {business.phone && phoneHref && (
             <a className="text-link" href={phoneHref}>

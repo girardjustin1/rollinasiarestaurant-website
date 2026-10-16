@@ -26,7 +26,9 @@ export function OrderPartners({
               rel="noopener noreferrer"
             >
               {t(name)}
-              <span aria-hidden="true">↗</span>
+              <span aria-hidden="true">
+                <BrandIcon name="arrow-up-right" className="ui-icon" />
+              </span>
             </a>
           ) : (
             <button className="button button--outline" key={name} disabled>

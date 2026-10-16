@@ -1,3 +1,4 @@
+import { BrandIcon } from './BrandIcon';
 import { useLocale } from '../i18n';
 import type { AnchorHTMLAttributes } from 'react';
 import { instagramUrl } from '../data/navigation';
@@ -14,7 +15,10 @@ export function InstagramLink({ children = 'Follow us', className = '', ...props
       target="_blank"
       rel="noopener noreferrer"
     >
-      {t(children)} <span aria-hidden="true">↗</span>
+      {t(children)}{' '}
+      <span aria-hidden="true">
+        <BrandIcon name="arrow-up-right" className="ui-icon" />
+      </span>
       <span className="sr-only"> {t(' (opens in a new tab)')}</span>
     </a>
   );
