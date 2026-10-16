@@ -46,9 +46,11 @@ export function ScrollActionBar({ motion = 'auto' }: { motion?: 'auto' | 'off' }
   const phoneHref = phoneNumber
     ? `tel:+${phoneNumber.length === 10 ? '1' : ''}${phoneNumber}`
     : '#contact';
-  const directionsHref = business.address
-    ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(business.address)}`
-    : '#contact';
+  const directionsHref =
+    business.directionsUrl ??
+    (business.address
+      ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(business.address)}`
+      : '#contact');
 
   return (
     <nav
