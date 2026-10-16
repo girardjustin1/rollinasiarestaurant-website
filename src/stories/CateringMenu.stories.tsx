@@ -21,3 +21,4 @@ export const Mobile: Story = { globals: { viewport: { value: 'mobile', isRotated
 export const SmallMobile: Story = {
   globals: { viewport: { value: 'smallMobile', isRotated: false } },
 };
+export const ReducedMotion: Story = { args: { motion: 'off' } };

@@ -169,15 +169,16 @@
     max-width: 560px;
     font-size: 15px;
   }
-  .catering-spice {
-    display: inline-flex;
-    vertical-align: middle;
-    margin-left: 8px;
+  .catering-dish-copy > .heat-indicator {
+    margin-top: 13px;
   }
-  .catering-spice img {
-    width: 22px;
-    height: 22px;
-    margin-left: -4px;
+  .catering-dish-copy .heat-reaction {
+    top: auto;
+    bottom: calc(100% + 8px);
+    border-radius: 12px 12px 12px 0;
+  }
+  .catering-dish-copy .heat-reaction::before {
+    inset: auto 0 -9px;
   }
   .catering-portions {
     display: grid;

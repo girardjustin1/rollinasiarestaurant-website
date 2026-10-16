@@ -466,9 +466,12 @@
       border-bottom: 0;
     }
     .catering-occasion-grid svg {
-      grid-row: span 2;
       width: 36px;
       height: 36px;
+    }
+    .catering-occasion-grid .animated-brand-icon {
+      grid-row: span 2;
+      align-self: start;
     }
     .catering-occasion-grid h3 {
       margin: 0;

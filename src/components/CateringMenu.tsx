@@ -1,5 +1,6 @@
 import { BrandIcon } from './BrandIcon';
 import { FoodImage } from './FoodImage';
+import { HeatIndicator } from './HeatIndicator';
 import {
   cateringContact,
   cateringEmailHref,
@@ -7,7 +8,7 @@ import {
   cateringPrice,
 } from '../data/catering';
 
-export function CateringMenu() {
+export function CateringMenu({ motion = 'auto' }: { motion?: 'auto' | 'off' }) {
   return (
     <section className="catering-menu" id="catering-menu" aria-labelledby="catering-menu-title">
       <div className="catering-menu-heading">
@@ -37,20 +38,20 @@ export function CateringMenu() {
       </div>
 
       <nav className="catering-menu-nav" aria-label="Catering menu categories">
-        <a href="#catering-noodles">
-          <BrandIcon name="noodles" />
+        <a href="#catering-noodles" data-icon-motion={motion}>
+          <BrandIcon name="noodles" className="category-icon" />
           Noodles
         </a>
-        <a href="#catering-appetizers">
-          <BrandIcon name="dumplings" />
+        <a href="#catering-appetizers" data-icon-motion={motion}>
+          <BrandIcon name="dumplings" className="category-icon" />
           Appetizers
         </a>
-        <a href="#catering-entrees">
-          <BrandIcon name="crispy-favorites" />
+        <a href="#catering-entrees" data-icon-motion={motion}>
+          <BrandIcon name="crispy-favorites" className="category-icon" />
           Entrées
         </a>
-        <a href="#catering-sides">
-          <BrandIcon name="rice-bowls" />
+        <a href="#catering-sides" data-icon-motion={motion}>
+          <BrandIcon name="rice-bowls" className="category-icon" />
           For the table
         </a>
       </nav>
@@ -123,24 +124,10 @@ export function CateringMenu() {
               >
                 <div className="catering-dish-copy">
                   <h4 id={`catering-dish-${dish.id}`}>{dish.name}</h4>
-                  {dish.chiliCount && (
-                    <span
-                      className="catering-spice"
-                      role="img"
-                      aria-label={`${dish.chiliCount} chili spice marker${dish.chiliCount === 1 ? '' : 's'}`}
-                    >
-                      {Array.from({ length: dish.chiliCount }, (_, index) => (
-                        <img
-                          key={index}
-                          src="/icons/rounded/accent-chili.svg"
-                          alt=""
-                          width="22"
-                          height="22"
-                        />
-                      ))}
-                    </span>
-                  )}
                   {dish.description && <p>{dish.description}</p>}
+                  {dish.chiliCount && (
+                    <HeatIndicator level={dish.chiliCount} dish={dish.name} motion={motion} />
+                  )}
                 </div>
                 <dl className="catering-portions" aria-label={`${dish.name} portions and prices`}>
                   {dish.portions.map((portion) => (

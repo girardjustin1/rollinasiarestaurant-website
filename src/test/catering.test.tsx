@@ -66,8 +66,19 @@ describe('The supplied catering menu', () => {
       expect(terms.map((t) => t.textContent)).toEqual(portions.map((p) => p[0]));
       expect(values.map((v) => v.textContent)).toEqual(portions.map((p) => p[1]));
     }
-    expect(screen.getAllByRole('img', { name: '3 chili spice markers' })).toHaveLength(2);
-    expect(screen.getByRole('img', { name: '1 chili spice marker' })).toBeInTheDocument();
+    for (const name of ['Chicken larb with salad', 'Papaya salad']) {
+      expect(
+        within(screen.getByRole('article', { name })).getByRole('button', {
+          name: `Spice icon: Hot for ${name}. Play chili animation`,
+        }),
+      ).toBeInTheDocument();
+    }
+    expect(
+      within(screen.getByRole('article', { name: 'Green curry' })).getByRole('button', {
+        name: 'Spice icon: Mild for Green curry. Play chili animation',
+      }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText('Heat idea')).not.toBeInTheDocument();
   });
 
   it('keeps noodle sizes and pricing by inquiry, with no invented guest yields', () => {

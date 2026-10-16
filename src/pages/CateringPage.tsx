@@ -1,6 +1,7 @@
 import { BrandIcon, type IconName } from '../components/BrandIcon';
 import { BrandIllustration } from '../components/BrandIllustration';
 import { DumplingMascot } from '../components/DumplingMascot';
+import { AnimatedBrandIcon } from '../components/AnimatedBrandIcon';
 import { FoodImage } from '../components/FoodImage';
 import { InstagramLink } from '../components/InstagramLink';
 import { SiteFooter } from '../components/SiteFooter';
@@ -57,7 +58,13 @@ const questions = [
 
 export type CateringConcept = 'editorial' | 'celebration';
 
-export function CateringPage({ concept = 'editorial' }: { concept?: CateringConcept }) {
+export function CateringPage({
+  concept = 'editorial',
+  motion = 'auto',
+}: {
+  concept?: CateringConcept;
+  motion?: 'auto' | 'off';
+}) {
   const celebration = concept === 'celebration';
   return (
     <>
@@ -123,7 +130,7 @@ export function CateringPage({ concept = 'editorial' }: { concept?: CateringConc
           </div>
         </section>
 
-        <CateringMenu />
+        <CateringMenu motion={motion} />
 
         <section className="catering-occasions" aria-labelledby="occasions-title">
           <div className="catering-section-heading">
@@ -137,7 +144,11 @@ export function CateringPage({ concept = 'editorial' }: { concept?: CateringConc
           <div className="catering-occasion-grid">
             {occasions.map((occasion) => (
               <article key={occasion.title}>
-                <BrandIcon name={occasion.icon} />
+                <AnimatedBrandIcon
+                  name={occasion.icon}
+                  label={`Animate ${occasion.title.toLowerCase().replace(/\.$/, '')} icon`}
+                  motion={motion}
+                />
                 <h3>{occasion.title}</h3>
                 <p>{occasion.copy}</p>
               </article>
@@ -200,8 +211,8 @@ export function CateringPage({ concept = 'editorial' }: { concept?: CateringConc
           <h2 id="favorites-title">A good spread starts here.</h2>
           <div>
             {favorites.map((favorite) => (
-              <a href={favorite.href} key={favorite.href}>
-                <BrandIcon name={favorite.icon} />
+              <a href={favorite.href} key={favorite.href} data-icon-motion={motion}>
+                <BrandIcon name={favorite.icon} className="category-icon" />
                 <span>{favorite.label}</span>
                 <span aria-hidden="true">↗</span>
               </a>
@@ -217,7 +228,7 @@ export function CateringPage({ concept = 'editorial' }: { concept?: CateringConc
               <br />
               <em>to gather?</em>
             </h2>
-            <DumplingMascot />
+            <DumplingMascot motion={motion} />
           </div>
           <div className="catering-inquiry-copy">
             <p>

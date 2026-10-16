@@ -13,8 +13,11 @@ const meta = {
       },
     },
   },
-  args: { concept: 'editorial' },
-  argTypes: { concept: { control: 'radio', options: ['editorial', 'celebration'] } },
+  args: { concept: 'editorial', motion: 'auto' },
+  argTypes: {
+    concept: { control: 'radio', options: ['editorial', 'celebration'] },
+    motion: { control: 'radio', options: ['auto', 'off'] },
+  },
 } satisfies Meta<typeof CateringPage>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -45,3 +48,4 @@ export const CelebrationSmallMobile: Story = {
   args: { concept: 'celebration' },
   globals: { viewport: { value: 'smallMobile', isRotated: false } },
 };
+export const ReducedMotion: Story = { args: { motion: 'off' } };

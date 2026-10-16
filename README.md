@@ -56,6 +56,8 @@ Catering has two responsive design directions inspired by the group-meal and off
 
 Edit catering dishes in `src/data/catering.ts`, the reusable menu in `src/components/CateringMenu.tsx`, and its responsive styling in `src/styles/catering-menu.css`. Storybook → Components → Catering menu isolates the menu at desktop, tablet, mobile, and 320px widths; Pages → Catering shows it in both full-page concepts.
 
+Catering’s category and favorite links use the same icon motion rules as the main menu. Occasion icons also play on keyboard focus or tap via `AnimatedBrandIcon`. Catering spice indicators reuse `HeatIndicator`, preserving the supplied one- and three-chili assignments. Motion is brief and honors system reduced motion; both catering story groups include a still preview.
+
 The 11 listed dishes reflect the supplied menu, including the confirmed chicken katsu and frozen dumpling packs. Shaanxi mixed noodles remains a working name; descriptions are draft copy rather than verified recipes.
 
 The five additional noodle ideas live in `noodleConcepts` and appear only in the clearly labeled **With Noodle Concepts** story. They are excluded from the default website menu.

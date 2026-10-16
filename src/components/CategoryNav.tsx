@@ -44,6 +44,7 @@ export function CategoryNav({
             <a
               key={category.id}
               className={active === category.id ? 'category-link is-active' : 'category-link'}
+              data-icon-motion={motion}
               href={`#${category.id}`}
               aria-current={active === category.id ? 'location' : undefined}
               onClick={(event) => {
