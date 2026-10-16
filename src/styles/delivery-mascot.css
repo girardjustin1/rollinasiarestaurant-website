@@ -1,0 +1,166 @@
+@layer components {
+  .delivery-mascot {
+    display: block;
+    width: 260px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #c63b16;
+    touch-action: manipulation;
+  }
+  .delivery-mascot > svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .delivery-mascot:focus-visible {
+    outline: 2px dashed currentColor;
+    outline-offset: 3px;
+    border-radius: 18px;
+  }
+  .delivery-mascot-rig {
+    transform-origin: 1024px 1650px;
+  }
+  .delivery-mascot-hub,
+  .delivery-mascot-wheel--rear {
+    transform-origin: 709px 1606px;
+  }
+  .delivery-mascot-wheel--front {
+    transform-origin: 1466px 1635px;
+  }
+  .delivery-mascot-wheel {
+    opacity: 0;
+  }
+  .illustration-preview > .delivery-mascot {
+    width: 100%;
+  }
+  .mascot-motion-preview .delivery-mascot {
+    width: 380px;
+    margin-top: 32px;
+  }
+  .delivery-badge {
+    position: relative;
+    width: 156px;
+    aspect-ratio: 1;
+    border: 4px double var(--brand-red);
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--brand-red);
+    box-shadow: 0 3px 12px rgb(48 37 29 / 12%);
+    transform: rotate(8deg);
+  }
+  .delivery-badge-type {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 750;
+    letter-spacing: 1.2px;
+    pointer-events: none;
+  }
+  .delivery-badge > .delivery-mascot {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 22px 18px;
+    border-radius: 50%;
+  }
+  .delivery-badge > .delivery-mascot:focus-visible {
+    outline-offset: 7px;
+    border-radius: 50%;
+  }
+  .delivery-badge > .delivery-mascot > svg {
+    transform: translateY(-5px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @layer components {
+    .delivery-mascot[data-motion='auto']:is(:hover, :focus-visible, [data-tapped='true']),
+    .story-values-seal:hover .delivery-mascot[data-motion='auto'] {
+      .delivery-mascot-rig {
+        animation: delivery-ride 1800ms ease-in-out both;
+      }
+      .delivery-mascot-hub {
+        animation: delivery-hub-spin 1800ms ease-in-out both;
+      }
+      .delivery-mascot-wheel {
+        animation: delivery-wheel-roll 1800ms ease-in-out both;
+      }
+      .delivery-mascot-speed--one {
+        animation: delivery-speed-streak 1800ms ease-out both;
+      }
+      .delivery-mascot-speed--two {
+        animation: delivery-speed-streak 1800ms 80ms ease-out both;
+      }
+    }
+  }
+}
+@keyframes delivery-ride {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  18% {
+    transform: translate(-25px, 8px) rotate(-1deg);
+  }
+  40% {
+    transform: translate(65px, -30px) rotate(1.5deg);
+  }
+  60% {
+    transform: translate(110px, -12px) rotate(-1deg);
+  }
+  82% {
+    transform: translate(35px, -20px) rotate(0.5deg);
+  }
+}
+@keyframes delivery-hub-spin {
+  to {
+    transform: rotate(720deg);
+  }
+}
+@keyframes delivery-wheel-roll {
+  0%,
+  100% {
+    opacity: 0;
+    transform: rotate(0);
+  }
+  15%,
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: rotate(720deg);
+  }
+}
+@keyframes delivery-speed-streak {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translateX(0) scaleX(1);
+  }
+  28% {
+    opacity: 0.15;
+    transform: translateX(-70px) scaleX(1.15);
+  }
+  30% {
+    opacity: 0;
+    transform: translateX(45px) scaleX(0.75);
+  }
+  52% {
+    opacity: 1;
+    transform: translateX(-10px) scaleX(1);
+  }
+  76% {
+    opacity: 0.25;
+    transform: translateX(-80px) scaleX(1.2);
+  }
+}

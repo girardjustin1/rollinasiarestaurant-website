@@ -1,0 +1,96 @@
+@layer base {
+  html[lang='zh-CN'] {
+    --sans: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+    --serif: 'Songti SC', 'STSong', 'Noto Serif CJK SC', serif;
+  }
+  html[lang='zh-CN'] :is(h1, h2, h3, .eyebrow) {
+    letter-spacing: 0;
+  }
+  html[lang='zh-CN'] :is(h1, h2, h3) {
+    line-height: 1.22;
+  }
+  html[lang='zh-CN'] em {
+    font-style: normal;
+  }
+}
+@layer components {
+  .announcement {
+    gap: 20px;
+  }
+  .rotating-announcement {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 8px;
+  }
+  .rotating-announcement > svg {
+    flex-shrink: 0;
+  }
+  .announcement-message {
+    transition: opacity 240ms ease;
+    opacity: 1;
+    text-align: left;
+    text-wrap: pretty;
+  }
+  .announcement-message[data-fading='true'] {
+    opacity: 0;
+  }
+  .language-switch {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  .language-switch button {
+    padding: 0 5px;
+    min-height: 44px;
+    min-width: 44px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.025em;
+  }
+  .language-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+  html[lang='zh-CN'] .brand-marquee-item > span {
+    font-family: var(--sans);
+    font-weight: 900;
+    letter-spacing: -0.025em;
+  }
+  html[lang='zh-CN'] .opening-dialog h2 {
+    font-size: clamp(32px, 5vw, 56px);
+  }
+  html[lang='zh-CN'] .delivery-badge-type {
+    letter-spacing: 0.05em;
+  }
+}
+@layer responsive {
+  @media (max-width: 760px) {
+    .announcement {
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 49px;
+    }
+    .rotating-announcement {
+      gap: 5px;
+    }
+    .announcement .rotating-announcement > svg {
+      width: 17px;
+      height: 17px;
+    }
+    .language-switch button {
+      padding: 0 3px;
+      font-size: 10px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .announcement-message {
+      transition: none;
+    }
+  }
+}

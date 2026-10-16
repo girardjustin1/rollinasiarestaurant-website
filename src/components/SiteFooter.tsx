@@ -1,0 +1,81 @@
+import { useLocale } from '../i18n';
+import { business, type Business } from '../data/business';
+import { HoursCard } from './HoursCard';
+import { NoodleRibbon } from './MenuHero';
+import { InstagramLink } from './InstagramLink';
+import { siteLinks } from '../data/navigation';
+import { NewsletterBand, type NewsletterSubscribe } from './NewsletterBand';
+export function SiteFooter({
+  details = business,
+  motion = 'auto',
+  onNewsletterSubscribe,
+}: {
+  details?: Business;
+  motion?: 'auto' | 'off';
+  onNewsletterSubscribe?: NewsletterSubscribe;
+}) {
+  const { t } = useLocale();
+  return (
+    <>
+      <NewsletterBand motion={motion} onSubscribe={onNewsletterSubscribe} />
+      <footer className="site-footer" id="contact">
+        <HoursCard details={details} />
+        <div className="footer-main">
+          <div className="footer-contacts">
+            <div>
+              <p className="eyebrow">{t('FIND US')}</p>
+              <p>{t(details.address ?? 'Location details coming soon')}</p>
+            </div>
+            <div>
+              <p className="eyebrow">{t('SAY HELLO')}</p>
+              <p>
+                {details.phone ? (
+                  <a href={`tel:${details.phone.replace(/[^+\d]/g, '')}`}>{t(details.phone)}</a>
+                ) : (
+                  t('Phone details coming soon')
+                )}
+              </p>
+            </div>
+            <div>
+              <p className="eyebrow">{t('GET IN TOUCH')}</p>
+              <p>
+                {details.email ? (
+                  <a href={`mailto:${details.email}`}>{t(details.email)}</a>
+                ) : (
+                  t('Contact details coming soon')
+                )}
+              </p>
+            </div>
+          </div>
+          <div className="footer-links">
+            <nav aria-label={t('Footer navigation')}>
+              {siteLinks.map((link) => (
+                <a key={link.href} href={link.href}>
+                  {t(link.label)}
+                </a>
+              ))}
+              <InstagramLink />
+            </nav>
+            <p>
+              {t('Good food.')}
+              <br />
+              {t('Good mood.')}
+              <br />
+              <em>{t('That’s how we roll.')}</em>
+            </p>
+          </div>
+          <div className="footer-baseline">
+            <span>
+              © {new Date().getFullYear()} {t(' Rollin’ Asia')}
+            </span>
+            <a href="#main-content">{t('Back to top ↑')}</a>
+          </div>
+          <div className="footer-seal" aria-hidden="true">
+            <img src="/brand/logo-chinese.svg" alt="" />
+          </div>
+          <NoodleRibbon className="footer-ribbon" />
+        </div>
+      </footer>
+    </>
+  );
+}

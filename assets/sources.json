@@ -1,0 +1,266 @@
+[
+  {
+    "id": "food-01",
+    "title": "Shaanxi mixed noodles",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_205113_453157b6-4a55-4cea-b7c0-5e180085ff36.png",
+    "source": "takeout-food-library",
+    "jobId": "453157b6-4a55-4cea-b7c0-5e180085ff36",
+    "generated": true
+  },
+  {
+    "id": "food-02",
+    "title": "Frozen dumpling pack",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_205112_9a464634-aafc-4621-99b2-7bcd16789943.png",
+    "source": "takeout-food-library",
+    "jobId": "9a464634-aafc-4621-99b2-7bcd16789943",
+    "generated": true
+  },
+  {
+    "id": "food-03",
+    "title": "Pork dumplings",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_205017_f7e6bfde-a181-424a-82b9-e7afde04ffeb.png",
+    "source": "takeout-food-library",
+    "jobId": "f7e6bfde-a181-424a-82b9-e7afde04ffeb",
+    "generated": true
+  },
+  {
+    "id": "food-04",
+    "title": "Beef dumplings",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_205017_52d10395-e7c4-45d6-bf7d-8281f2df5228.png",
+    "source": "takeout-food-library",
+    "jobId": "52d10395-e7c4-45d6-bf7d-8281f2df5228",
+    "generated": true
+  },
+  {
+    "id": "food-05",
+    "title": "Vegetable dumplings",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_205525_3deb78f6-16cd-4229-9da9-d0de533ad6a0.png",
+    "source": "takeout-food-library",
+    "jobId": "3deb78f6-16cd-4229-9da9-d0de533ad6a0",
+    "generated": true
+  },
+  {
+    "id": "food-06",
+    "title": "Bok choy dumplings",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_205523_385c5968-3cc5-46cd-9d6b-776b3c5ab098.png",
+    "source": "takeout-food-library",
+    "jobId": "385c5968-3cc5-46cd-9d6b-776b3c5ab098",
+    "generated": true
+  },
+  {
+    "id": "food-07",
+    "title": "Pork tonkatsu",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_205018_2336ba30-4471-486c-b8bc-1c30baefc1f0.png",
+    "source": "takeout-food-library",
+    "jobId": "2336ba30-4471-486c-b8bc-1c30baefc1f0",
+    "generated": true
+  },
+  {
+    "id": "food-08",
+    "title": "Chicken katsu",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_205151_4d455eec-c3a8-4a22-a2ff-720983ac0435.png",
+    "source": "takeout-food-library",
+    "jobId": "4d455eec-c3a8-4a22-a2ff-720983ac0435",
+    "generated": true
+  },
+  {
+    "id": "food-09",
+    "title": "Lu rou fan with egg",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_205112_8af5372a-78b1-4202-bc4b-7b3c2f835794.png",
+    "source": "takeout-food-library",
+    "jobId": "8af5372a-78b1-4202-bc4b-7b3c2f835794",
+    "generated": true
+  },
+  {
+    "id": "food-10",
+    "title": "Zha jiang mian",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_205113_82132629-b3b4-4b9d-8bd2-51d64d62b2a5.png",
+    "source": "takeout-food-library",
+    "jobId": "82132629-b3b4-4b9d-8bd2-51d64d62b2a5",
+    "generated": true
+  },
+  {
+    "id": "food-11",
+    "title": "Fried chicken",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_205019_3ea03333-8ab9-4f24-8de2-f1abb7010309.png",
+    "source": "takeout-food-library",
+    "jobId": "3ea03333-8ab9-4f24-8de2-f1abb7010309",
+    "generated": true
+  },
+  {
+    "id": "food-12",
+    "title": "Scallion-oil noodles",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_205151_fb58f23c-cd16-4c4a-af21-cb11b7ec2cd9.png",
+    "source": "takeout-food-library",
+    "jobId": "fb58f23c-cd16-4c4a-af21-cb11b7ec2cd9",
+    "generated": true
+  },
+  {
+    "id": "food-13",
+    "title": "Chili-oil broad noodles",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_205152_2345885b-3718-4fee-ae5c-90ea5e7dcd39.png",
+    "source": "takeout-food-library",
+    "jobId": "2345885b-3718-4fee-ae5c-90ea5e7dcd39",
+    "generated": true
+  },
+  {
+    "id": "food-14",
+    "title": "Braised-beef noodles",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_205152_d78c8c0a-ec6d-4e98-8afb-a97d40994867.png",
+    "source": "takeout-food-library",
+    "jobId": "d78c8c0a-ec6d-4e98-8afb-a97d40994867",
+    "generated": true
+  },
+  {
+    "id": "food-15",
+    "title": "Mushroom & bok choy noodles",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_205151_5d31ee9b-7493-4e34-834c-1c1ad30e93a2.png",
+    "source": "takeout-food-library",
+    "jobId": "5d31ee9b-7493-4e34-834c-1c1ad30e93a2",
+    "generated": true
+  },
+  {
+    "id": "food-16",
+    "title": "Ginger-scallion chicken noodles",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_205152_2da3ae02-3d8e-43b3-b236-41694857b651.png",
+    "source": "takeout-food-library",
+    "jobId": "2da3ae02-3d8e-43b3-b236-41694857b651",
+    "generated": true
+  },
+  {
+    "id": "campaign-01",
+    "title": "One bowl, one good bite",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_210805_a0954289-d576-41a2-9c8c-72a2b133d26a.png",
+    "source": "takeout-campaign",
+    "jobId": "a0954289-d576-41a2-9c8c-72a2b133d26a",
+    "generated": true
+  },
+  {
+    "id": "campaign-10",
+    "title": "One perfect dumpling",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_210818_d802601e-1cd4-47e9-b79f-21d47e594d22.png",
+    "source": "takeout-campaign",
+    "jobId": "d802601e-1cd4-47e9-b79f-21d47e594d22",
+    "generated": true
+  },
+  {
+    "id": "campaign-15",
+    "title": "Open for lunch",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_210822_3f51f8d2-697d-42cf-b5da-e75bfc6873d4.png",
+    "source": "takeout-campaign",
+    "jobId": "3f51f8d2-697d-42cf-b5da-e75bfc6873d4",
+    "generated": true
+  },
+  {
+    "id": "campaign-16",
+    "title": "A spoonful of home",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_210821_a17e7fe3-d4f2-4db4-8af5-c45a38284265.png",
+    "source": "takeout-campaign",
+    "jobId": "a17e7fe3-d4f2-4db4-8af5-c45a38284265",
+    "generated": true
+  },
+  {
+    "id": "campaign-19",
+    "title": "A little Joy for later",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_210825_8da32b60-2de7-4d1a-93e8-222e3715c80e.png",
+    "source": "takeout-campaign",
+    "jobId": "8da32b60-2de7-4d1a-93e8-222e3715c80e",
+    "generated": true
+  },
+  {
+    "id": "campaign-20",
+    "title": "Good food, good company",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_210825_e044c7ea-4dbc-4217-817f-0e0c457b5ef7.png",
+    "source": "takeout-campaign",
+    "jobId": "e044c7ea-4dbc-4217-817f-0e0c457b5ef7",
+    "generated": true
+  },
+  {
+    "id": "brand-01",
+    "title": "Hey, let’s roll",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_194715_1f053745-d9fd-4b12-8d9b-539f016ea585.png",
+    "source": "brand-exploration",
+    "jobId": "1f053745-d9fd-4b12-8d9b-539f016ea585",
+    "generated": true
+  },
+  {
+    "id": "brand-03",
+    "title": "Wok star",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_194714_9ccf9607-cc57-4469-9c8f-82cab2670554.png",
+    "source": "brand-exploration",
+    "jobId": "9ccf9607-cc57-4469-9c8f-82cab2670554",
+    "generated": true
+  },
+  {
+    "id": "brand-04",
+    "title": "Dumpling love",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_194715_127b8d31-c271-4485-ba27-e91b7a3877fb.png",
+    "source": "brand-exploration",
+    "jobId": "127b8d31-c271-4485-ba27-e91b7a3877fb",
+    "generated": true
+  },
+  {
+    "id": "brand-10",
+    "title": "You made our day",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_194721_e8e747c2-6dc7-4537-b232-1a44f409be3b.png",
+    "source": "brand-exploration",
+    "jobId": "e8e747c2-6dc7-4537-b232-1a44f409be3b",
+    "generated": true
+  },
+  {
+    "id": "brand-11",
+    "title": "Fine-line badges",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_194720_d7593741-cdda-48d6-bc26-1733fdbb7886.png",
+    "source": "brand-exploration",
+    "jobId": "d7593741-cdda-48d6-bc26-1733fdbb7886",
+    "generated": true
+  },
+  {
+    "id": "brand-12",
+    "title": "Rounded originals",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_194721_ec0b9cc5-2d4d-43f5-9144-3d7d77fec4e7.png",
+    "source": "brand-exploration",
+    "jobId": "ec0b9cc5-2d4d-43f5-9144-3d7d77fec4e7",
+    "generated": true
+  },
+  {
+    "id": "brand-13",
+    "title": "Retro takeout stamps",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_194729_11f251eb-22e5-45ad-968e-c04132c22f0d.png",
+    "source": "brand-exploration",
+    "jobId": "11f251eb-22e5-45ad-968e-c04132c22f0d",
+    "generated": true
+  },
+  {
+    "id": "catering-spread",
+    "title": "A table for everyone",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261016_004543_ee880343-3a50-4310-a80b-ab14ff6e1bcf.png",
+    "source": "catering-exploration",
+    "jobId": "ee880343-3a50-4310-a80b-ab14ff6e1bcf",
+    "generated": true
+  },
+  {
+    "id": "catering-noodles",
+    "title": "Noodles for the whole table",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261016_004544_a7dc2712-9efb-49da-be17-3fb5cb0224d7.png",
+    "source": "catering-exploration",
+    "jobId": "a7dc2712-9efb-49da-be17-3fb5cb0224d7",
+    "generated": true
+  },
+  {
+    "id": "catering-appetizers",
+    "title": "Pass something good",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261016_004543_001957e6-d2ac-4e33-a568-333b645c17b5.png",
+    "source": "catering-exploration",
+    "jobId": "001957e6-d2ac-4e33-a568-333b645c17b5",
+    "generated": true
+  },
+  {
+    "id": "catering-entrees",
+    "title": "The heart of the spread",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261016_004544_53fc39b8-4483-4902-a567-c26676c93b1f.png",
+    "source": "catering-exploration",
+    "jobId": "53fc39b8-4483-4902-a567-c26676c93b1f",
+    "generated": true
+  }
+]

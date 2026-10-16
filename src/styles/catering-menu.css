@@ -1,0 +1,361 @@
+@layer components {
+  .catering-menu {
+    padding: 76px 5% 0;
+  }
+  .catering-menu-heading {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 10%;
+    align-items: center;
+    margin-bottom: 48px;
+  }
+  .catering-menu-heading h2 {
+    color: var(--catering-red);
+    margin: 18px 0 24px;
+    font-size: clamp(44px, 5vw, 76px);
+  }
+  .catering-menu-heading > div > p:last-child {
+    max-width: 560px;
+    font-size: 17px;
+  }
+  .catering-notice {
+    border: 1px solid var(--line);
+    padding: 28px;
+  }
+  .catering-notice > img {
+    margin-bottom: 15px;
+  }
+  .catering-notice strong {
+    display: block;
+    font: 27px/1.1 var(--serif);
+    color: var(--catering-red);
+  }
+  .catering-notice p {
+    margin: 14px 0 20px;
+    font-size: 14px;
+  }
+  .catering-notice .text-link {
+    font-size: 12px;
+  }
+  .catering-menu-nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--catering-red);
+    margin-bottom: 48px;
+  }
+  .catering-menu-nav a {
+    min-height: 108px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 16px;
+    border-right: 1px solid var(--catering-red);
+    color: var(--catering-red);
+    font-size: 14px;
+    font-weight: 650;
+  }
+  .catering-menu-nav a:last-child {
+    border-right: 0;
+  }
+  .catering-menu-nav a:hover {
+    background: var(--catering-red);
+    color: var(--cream);
+  }
+  .catering-menu-nav svg {
+    width: 32px;
+    height: 32px;
+  }
+  .catering-noodle-feature {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    background: var(--oxblood);
+    color: var(--cream);
+    margin-bottom: 76px;
+    scroll-margin-top: 24px;
+  }
+  .catering-noodle-feature > img {
+    width: 100%;
+    height: 100%;
+    min-height: 440px;
+    object-fit: cover;
+  }
+  .catering-noodle-feature > div {
+    padding: 42px 11%;
+    align-self: center;
+  }
+  .catering-noodle-feature h3 {
+    font: clamp(38px, 3.5vw, 56px) / 1.05 var(--serif);
+    letter-spacing: -0.035em;
+    margin: 22px 0;
+  }
+  .catering-noodle-feature p {
+    font-size: 15px;
+  }
+  .catering-noodle-feature .eyebrow {
+    font-size: 10px;
+  }
+  .catering-noodle-feature ul {
+    padding: 0;
+    margin: 22px 0;
+    list-style: none;
+  }
+  .catering-noodle-feature li {
+    border-top: 1px solid #ffffff40;
+    padding: 11px 0;
+    font-weight: 550;
+  }
+  .catering-noodle-feature li:last-child {
+    border-bottom: 1px solid #ffffff40;
+  }
+  .catering-noodle-feature .catering-noodle-note {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .catering-noodle-feature .text-link {
+    margin-top: 22px;
+    color: var(--cream);
+    font-size: 12px;
+  }
+  .catering-menu-group {
+    margin-bottom: 64px;
+    scroll-margin-top: 24px;
+  }
+  .catering-menu-group > header {
+    border-top: 3px double var(--catering-red);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 28px 0;
+  }
+  .catering-menu-group h3 {
+    font: clamp(42px, 4.4vw, 66px) / 1.05 var(--serif);
+    color: var(--catering-red);
+    letter-spacing: -0.035em;
+    margin: 12px 0;
+  }
+  .catering-menu-group header p:last-child {
+    font-size: 15px;
+  }
+  .catering-dish-count {
+    font: 66px/1 var(--serif);
+    color: var(--catering-red);
+  }
+  .catering-group-photo {
+    width: 100%;
+    height: clamp(280px, 32vw, 470px);
+    object-fit: cover;
+    object-position: center 52%;
+    margin-bottom: 12px;
+  }
+  .catering-dish {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 7%;
+    padding: 30px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: center;
+  }
+  .catering-dish h4 {
+    display: inline;
+    font-size: 19px;
+    font-weight: 650;
+    color: var(--catering-red);
+    margin: 0;
+  }
+  .catering-dish-copy p {
+    margin-top: 9px;
+    max-width: 560px;
+    font-size: 15px;
+  }
+  .catering-dish-copy > .heat-indicator {
+    margin-top: 13px;
+  }
+  .catering-dish-copy .heat-reaction {
+    top: auto;
+    bottom: calc(100% + 8px);
+    border-radius: 12px 12px 12px 0;
+  }
+  .catering-dish-copy .heat-reaction::before {
+    inset: auto 0 -9px;
+  }
+  .catering-portions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+  }
+  .catering-portions > div {
+    padding: 0 20px;
+    border-left: 1px solid var(--line);
+  }
+  .catering-portions dt {
+    font-size: 12px;
+  }
+  .catering-portions dd {
+    color: var(--catering-red);
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-top: 5px;
+  }
+  .catering-menu-footnote {
+    border-top: 1px solid var(--line);
+    padding: 24px 0 46px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8%;
+    font-size: 12px;
+  }
+  .catering-menu-footnote p {
+    max-width: 620px;
+  }
+  .catering-direct-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 22px;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+  .catering-direct-contact a {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+}
+@layer responsive {
+  @media (max-width: 900px) {
+    .catering-menu {
+      padding-top: 48px;
+    }
+    .catering-menu-heading {
+      gap: 5%;
+      grid-template-columns: 1fr 0.8fr;
+    }
+    .catering-notice {
+      padding: 22px;
+    }
+    .catering-menu-nav a {
+      flex-direction: column;
+      gap: 8px;
+    }
+    .catering-noodle-feature > div {
+      padding: 30px 8%;
+    }
+    .catering-noodle-feature > img {
+      min-height: 500px;
+    }
+    .catering-dish {
+      gap: 4%;
+      grid-template-columns: 1.2fr 1fr;
+    }
+    .catering-portions > div {
+      padding: 0 14px;
+    }
+  }
+  @media (max-width: 760px) {
+    .catering-menu {
+      padding: 42px 7% 0;
+    }
+    .catering-menu-heading {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+    .catering-menu-heading h2 {
+      font-size: clamp(40px, 9vw, 62px);
+    }
+    .catering-menu-heading > div > p:last-child {
+      font-size: 15px;
+    }
+    .catering-notice {
+      padding: 22px;
+    }
+    .catering-menu-nav {
+      margin-bottom: 28px;
+      grid-template-columns: 1fr 1fr;
+    }
+    .catering-menu-nav a {
+      min-height: 88px;
+      flex-direction: row;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .catering-menu-nav a:nth-child(even) {
+      border-right: 0;
+    }
+    .catering-menu-nav a:nth-child(-n + 2) {
+      border-bottom: 1px solid var(--catering-red);
+    }
+    .catering-menu-nav svg {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    .catering-noodle-feature {
+      grid-template-columns: 1fr;
+      margin-bottom: 44px;
+    }
+    .catering-noodle-feature > img {
+      height: 300px;
+      min-height: 0;
+    }
+    .catering-noodle-feature > div {
+      padding: 30px 8% 36px;
+    }
+    .catering-noodle-feature h3 {
+      font-size: clamp(37px, 9vw, 52px);
+    }
+    .catering-menu-group {
+      margin-bottom: 42px;
+    }
+    .catering-menu-group > header {
+      padding: 25px 0;
+      align-items: flex-start;
+    }
+    .catering-menu-group h3 {
+      font-size: 43px;
+    }
+    .catering-menu-group header p:last-child {
+      font-size: 14px;
+    }
+    .catering-dish-count {
+      font-size: 44px;
+      padding-top: 26px;
+    }
+    .catering-group-photo {
+      height: 280px;
+      margin-bottom: 0;
+    }
+    .catering-dish {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 26px 0;
+    }
+    .catering-dish h4 {
+      font-size: 18px;
+    }
+    .catering-dish-copy p {
+      font-size: 14px;
+    }
+    .catering-portions {
+      max-width: 350px;
+    }
+    .catering-portions > div {
+      padding: 0 20px;
+    }
+    .catering-portions > div:first-child {
+      border: 0;
+      padding-left: 0;
+    }
+    .catering-portions dd {
+      font-size: 26px;
+    }
+    .catering-menu-footnote {
+      flex-direction: column;
+      gap: 13px;
+      padding-bottom: 36px;
+    }
+  }
+}

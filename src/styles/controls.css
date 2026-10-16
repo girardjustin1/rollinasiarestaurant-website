@@ -1,0 +1,155 @@
+/* Shared control treatment comes after responsive component styles so every
+   button keeps its hard edges, including focus states and the mobile signup. */
+@layer controls {
+  :is(
+    button,
+    .button,
+    .text-link,
+    .scroll-action-bar a,
+    .category-link,
+    .catering-menu-nav a,
+    .catering-favorites a,
+    .photo-open
+  ) {
+    border-radius: 0;
+  }
+
+  /* A background layer wipes upward behind text without extra wrappers or
+     clipping SVG motion, focus rings, and reaction captions. */
+  :is(
+    button:not(.menu-item-photo, .dumpling-mascot, .delivery-mascot, .language-toggle),
+    .button,
+    .text-link,
+    .scroll-action-bar a,
+    .category-link,
+    .catering-menu-nav a,
+    .catering-favorites a,
+    .photo-open
+  ) {
+    background-color: var(--control-surface, transparent);
+    background-image: linear-gradient(
+      var(--control-fill, var(--brand-red)),
+      var(--control-fill, var(--brand-red))
+    );
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: 100% 0%;
+  }
+
+  .button {
+    --control-surface: var(--cream);
+    border-color: var(--brand-red);
+    color: var(--brand-red);
+  }
+  :is(.newsletter-field button, .heat-trigger, .category-link, .photo-open) {
+    --control-surface: var(--cream);
+  }
+  .category-link.is-active {
+    --control-surface: var(--brand-red);
+    --control-fill: var(--oxblood);
+    color: var(--cream);
+  }
+  .brand-marquee-control {
+    --control-surface: var(--brand-red);
+    --control-fill: var(--oxblood);
+  }
+  .opening-dialog {
+    --control-outline: var(--brand-red);
+  }
+  .catering-page--celebration .catering-intro .text-link {
+    --control-fill: var(--oxblood);
+  }
+  .story-video-toggle {
+    --control-surface: #3a171b55;
+  }
+  :is(
+    .site-header--story,
+    .navigation-dialog--story,
+    .newsletter-band,
+    .story-video-hero,
+    .catering-inquiry,
+    .site-footer
+  ) {
+    --control-outline: var(--cream);
+  }
+
+  :is(
+      button:not(.menu-item-photo, .dumpling-mascot, .delivery-mascot, .language-toggle),
+      .button,
+      .text-link,
+      .scroll-action-bar a,
+      .category-link,
+      .catering-menu-nav a,
+      .catering-favorites a
+    ):not(:disabled):focus-visible {
+    background-size: 100% 100%;
+    color: var(--cream);
+    outline: 2px solid var(--control-outline, var(--oxblood));
+    outline-offset: 3px;
+  }
+  .heat-trigger:focus-visible .heat-art {
+    filter: brightness(0) invert(1);
+  }
+
+  /* Photo targets retain the food image; their square action marker gets
+     the same fill. Mascot artwork retains its existing illustrated gestures. */
+  .menu-item-photo:focus-visible .photo-open {
+    background-size: 100% 100%;
+    color: var(--cream);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  @layer controls {
+    :is(
+        button:not(.menu-item-photo, .dumpling-mascot, .delivery-mascot, .language-toggle),
+        .button,
+        .text-link,
+        .scroll-action-bar a,
+        .category-link,
+        .catering-menu-nav a,
+        .catering-favorites a
+      ):not(:disabled):hover {
+      background-size: 100% 100%;
+      color: var(--cream);
+    }
+    .heat-trigger:hover .heat-art {
+      filter: brightness(0) invert(1);
+    }
+    .menu-item-photo:hover .photo-open {
+      background-size: 100% 100%;
+      color: var(--cream);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @layer controls {
+    :is(
+      button:not(.menu-item-photo, .dumpling-mascot, .delivery-mascot, .language-toggle),
+      .button,
+      .text-link,
+      .scroll-action-bar a,
+      .category-link,
+      .catering-menu-nav a,
+      .catering-favorites a,
+      .photo-open
+    ) {
+      transition:
+        background-size 240ms cubic-bezier(0.22, 1, 0.36, 1),
+        color 240ms ease;
+    }
+  }
+}
+
+@layer controls {
+  button:disabled {
+    background-size: 100% 0%;
+    transition: none;
+  }
+  :is([data-motion='off'], [data-icon-motion='off']),
+  :is([data-motion='off'], [data-icon-motion='off'])
+    :is(button, .button, .text-link, .category-link, .photo-open, a) {
+    transition: none;
+  }
+}
