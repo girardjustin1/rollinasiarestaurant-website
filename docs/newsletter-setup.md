@@ -39,6 +39,7 @@ Preserve Google Workspace MX and TXT records when adjusting website DNS. Recheck
 - `POST /api/newsletter` validates the address, explicit newsletter consent, source, and language. It rejects cross-origin submissions and oversized/non-JSON requests and silently discards the hidden bot field.
 - A new contact is stored as pending and globally unsubscribed, outside the newsletter segment. Resend sends a branded confirmation email in English or Simplified Chinese.
 - The confirmation link expires after 48 hours. Opening it is read-only; the visitor presses **Confirm my signup** to activate the subscription. This prevents email scanners from subscribing people automatically.
+- Confirmation uses the signed, expiring token as its authorization, so it works when an email browser omits `Origin` or sends `null`. Explicit foreign origins are rejected. The public signup endpoint continues to require a same-origin request.
 - Confirmation adds the contact to the segment, records the confirmation timestamp, clears the token hash, and enables the new subscription.
 - Existing confirmed contacts and prior global unsubscribes are preserved. Replaying an old confirmation link cannot reverse an unsubscribe.
 - Confirmation requests are limited per email address using persistent Resend properties: at least 60 seconds between attempts and at most three per hour. Resend’s idempotency key deduplicates concurrent sends in the same minute. These are email-level controls, not a distributed IP firewall.
