@@ -6,21 +6,19 @@
     position: relative;
     isolation: isolate;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     place-items: center;
-    min-height: clamp(660px, 57vw, 840px);
-    padding: 70px 5% 110px;
+    padding: 48px 5% 96px;
     overflow: hidden;
     background: var(--oxblood);
     color: var(--cream);
   }
   .story-video-stage {
-    position: absolute;
-    top: 48px;
-    bottom: 48px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(64vw, 700px);
-    border-radius: 54px;
+    position: relative;
+    grid-area: 1 / 1;
+    width: min(100%, 420px, calc(76svh * 9 / 16));
+    aspect-ratio: 9 / 16;
+    border-radius: 36px;
     overflow: hidden;
     z-index: -1;
     background: #3b211b;
@@ -32,6 +30,8 @@
     background: linear-gradient(180deg, #28151035, #28151060 55%, #28151070);
   }
   .story-video-stage video {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
     height: 100%;
@@ -39,6 +39,7 @@
     object-position: center 60%;
   }
   .story-video-copy {
+    grid-area: 1 / 1;
     text-align: center;
     width: 100%;
     padding-top: 20px;
@@ -264,9 +265,6 @@
     .story-video-copy h1 {
       font-size: 10.6vw;
     }
-    .story-video-stage {
-      width: 70vw;
-    }
     .story-family-copy {
       padding: 42px 9%;
     }
@@ -302,13 +300,9 @@
   }
   @media (max-width: 600px) {
     .story-video-hero {
-      min-height: 610px;
-      padding: 50px 6% 108px;
+      padding: 30px 7% 96px;
     }
     .story-video-stage {
-      top: 30px;
-      bottom: 90px;
-      width: 85%;
       border-radius: 30px;
     }
     .story-video-copy {
@@ -319,7 +313,7 @@
       margin-bottom: 33px;
     }
     .story-video-copy h1 {
-      font-size: clamp(52px, 12.2vw, 73px);
+      font-size: clamp(38px, 11.8vw, 71px);
       line-height: 1;
     }
     .story-video-deck {

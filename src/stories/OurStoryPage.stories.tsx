@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'An oversized headline over a muted kitchen-video loop, followed by brand purpose, Joy’s roots and career change, the confirmed family story, and links to the menu and catering. The video respects reduced motion and includes a pause control; the original family photo remains unchanged.',
+          'An oversized headline over a centered 9:16 portrait kitchen-video loop, followed by brand purpose, Joy’s roots and career change, the confirmed family story, and links to the menu and catering. The video frame scales with the viewport, respects reduced motion, and includes a pause control; the original family photo remains unchanged.',
       },
     },
   },
