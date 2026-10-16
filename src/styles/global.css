@@ -10,6 +10,7 @@
 @import './delivery-mascot.css';
 @import './newsletter.css';
 @import './scroll-action-bar.css';
+@import './opening-announcement.css';
 @layer reset {
   *,
   *::before,

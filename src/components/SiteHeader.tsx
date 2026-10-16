@@ -4,6 +4,7 @@ import { BrandIllustration } from './BrandIllustration';
 import { InstagramLink } from './InstagramLink';
 import { siteLinks, type SitePage } from '../data/navigation';
 import { ScrollActionBar } from './ScrollActionBar';
+import { OpeningAnnouncement } from './OpeningAnnouncement';
 
 export function SiteHeader({
   page = 'menu',
@@ -32,6 +33,7 @@ export function SiteHeader({
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
+      <OpeningAnnouncement />
       <header className={`site-header${storyTheme ? ' site-header--story' : ''}`}>
         <div className="announcement">
           <span>
