@@ -857,22 +857,10 @@
     position: absolute;
     object-fit: cover;
   }
-  .round-stamp {
-    display: grid;
-    place-content: center;
-    text-align: center;
+  .takeout-band-image > .delivery-badge {
     position: absolute;
     top: 25px;
     right: 25px;
-    width: 105px;
-    height: 105px;
-    border-radius: 100%;
-    border: 3px double var(--cream);
-    background: var(--red-surface);
-    font-size: 12px;
-    font-weight: 650;
-    line-height: 1.6;
-    transform: rotate(12deg);
   }
   .site-footer {
     background: var(--oxblood);
@@ -1468,10 +1456,8 @@
     .takeout-band-image > img {
       object-position: center 55%;
     }
-    .round-stamp {
-      width: 90px;
-      height: 90px;
-      font-size: 10px;
+    .takeout-band-image > .delivery-badge {
+      width: 132px;
       top: 20px;
       right: 20px;
     }

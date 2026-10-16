@@ -42,6 +42,45 @@
     width: 380px;
     margin-top: 32px;
   }
+  .delivery-badge {
+    position: relative;
+    width: 156px;
+    aspect-ratio: 1;
+    border: 4px double var(--brand-red);
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--brand-red);
+    box-shadow: 0 3px 12px rgb(48 37 29 / 12%);
+    transform: rotate(8deg);
+  }
+  .delivery-badge-type {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 750;
+    letter-spacing: 1.2px;
+    pointer-events: none;
+  }
+  .delivery-badge > .delivery-mascot {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 22px 18px;
+    border-radius: 50%;
+  }
+  .delivery-badge > .delivery-mascot:focus-visible {
+    outline-offset: 7px;
+    border-radius: 50%;
+  }
+  .delivery-badge > .delivery-mascot > svg {
+    transform: translateY(-5px);
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   @layer components {

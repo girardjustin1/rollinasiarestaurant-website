@@ -1,6 +1,8 @@
 import { FoodImage } from './FoodImage';
 import { OrderPartners } from './OrderPartners';
-export function TakeoutBand() {
+import { DeliveryBadge } from './DeliveryBadge';
+import type { StoryMotion } from './StoryVideoHero';
+export function TakeoutBand({ motion = 'auto' }: { motion?: StoryMotion }) {
   return (
     <section className="takeout-band" id="delivery" aria-labelledby="takeout-title">
       <div className="takeout-band-copy">
@@ -23,11 +25,7 @@ export function TakeoutBand() {
           alt="Hands holding a Rollin’ Asia noodle bowl and lifting noodles with chopsticks"
           sizes="(max-width: 700px) 100vw, 50vw"
         />
-        <span className="round-stamp" aria-hidden="true">
-          GOOD FOOD
-          <br />✳<br />
-          GOOD MOOD
-        </span>
+        <DeliveryBadge motion={motion} />
       </div>
     </section>
   );

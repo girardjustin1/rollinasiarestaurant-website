@@ -31,7 +31,7 @@ export const BetweenDeliveryAndFooter: Story = {
   render: (args) => (
     <>
       <main id="main-content">
-        <TakeoutBand />
+        <TakeoutBand motion={args.motion} />
       </main>
       <SiteFooter motion={args.motion} />
     </>
