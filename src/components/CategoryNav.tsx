@@ -2,6 +2,16 @@ import { useEffect, useRef } from 'react';
 import { categories, type CategoryId } from '../data/menu';
 import { BrandIcon } from './BrandIcon';
 
+function alignCategory(container: HTMLDivElement | null, id: CategoryId, motion: 'auto' | 'off') {
+  const element = container?.querySelector<HTMLAnchorElement>(`[href="#${id}"]`);
+  if (!container || !element || container.scrollWidth <= container.clientWidth) return;
+  const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  container.scrollTo({
+    left: element.offsetLeft,
+    behavior: motion === 'off' || reducedMotion ? 'instant' : 'smooth',
+  });
+}
+
 export function CategoryNav({
   active = 'noodles',
   onSelect,
@@ -13,17 +23,8 @@ export function CategoryNav({
 }) {
   const track = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const element = track.current?.querySelector<HTMLAnchorElement>(`[href="#${active}"]`);
-    if (element && track.current && track.current.scrollWidth > track.current.clientWidth) {
-      track.current.scrollTo({
-        left:
-          element.offsetLeft -
-          track.current.offsetLeft -
-          (track.current.clientWidth - element.clientWidth) / 2,
-        behavior: 'smooth',
-      });
-    }
-  }, [active]);
+    alignCategory(track.current, active, motion);
+  }, [active, motion]);
   return (
     <div className="category-sticky">
       <div className="service-note">
@@ -46,6 +47,7 @@ export function CategoryNav({
               href={`#${category.id}`}
               aria-current={active === category.id ? 'location' : undefined}
               onClick={(event) => {
+                alignCategory(track.current, category.id, motion);
                 if (onSelect) {
                   event.preventDefault();
                   onSelect(category.id);
