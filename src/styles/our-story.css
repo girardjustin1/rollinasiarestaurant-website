@@ -178,7 +178,7 @@
   .story-family {
     display: grid;
     grid-template-columns: 1.1fr 1fr;
-    background: #e8e5c8;
+    background: var(--cream);
     scroll-margin-top: 24px;
   }
   .story-family-portrait {
