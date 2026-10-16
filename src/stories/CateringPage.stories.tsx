@@ -9,7 +9,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Two catering directions with original draft copy inspired by the group-meal and offsite-gathering content of Momofuku’s events page. Catering menus, prices, quantities, and fulfillment details need confirmation. Instagram is the inquiry route; there is no order or booking form.',
+          'Two responsive catering directions with the restaurant-supplied menu: 11 dishes, exact portion sizes and USD prices, spice markers, email/phone inquiries, and a three-day advance notice. Noodle catering portions and prices are by inquiry; no guest yields are invented. Generated tray photography is illustrative. There is no checkout or booking form.',
       },
     },
   },

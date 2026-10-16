@@ -5,6 +5,7 @@ import App from '../App';
 import { CateringPage } from '../pages/CateringPage';
 import { MenuPage } from '../pages/MenuPage';
 import { instagramUrl } from '../data/navigation';
+import { cateringEmailHref } from '../data/catering';
 
 afterEach(() => window.history.replaceState({}, '', '/'));
 
@@ -77,17 +78,19 @@ describe('Catering concepts', () => {
   it.each([
     ['editorial', /Good food\.\s*Great company\./],
     ['celebration', /Bring your people\.\s*We’ll bring the noodles\./],
-  ] as const)(
-    'shows the %s direction with an Instagram inquiry and menu links',
-    (concept, title) => {
-      render(<CateringPage concept={concept} />);
-      expect(screen.getByRole('heading', { name: title, level: 1 })).toBeInTheDocument();
-      expect(screen.getByRole('link', { name: /Let’s talk catering/ })).toHaveAttribute(
-        'href',
-        instagramUrl,
-      );
-      expect(screen.getByRole('link', { name: 'Noodles' })).toHaveAttribute('href', '/#noodles');
-      expect(screen.getByText('What about pickup and delivery?')).toBeInTheDocument();
-    },
-  );
+  ] as const)('shows the %s direction with an email inquiry and menu links', (concept, title) => {
+    render(<CateringPage concept={concept} />);
+    expect(screen.getByRole('heading', { name: title, level: 1 })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Let’s talk catering/ })).toHaveAttribute(
+      'href',
+      cateringEmailHref,
+    );
+    expect(
+      within(screen.getByRole('navigation', { name: 'Catering menu categories' })).getByRole(
+        'link',
+        { name: 'Noodles' },
+      ),
+    ).toHaveAttribute('href', '#catering-noodles');
+    expect(screen.getByText('What about pickup and delivery?')).toBeInTheDocument();
+  });
 });

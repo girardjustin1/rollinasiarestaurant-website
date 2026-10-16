@@ -2,6 +2,7 @@
 @import './category-motion.css';
 @import './menu-hero.css';
 @import './catering.css';
+@import './catering-menu.css';
 @layer reset {
   *,
   *::before,

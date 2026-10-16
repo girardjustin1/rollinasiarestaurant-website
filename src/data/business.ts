@@ -9,7 +9,11 @@ export type Business = {
 };
 
 // Replace only with confirmed restaurant details. Sunday = 0, Saturday = 6.
-export const business: Business = { hours: [null, null, null, null, null, null, null] };
+export const business: Business = {
+  phone: '(857) 233-7099',
+  email: 'rollingasiafood@gmail.com',
+  hours: [null, null, null, null, null, null, null],
+};
 export const easternTimeZone = 'America/New_York';
 export function easternDay(date: Date) {
   const day = new Intl.DateTimeFormat('en-US', {

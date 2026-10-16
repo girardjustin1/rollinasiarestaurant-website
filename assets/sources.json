@@ -177,7 +177,7 @@
   },
   {
     "id": "brand-01",
-    "title": "Hey, let\u2019s roll",
+    "title": "Hey, let’s roll",
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_194715_1f053745-d9fd-4b12-8d9b-539f016ea585.png",
     "source": "brand-exploration",
     "jobId": "1f053745-d9fd-4b12-8d9b-539f016ea585",
@@ -229,6 +229,38 @@
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261015_194729_11f251eb-22e5-45ad-968e-c04132c22f0d.png",
     "source": "brand-exploration",
     "jobId": "11f251eb-22e5-45ad-968e-c04132c22f0d",
+    "generated": true
+  },
+  {
+    "id": "catering-spread",
+    "title": "A table for everyone",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261016_004543_ee880343-3a50-4310-a80b-ab14ff6e1bcf.png",
+    "source": "catering-exploration",
+    "jobId": "ee880343-3a50-4310-a80b-ab14ff6e1bcf",
+    "generated": true
+  },
+  {
+    "id": "catering-noodles",
+    "title": "Noodles for the whole table",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261016_004544_a7dc2712-9efb-49da-be17-3fb5cb0224d7.png",
+    "source": "catering-exploration",
+    "jobId": "a7dc2712-9efb-49da-be17-3fb5cb0224d7",
+    "generated": true
+  },
+  {
+    "id": "catering-appetizers",
+    "title": "Pass something good",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261016_004543_001957e6-d2ac-4e33-a568-333b645c17b5.png",
+    "source": "catering-exploration",
+    "jobId": "001957e6-d2ac-4e33-a568-333b645c17b5",
+    "generated": true
+  },
+  {
+    "id": "catering-entrees",
+    "title": "The heart of the spread",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3Gmhj1iVJ8zCz1rVVsQBE2higBy/hf_20261016_004544_53fc39b8-4483-4902-a567-c26676c93b1f.png",
+    "source": "catering-exploration",
+    "jobId": "53fc39b8-4483-4902-a567-c26676c93b1f",
     "generated": true
   }
 ]

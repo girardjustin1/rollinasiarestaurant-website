@@ -52,7 +52,9 @@ The reference screenshots inform layout, proportions, sticky navigation, rules, 
 
 Navigation is The Menu (homepage), Catering, Our Story, and Follow Us. Follow Us opens the supplied [Instagram profile](https://www.instagram.com/rolling_asia_woburn/) in a new tab from the header, mobile menu, and footer.
 
-Catering has two original design/copy directions inspired by the group-meal and offsite-gathering structure of the [Momofuku events reference](https://www.momofuku.com/restaurants/noodle-bar-east-village/events). The copy focuses on team lunches, family meals, and gatherings around Rollin’ Asia’s own menu. Catering menus, prices, quantities, pickup/delivery arrangements, and timing remain draft details for review. The working inquiry CTA links to Instagram; there is no form, booking backend, or ordering mechanism.
+Catering has two responsive design directions inspired by the group-meal and offsite-gathering structure of the [Momofuku events reference](https://www.momofuku.com/restaurants/noodle-bar-east-village/events). Both include the restaurant-supplied 11-dish catering menu, exact USD prices and portion labels, chili markers, email/phone inquiries, and the required three-day notice. Shaanxi mixed noodles and Zha jiang mian are featured for catering inquiries, with sizes and prices to be confirmed. No guest yields are inferred. Pickup/delivery arrangements are confirmed by inquiry; there is no form, booking backend, or checkout. Four new illustrative catering tray images follow the existing cream and #C63B16 branding.
+
+Edit catering dishes in `src/data/catering.ts`, the reusable menu in `src/components/CateringMenu.tsx`, and its responsive styling in `src/styles/catering-menu.css`. Storybook → Components → Catering menu isolates the menu at desktop, tablet, mobile, and 320px widths; Pages → Catering shows it in both full-page concepts.
 
 The 11 listed dishes reflect the supplied menu, including the confirmed chicken katsu and frozen dumpling packs. Shaanxi mixed noodles remains a working name; descriptions are draft copy rather than verified recipes.
 

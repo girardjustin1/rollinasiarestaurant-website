@@ -37,9 +37,10 @@ function StartHere() {
             food imagery is illustrative concept imagery from our brand exploration.
           </p>
           <p style={{ marginTop: 15 }}>
-            Catering copy is a draft for review. Instagram is the contact route while menus,
-            quantities, pricing, and fulfillment details are confirmed. The header, mobile menu, and
-            footer link Follow Us to @rolling_asia_woburn.
+            Catering includes the restaurant-supplied menu, prices, portion labels, email and phone,
+            and a three-day advance notice. Noodle tray sizes, noodle pricing, guest yields, and
+            fulfillment arrangements are discussed by inquiry. Follow Us links to
+            @rolling_asia_woburn.
           </p>
         </section>
       </div>

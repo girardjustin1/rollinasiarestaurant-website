@@ -4,6 +4,8 @@ import { FoodImage } from '../components/FoodImage';
 import { InstagramLink } from '../components/InstagramLink';
 import { SiteFooter } from '../components/SiteFooter';
 import { SiteHeader } from '../components/SiteHeader';
+import { CateringMenu } from '../components/CateringMenu';
+import { cateringContact, cateringEmailHref } from '../data/catering';
 
 const occasions: { title: string; copy: string; icon: IconName }[] = [
   {
@@ -34,12 +36,17 @@ const questions = [
   {
     title: 'How do we start planning?',
     answer:
-      'Say hello on Instagram with your date, guest count, and location. Tell us what you’re celebrating and the dishes you have in mind, and we’ll talk through the possibilities.',
+      'Email rollingasiafood@gmail.com or call (857) 233-7099 with your date, guest count, and location. Please submit catering orders at least 3 days in advance.',
   },
   {
     title: 'What about pickup and delivery?',
     answer:
-      'Let us know where and when you’re gathering. Pickup or delivery arrangements, quantities, pricing, and timing are confirmed together as part of your catering inquiry.',
+      'Let us know where and when you’re gathering. We’ll confirm pickup or delivery arrangements and timing together as part of your catering inquiry.',
+  },
+  {
+    title: 'How many people does a tray serve?',
+    answer:
+      'It depends on the dishes and the rest of your spread. Share your guest count and we’ll help you choose quantities. Our menu lists tray sizes, weights, or piece counts for each dish.',
   },
   {
     title: 'Can we talk about dietary needs?',
@@ -82,8 +89,8 @@ export function CateringPage({ concept = 'editorial' }: { concept?: CateringConc
                 Chinese comfort food for the people you bring together. Noodles at the center.
                 Dumplings to pass around. A little Joy for everyone.
               </p>
-              <a className="text-link" href="#lets-gather">
-                Let’s plan a gathering <BrandIcon name="arrow" />
+              <a className="text-link" href="#catering-menu">
+                Explore the catering menu <BrandIcon name="arrow" />
               </a>
             </div>
             {celebration && (
@@ -95,19 +102,19 @@ export function CateringPage({ concept = 'editorial' }: { concept?: CateringConc
           </div>
           <div className="catering-hero-photos">
             <FoodImage
-              image={celebration ? 'campaign-01' : 'campaign-20'}
+              image={celebration ? 'catering-noodles' : 'catering-spread'}
               alt={
                 celebration
-                  ? 'Hands holding a Rollin’ Asia noodle bowl, with noodles lifted by chopsticks'
-                  : 'Noodles, dumplings, rice, and crispy chicken shared around a table in Rollin’ Asia takeout packaging'
+                  ? 'Generous catering trays of Chinese noodles, with a noodle lift for sharing'
+                  : 'A catering spread of noodle trays, dumplings, chicken wings, lemongrass chicken, and rice'
               }
               eager
               sizes={celebration ? '(max-width: 650px) 100vw, 66vw' : '100vw'}
             />
             {celebration && (
               <FoodImage
-                image="campaign-10"
-                alt="A dumpling lifted from a tray of dumplings with dipping sauce"
+                image="catering-appetizers"
+                alt="Catering trays of dumplings, wings, and fresh salads"
                 eager
                 sizes="(max-width: 650px) 40vw, 34vw"
               />
@@ -115,6 +122,8 @@ export function CateringPage({ concept = 'editorial' }: { concept?: CateringConc
             <span className="catering-photo-label">PASS THE NOODLES. STAY A WHILE.</span>
           </div>
         </section>
+
+        <CateringMenu />
 
         <section className="catering-occasions" aria-labelledby="occasions-title">
           <div className="catering-section-heading">
@@ -139,8 +148,8 @@ export function CateringPage({ concept = 'editorial' }: { concept?: CateringConc
         <section className="catering-features" aria-label="Food for your gathering">
           <article className="catering-feature">
             <FoodImage
-              image="campaign-15"
-              alt="Opening a branded Rollin’ Asia takeout box of golden chicken katsu and rice"
+              image="catering-entrees"
+              alt="Catering trays of grilled lemongrass chicken, curries, shaking beef, and rice"
               sizes="(max-width: 760px) 100vw, 50vw"
             />
             <div>
@@ -163,8 +172,8 @@ export function CateringPage({ concept = 'editorial' }: { concept?: CateringConc
           </article>
           <article className="catering-feature">
             <FoodImage
-              image="campaign-10"
-              alt="Hands sharing dumplings in a Rollin’ Asia takeout tray"
+              image="catering-appetizers"
+              alt="An appetizer spread in catering trays, ready for passing around"
               sizes="(max-width: 760px) 100vw, 50vw"
             />
             <div>
@@ -212,8 +221,8 @@ export function CateringPage({ concept = 'editorial' }: { concept?: CateringConc
           </div>
           <div className="catering-inquiry-copy">
             <p>
-              We’d love to hear what you have in mind. Start a conversation with us on Instagram and
-              bring a few details along:
+              We’d love to hear what you have in mind. Email or call us at least 3 days in advance,
+              and bring a few details along:
             </p>
             <ul>
               <li>Your date and time</li>
@@ -221,8 +230,16 @@ export function CateringPage({ concept = 'editorial' }: { concept?: CateringConc
               <li>Where you’re gathering</li>
               <li>Your favorite dishes and any dietary needs</li>
             </ul>
-            <InstagramLink className="button">Let’s talk catering</InstagramLink>
-            <p className="catering-contact-handle">@rolling_asia_woburn</p>
+            <a className="button" href={cateringEmailHref}>
+              Let’s talk catering <span aria-hidden="true">↗</span>
+            </a>
+            <div className="catering-direct-contact">
+              <a href={`mailto:${cateringContact.email}`}>{cateringContact.email}</a>
+              <a href={cateringContact.phoneHref}>{cateringContact.phone}</a>
+            </div>
+            <p className="catering-contact-handle">
+              <InstagramLink>Follow along on Instagram</InstagramLink>
+            </p>
           </div>
         </section>
 
