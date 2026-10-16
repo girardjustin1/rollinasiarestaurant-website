@@ -50,7 +50,7 @@ The reference screenshots inform layout, proportions, sticky navigation, rules, 
 
 ## Content status
 
-Navigation is The Menu (homepage), Catering, Our Story, and Follow Us. Follow Us opens the supplied [Instagram profile](https://www.instagram.com/rolling_asia_woburn/) in a new tab from the header, mobile menu, and footer.
+Navigation is The Menu (homepage), Catering, Our Story, and Follow Us. On desktop, the two link groups sit inward on either side of the centered logo. Follow Us opens the supplied [Instagram profile](https://www.instagram.com/rolling_asia_woburn/) in a new tab from the header, mobile menu, and footer.
 
 Our Story uses the same announcement alignment, header spacing, and responsive navigation layout as Menu and Catering. Its oxblood header and mobile navigation dialog use cream lettering, rules, and a cream variant of the supplied logo to match the video hero.
 
