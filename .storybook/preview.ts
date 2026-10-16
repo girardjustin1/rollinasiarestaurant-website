@@ -18,7 +18,16 @@ const preview: Preview = {
     },
     a11y: { test: 'todo' },
     options: {
-      storySort: { order: ['Start here', 'Foundations', 'Brand', 'Components', 'Pages'] },
+      storySort: {
+        order: [
+          'Start here',
+          'Foundations',
+          'Brand',
+          'Components',
+          'Pages',
+          ['Menu', 'Catering', 'Our story'],
+        ],
+      },
     },
     controls: { matchers: { color: /(background|color)$/i, date: /Date$/i } },
   },

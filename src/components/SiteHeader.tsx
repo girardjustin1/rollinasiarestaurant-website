@@ -1,14 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { BrandIcon } from './BrandIcon';
-import { OrderPartners } from './OrderPartners';
 import { BrandIllustration } from './BrandIllustration';
+import { InstagramLink } from './InstagramLink';
+import { siteLinks, type SitePage } from '../data/navigation';
 
-const links = [
-  { label: 'Home', href: '/home' },
-  { label: 'The menu', href: '/menu' },
-  { label: 'Our story', href: '/our-story' },
-];
-export function SiteHeader({ page = 'menu' }: { page?: 'menu' | 'home' | 'story' }) {
+export function SiteHeader({ page = 'menu' }: { page?: SitePage }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const element = dialog.current;
@@ -36,28 +32,24 @@ export function SiteHeader({ page = 'menu' }: { page?: 'menu' | 'home' | 'story'
         </div>
         <div className="header-main">
           <nav aria-label="Main navigation" className="desktop-nav">
-            {links.slice(0, 2).map((link) => (
+            {siteLinks.slice(0, 2).map((link) => (
               <a
                 key={link.href}
-                aria-current={
-                  page === (link.href === '/menu' ? 'menu' : 'home') ? 'page' : undefined
-                }
+                aria-current={page === link.page ? 'page' : undefined}
                 href={link.href}
               >
                 {link.label}
               </a>
             ))}
           </nav>
-          <a className="brand-logo" href="/home" aria-label="Rollin’ Asia home">
+          <a className="brand-logo" href="/" aria-label="Rollin’ Asia home">
             <img src="/brand/logo-english.svg" alt="Rollin’ Asia" width="200" height="65" />
           </a>
           <nav aria-label="More navigation" className="desktop-nav desktop-nav--right">
             <a href="/our-story" aria-current={page === 'story' ? 'page' : undefined}>
               Our story
             </a>
-            <a href="#delivery">
-              Take it home <span aria-hidden="true">↗</span>
-            </a>
+            <InstagramLink />
           </nav>
           <button
             className="mobile-menu-toggle icon-button"
@@ -80,11 +72,17 @@ export function SiteHeader({ page = 'menu' }: { page?: 'menu' | 'home' | 'story'
           </button>
         </div>
         <nav aria-label="Mobile navigation">
-          {links.map((link) => (
-            <a key={link.href} href={link.href} onClick={() => dialog.current?.close()}>
+          {siteLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              aria-current={page === link.page ? 'page' : undefined}
+              onClick={() => dialog.current?.close()}
+            >
               {link.label}
             </a>
           ))}
+          <InstagramLink onClick={() => dialog.current?.close()} />
         </nav>
         <p className="eyebrow">A LITTLE JOY IN EVERY BOWL</p>
         <BrandIllustration
@@ -93,8 +91,8 @@ export function SiteHeader({ page = 'menu' }: { page?: 'menu' | 'home' | 'story'
           alt="Our noodle-loving mascot"
         />
         <div className="navigation-dialog-bottom">
-          <p>Bring a little Joy home.</p>
-          <OrderPartners />
+          <p>Good food. Good company.</p>
+          <p className="navigation-instagram-handle">@rolling_asia_woburn</p>
         </div>
       </dialog>
     </>

@@ -1,6 +1,7 @@
 @layer reset, base, components, responsive;
 @import './category-motion.css';
 @import './menu-hero.css';
+@import './catering.css';
 @layer reset {
   *,
   *::before,
@@ -1043,104 +1044,6 @@
     color: var(--red);
     transform: rotate(65deg);
   }
-  .home-hero {
-    display: grid;
-    grid-template-columns: 48% 52%;
-    min-height: 610px;
-    position: relative;
-  }
-  .home-hero > div {
-    padding: 75px 9%;
-  }
-  .home-hero h1 {
-    margin: 25px 0;
-    color: var(--red-ink);
-  }
-  .home-hero > div > p:not(.eyebrow) {
-    font-size: 18px;
-  }
-  .home-hero .button {
-    margin-top: 28px;
-  }
-  .home-hero > img:not(.home-mascot) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .home-mascot {
-    width: 155px;
-    height: 170px;
-    object-fit: contain;
-    position: absolute;
-    bottom: 5px;
-    left: calc(48% - 175px);
-    transform: rotate(-10deg);
-  }
-  .brand-marquee {
-    padding: 15px;
-    background: var(--red-surface);
-    color: var(--cream);
-    font-size: 14px;
-    font-weight: 600;
-    word-spacing: 9px;
-    text-align: center;
-  }
-  .home-categories {
-    padding: 75px 4.2%;
-    text-align: center;
-  }
-  .home-categories h2 {
-    margin: 20px 0 35px;
-    color: var(--red-ink);
-  }
-  .home-categories > div {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    border: 1px solid var(--red);
-  }
-  .home-categories a {
-    border-right: 1px solid var(--red);
-    padding: 25px 15px;
-    color: var(--red-ink);
-  }
-  .home-categories a:last-child {
-    border: 0;
-  }
-  .home-categories a:hover {
-    background: var(--red-surface);
-    color: var(--cream);
-  }
-  .home-categories svg {
-    width: 50px;
-    height: 50px;
-    margin: 0 auto 15px;
-  }
-  .home-categories h3 {
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 10px;
-  }
-  .family-intro {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    background: #e8e5c8;
-  }
-  .family-intro > img {
-    width: 100%;
-    height: 620px;
-    object-fit: cover;
-  }
-  .family-intro > div {
-    padding: 75px 10%;
-    align-self: center;
-  }
-  .family-intro h2 {
-    margin: 20px 0;
-    font-size: 55px;
-  }
-  .family-intro .text-link {
-    margin-top: 25px;
-  }
   .story-hero {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1359,9 +1262,6 @@
     .story-chapter {
       grid-template-columns: 90px 1fr 30%;
       gap: 4%;
-    }
-    .family-intro h2 {
-      font-size: 42px;
     }
   }
   @media (max-width: 760px) {
@@ -1723,62 +1623,8 @@
       right: -160px;
       opacity: 1;
     }
-    .home-hero,
-    .family-intro,
     .story-hero {
       grid-template-columns: 1fr;
-    }
-    .home-hero > div {
-      padding: 45px 7% 55px;
-    }
-    .home-hero h1 {
-      font-size: 66px;
-    }
-    .home-hero > div > p:not(.eyebrow) {
-      font-size: 16px;
-    }
-    .home-hero > img:not(.home-mascot) {
-      height: 350px;
-    }
-    .home-mascot {
-      width: 110px;
-      height: 125px;
-      left: auto;
-      right: 6%;
-      bottom: 320px;
-    }
-    .brand-marquee {
-      font-size: 10px;
-      word-spacing: 2px;
-    }
-    .home-categories {
-      padding: 40px 6%;
-    }
-    .home-categories > div {
-      grid-template-columns: 1fr 1fr;
-      border-bottom: 0;
-    }
-    .home-categories a {
-      border-bottom: 1px solid var(--red);
-    }
-    .home-categories a:nth-child(even) {
-      border-right: 0;
-    }
-    .home-categories a:last-child {
-      border-bottom: 1px solid var(--red);
-      grid-column: span 2;
-    }
-    .home-categories h2 {
-      font-size: 45px;
-    }
-    .family-intro > img {
-      height: 400px;
-    }
-    .family-intro > div {
-      padding: 45px 7%;
-    }
-    .family-intro h2 {
-      font-size: 42px;
     }
     .story-hero > div {
       padding: 45px 7%;

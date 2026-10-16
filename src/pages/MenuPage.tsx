@@ -33,6 +33,13 @@ export function MenuPage({
   const allItems = includeConcepts ? [...menuItems, ...noodleConcepts] : menuItems;
   const filtered = filterMenu(allItems, query);
   useEffect(() => {
+    // Incoming catering links can arrive before React has mounted the menu sections.
+    const section = window.location.hash.slice(1);
+    if (categories.some((category) => category.id === section)) {
+      document.getElementById(section)?.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
+  }, []);
+  useEffect(() => {
     if (pendingCategory.current) {
       document
         .getElementById(pendingCategory.current)
@@ -63,7 +70,7 @@ export function MenuPage({
   }
   return (
     <>
-      <title>Menu — Rollin’ Asia</title>
+      <title>Rollin’ Asia — The menu · Good food. Good mood.</title>
       <SiteHeader />
       <main id="main-content">
         <CategoryNav active={active} onSelect={goToCategory} />

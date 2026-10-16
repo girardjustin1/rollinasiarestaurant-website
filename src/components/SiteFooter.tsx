@@ -1,6 +1,8 @@
 import { business, type Business } from '../data/business';
 import { HoursCard } from './HoursCard';
 import { NoodleRibbon } from './MenuHero';
+import { InstagramLink } from './InstagramLink';
+import { siteLinks } from '../data/navigation';
 export function SiteFooter({ details = business }: { details?: Business }) {
   return (
     <footer className="site-footer" id="contact">
@@ -34,10 +36,12 @@ export function SiteFooter({ details = business }: { details?: Business }) {
         </div>
         <div className="footer-links">
           <nav aria-label="Footer navigation">
-            <a href="/home">Home</a>
-            <a href="/menu">The menu</a>
-            <a href="/our-story">Our story</a>
-            <a href="#delivery">Take it home ↗</a>
+            {siteLinks.map((link) => (
+              <a key={link.href} href={link.href}>
+                {link.label}
+              </a>
+            ))}
+            <InstagramLink />
           </nav>
           <p>
             Good food.

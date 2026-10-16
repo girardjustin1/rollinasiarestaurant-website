@@ -5,7 +5,7 @@ addons.setConfig({
     base: 'light',
     brandTitle: 'Rollin’ Asia · Design Kitchen',
     brandImage: '/brand/logo-english.svg',
-    brandUrl: 'http://127.0.0.1:5180/menu',
+    brandUrl: 'http://127.0.0.1:5180/',
     colorPrimary: '#B33217',
     colorSecondary: '#B33217',
     appBg: '#F8F0DD',

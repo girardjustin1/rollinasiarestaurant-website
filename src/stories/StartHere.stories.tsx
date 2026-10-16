@@ -9,9 +9,10 @@ function StartHere() {
         <em>something good.</em>
       </h1>
       <p>
-        This is the local component workshop for Rollin’ Asia. Start with Pages → Menu to explore
-        the responsive website. Every page uses the same production components, fonts, logos, and
-        local image library.
+        This is the local component workshop for Rollin’ Asia. The menu is now the homepage. Explore
+        Pages → Catering for two new directions: a spacious editorial layout and a bolder
+        celebration layout. Our Story remains part of the website. Every page uses the same fonts,
+        logos, components, and local image library.
       </p>
       <div className="noodle-grid">
         <section>
@@ -34,6 +35,11 @@ function StartHere() {
           <p style={{ marginTop: 15 }}>
             The website is display only. Ordering and payments belong to DoorDash and Uber Eats. All
             food imagery is illustrative concept imagery from our brand exploration.
+          </p>
+          <p style={{ marginTop: 15 }}>
+            Catering copy is a draft for review. Instagram is the contact route while menus,
+            quantities, pricing, and fulfillment details are confirmed. The header, mobile menu, and
+            footer link Follow Us to @rolling_asia_woburn.
           </p>
         </section>
       </div>

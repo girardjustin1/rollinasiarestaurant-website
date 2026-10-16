@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Website: **http://127.0.0.1:5180/menu**. In a second terminal:
+Website: **http://127.0.0.1:5180/** (the menu is the homepage). In a second terminal:
 
 ```sh
 npm run storybook
@@ -24,7 +24,8 @@ Both servers bind only to your computer. The dev port is fixed so Storybook’s 
 ## Pages and stories
 
 - `/` and `/menu`: the full menu, organized into Noodles, Dumplings, Rice Bowls, Crispy Favorites, and Frozen Packs. Search, desktop quick access, mobile category scrolling/select, native image dialogs, and the dietary accordion work.
-- `/home`: a home-page composition using the same components, food library, and family story.
+- `/catering`: the editorial catering concept. Storybook → Pages → Catering also includes a bolder celebration concept, with tablet and phone previews of both.
+- `/home`: a compatibility alias for the menu homepage; the previous separate homepage has been replaced by Catering.
 - `/our-story`: Joy’s story and the supplied original family photograph.
 - Storybook contains page previews at desktop, tablet, 390px, and 320px; search/empty states; an optional five-noodle-concept menu; component examples; brand logos; SVG icons; the three original icon directions; mascot illustrations; and the local photography library.
 
@@ -32,20 +33,26 @@ The reference screenshots inform layout, proportions, sticky navigation, rules, 
 
 ## Where to edit
 
-| File                    | Purpose                                                                                                      |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `src/data/menu.ts`      | Listed dishes, categories, descriptions, image selections, and separate noodle concepts                      |
-| `src/data/business.ts`  | Confirmed contact details, partner URLs, and daily Eastern Time hours                                        |
-| `src/components/`       | Reusable header, category strip, hero, menu cards, dietary guide, image dialog, delivery band, hours, footer |
-| `src/pages/`            | Customer-facing page compositions                                                                            |
-| `src/stories/`          | Storybook page, component, and brand-library stories                                                         |
-| `src/styles/global.css` | Named brand tokens, component styles, responsive rules, reduced-motion support                               |
-| `.storybook/`           | Local Storybook configuration, theme, and viewport presets                                                   |
-| `assets/sources.json`   | Provenance and source URLs for the generated food/brand imagery                                              |
-| `public/images/`        | Committed optimized WebP assets, served locally                                                              |
-| `public/brand/`         | Supplied original English/Chinese SVG logos and custom favicon                                               |
+| File                      | Purpose                                                                                                      |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `src/data/menu.ts`        | Listed dishes, categories, descriptions, image selections, and separate noodle concepts                      |
+| `src/data/navigation.ts`  | Page links and the confirmed Instagram profile                                                               |
+| `src/styles/catering.css` | Editorial and celebration catering layouts, including responsive rules                                       |
+| `src/data/business.ts`    | Confirmed contact details, partner URLs, and daily Eastern Time hours                                        |
+| `src/components/`         | Reusable header, category strip, hero, menu cards, dietary guide, image dialog, delivery band, hours, footer |
+| `src/pages/`              | Customer-facing page compositions                                                                            |
+| `src/stories/`            | Storybook page, component, and brand-library stories                                                         |
+| `src/styles/global.css`   | Named brand tokens, component styles, responsive rules, reduced-motion support                               |
+| `.storybook/`             | Local Storybook configuration, theme, and viewport presets                                                   |
+| `assets/sources.json`     | Provenance and source URLs for the generated food/brand imagery                                              |
+| `public/images/`          | Committed optimized WebP assets, served locally                                                              |
+| `public/brand/`           | Supplied original English/Chinese SVG logos and custom favicon                                               |
 
 ## Content status
+
+Navigation is The Menu (homepage), Catering, Our Story, and Follow Us. Follow Us opens the supplied [Instagram profile](https://www.instagram.com/rolling_asia_woburn/) in a new tab from the header, mobile menu, and footer.
+
+Catering has two original design/copy directions inspired by the group-meal and offsite-gathering structure of the [Momofuku events reference](https://www.momofuku.com/restaurants/noodle-bar-east-village/events). The copy focuses on team lunches, family meals, and gatherings around Rollin’ Asia’s own menu. Catering menus, prices, quantities, pickup/delivery arrangements, and timing remain draft details for review. The working inquiry CTA links to Instagram; there is no form, booking backend, or ordering mechanism.
 
 The 11 listed dishes reflect the supplied menu, including the confirmed chicken katsu and frozen dumpling packs. Shaanxi mixed noodles remains a working name; descriptions are draft copy rather than verified recipes.
 
@@ -67,7 +74,7 @@ npm run build-storybook
 npm run format:check
 ```
 
-Tests cover actual menu/concept separation, search/reset, image preview, mobile-navigation interaction, pending/external partner links, and Eastern weekday/hour navigation. Storybook includes the accessibility addon. Responsive browser checks cover the menu and shared components; an automated accessibility scan complements manual review and does not certify the entire site.
+Tests cover the menu homepage and compatibility routes, catering concepts, retained family story, Instagram navigation, actual menu/concept separation, search/reset, image preview, mobile-navigation interaction, pending/external partner links, and Eastern weekday/hour navigation. Storybook includes the accessibility addon. Responsive browser checks cover the menu and shared components; an automated accessibility scan complements manual review and does not certify the entire site.
 
 ## Images
 
@@ -79,4 +86,4 @@ To retrace the supplied PNGs, run `npm run assets:vectorize` (defaults to the si
 
 ## Build output
 
-`npm run build` produces `dist/`; `npm run build-storybook` produces `storybook-static/`. A future static host should serve `index.html` for `/home`, `/menu`, and `/our-story` (SPA fallback). Deployment is intentionally left for a later step.
+`npm run build` produces `dist/`; `npm run build-storybook` produces `storybook-static/`. A future static host should serve `index.html` for `/catering`, `/home`, `/menu`, and `/our-story` (SPA fallback). Deployment is intentionally left for a later step.
