@@ -74,6 +74,10 @@ Prices, precise ingredients, allergen assignments, contact details, actual hours
 
 This is a **display-only website**. DoorDash and Uber Eats will handle ordering/payment through external links. Until listing URLs are supplied, those buttons are visibly inactive; there is no cart, checkout, payment integration, or internal ordering flow.
 
+The shared footer begins with a deep-green newsletter signup band and a pale-citron “Good Food. Good Mood.” marquee, placing both directly after the delivery section on the menu page. The condensed display font is locally bundled Anton; DM Sans and DM Serif Display remain the site’s main typography. The marquee loops seamlessly, has a pause/resume control, exposes its tagline only once to assistive technology, and stays still for reduced motion. Styling lives in `src/styles/newsletter.css`. Storybook → Components → Newsletter & marquee includes desktop, tablet, 390px, 320px, still motion, and delivery-to-footer previews.
+
+Newsletter submission is a clearly labeled **design preview** until a service is connected. The default form validates the address and says it has not been sent or saved; it does not submit a request, persist addresses, or claim a subscription succeeded. A future integration can supply the async `NewsletterSubscribe` callback through `SiteFooter`’s `onNewsletterSubscribe` prop. The form then handles pending, success, failure, and retry states. Storybook’s connected/error state demos explicitly use simulated callbacks and send nothing. No newsletter service, API key, endpoint, or subscriber database is configured.
+
 ## Checks
 
 ```sh

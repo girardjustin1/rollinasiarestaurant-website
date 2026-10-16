@@ -1,0 +1,273 @@
+@layer components {
+  .newsletter-band {
+    --newsletter-green: #263d31;
+    --newsletter-citron: #e3e5a1;
+    color: var(--cream);
+    background: var(--newsletter-green);
+  }
+  .newsletter-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7%;
+    align-items: center;
+    padding: 42px 5%;
+  }
+  .newsletter-copy .eyebrow {
+    color: var(--newsletter-citron);
+    font-size: 10px;
+  }
+  .newsletter-copy h2 {
+    margin: 12px 0 13px;
+    font-size: clamp(32px, 3.5vw, 47px);
+    letter-spacing: -0.025em;
+    text-wrap: pretty;
+  }
+  .newsletter-copy > p:last-child {
+    font-size: 14px;
+    max-width: 430px;
+    line-height: 1.6;
+  }
+  .newsletter-form {
+    width: 100%;
+    min-width: 0;
+    max-width: 560px;
+    justify-self: end;
+  }
+  .newsletter-field {
+    display: flex;
+    gap: 5px;
+    padding: 4px;
+    border: 1px solid #f8f0dd99;
+    border-radius: 100px;
+    background: #ffffff05;
+  }
+  .newsletter-field:focus-within {
+    outline: 2px solid var(--newsletter-citron);
+    outline-offset: 4px;
+  }
+  .newsletter-field[data-invalid='true'] {
+    border-color: #ffd0b9;
+  }
+  .newsletter-field input {
+    min-width: 0;
+    width: 100%;
+    padding: 12px 17px;
+    border: 0;
+    background: transparent;
+    color: var(--cream);
+    font-size: 16px;
+    line-height: 1.5;
+    border-radius: 50px;
+    outline: 0;
+  }
+  .newsletter-field input::placeholder {
+    color: #f8f0ddba;
+    opacity: 1;
+  }
+  .newsletter-field input:focus-visible {
+    outline: 0;
+  }
+  .newsletter-field button {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    min-height: 48px;
+    padding: 12px 23px;
+    border: 0;
+    border-radius: 80px;
+    color: var(--newsletter-green);
+    background: var(--cream);
+    font-size: 14px;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+  .newsletter-field button:hover {
+    background: var(--newsletter-citron);
+  }
+  .newsletter-field button:focus-visible {
+    outline: 2px solid var(--newsletter-green);
+    outline-offset: -5px;
+  }
+  .newsletter-field button > span {
+    font-size: 18px;
+    line-height: 1;
+  }
+  .newsletter-hint {
+    margin: 12px 14px 0;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #f8f0ddcc;
+  }
+  .newsletter-status {
+    margin: 6px 14px 0;
+    font-size: 12px;
+    line-height: 1.5;
+    max-width: 480px;
+  }
+  .newsletter-status:empty {
+    display: none;
+  }
+  .newsletter-status[role='alert'] {
+    color: #ffd0b9;
+  }
+  .brand-marquee {
+    position: relative;
+    overflow: hidden;
+    padding: 19px 0 22px;
+    color: var(--newsletter-green, #263d31);
+    background: var(--newsletter-citron, #e3e5a1);
+    border-block: 1px solid currentColor;
+  }
+  .brand-marquee-track {
+    display: flex;
+    width: max-content;
+  }
+  .brand-marquee-group {
+    display: flex;
+    flex-shrink: 0;
+    min-width: 100vw;
+  }
+  .brand-marquee-item {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 42px;
+    padding-right: 42px;
+    font-family: 'Anton', Impact, sans-serif;
+    font-size: clamp(52px, 6.2vw, 94px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .marquee-spark {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+  .brand-marquee-control {
+    position: absolute;
+    top: 50%;
+    right: 24px;
+    display: grid;
+    place-items: center;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    padding: 12px;
+    border: 1px solid var(--newsletter-citron, #e3e5a1);
+    border-radius: 50%;
+    color: var(--cream);
+    background: var(--newsletter-green, #263d31);
+    box-shadow: 0 0 0 8px var(--newsletter-citron, #e3e5a1);
+  }
+  .brand-marquee-control > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+  }
+  .brand-marquee-control:focus-visible {
+    outline: 2px solid var(--newsletter-green, #263d31);
+    outline-offset: 3px;
+  }
+  .newsletter-state-demo {
+    padding: 14px 5%;
+    font-size: 12px;
+    color: var(--oxblood);
+    background: var(--cream);
+  }
+}
+
+@keyframes good-mood-roll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @layer components {
+    .brand-marquee[data-motion='auto'] .brand-marquee-track {
+      animation: good-mood-roll 70s linear infinite;
+    }
+    .brand-marquee[data-paused='true'] .brand-marquee-track {
+      animation-play-state: paused;
+    }
+  }
+}
+
+@layer responsive {
+  @media (max-width: 900px) {
+    .newsletter-main {
+      gap: 5%;
+      padding-inline: 5%;
+    }
+    .newsletter-field input {
+      padding-inline: 12px;
+    }
+    .newsletter-field button {
+      gap: 9px;
+      padding-inline: 18px;
+    }
+    .newsletter-copy h2 {
+      max-width: 16ch;
+    }
+  }
+  @media (max-width: 700px) {
+    .newsletter-main {
+      grid-template-columns: 1fr;
+      gap: 25px;
+      padding: 34px 7% 36px;
+    }
+    .newsletter-copy h2 {
+      font-size: clamp(32px, 8.5vw, 44px);
+      max-width: none;
+    }
+    .newsletter-form {
+      max-width: none;
+    }
+    .newsletter-field button {
+      padding-inline: 17px;
+    }
+    .newsletter-copy > p:last-child {
+      font-size: 13px;
+    }
+    .newsletter-hint,
+    .newsletter-status {
+      margin-left: 8px;
+      margin-right: 8px;
+    }
+    .brand-marquee {
+      padding-block: 17px 20px;
+    }
+    .brand-marquee-item {
+      gap: 25px;
+      padding-right: 25px;
+      font-size: 54px;
+    }
+    .marquee-spark {
+      width: 28px;
+      height: 28px;
+      stroke-width: 3.5;
+    }
+    .brand-marquee-control {
+      right: 15px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .brand-marquee-track {
+      animation: none;
+      transform: none;
+    }
+    .brand-marquee-control {
+      display: none;
+    }
+  }
+}

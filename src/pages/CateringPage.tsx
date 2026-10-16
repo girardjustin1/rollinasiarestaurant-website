@@ -272,7 +272,7 @@ export function CateringPage({
           </p>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter motion={motion} />
     </>
   );
 }

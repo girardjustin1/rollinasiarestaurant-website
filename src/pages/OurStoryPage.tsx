@@ -129,7 +129,7 @@ export function OurStoryPage({ motion = 'auto' }: { motion?: StoryMotion }) {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter motion={motion} />
     </>
   );
 }

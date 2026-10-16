@@ -2,6 +2,7 @@ import type { Preview } from '@storybook/react-vite';
 import '@fontsource-variable/dm-sans';
 import '@fontsource/dm-serif-display/400.css';
 import '@fontsource/dm-serif-display/400-italic.css';
+import '@fontsource/anton/latin-400.css';
 import '../src/styles/global.css';
 import { withPreviewNavigation } from './PreviewNavigation';
 const preview: Preview = {

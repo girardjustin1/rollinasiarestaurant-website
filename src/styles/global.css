@@ -6,6 +6,7 @@
 @import './our-story.css';
 @import './heat-motion.css';
 @import './dumpling-mascot.css';
+@import './newsletter.css';
 @layer reset {
   *,
   *::before,
