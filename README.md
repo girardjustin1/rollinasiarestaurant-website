@@ -26,7 +26,7 @@ Both servers bind only to your computer. The dev port is fixed so Storybook’s 
 - `/` and `/menu`: the full menu, organized into Noodles, Dumplings, Rice Bowls, Crispy Favorites, and Frozen Packs. Search, desktop quick access, mobile category scrolling/select, native image dialogs, and the dietary accordion work.
 - `/catering`: the editorial catering concept. Storybook → Pages → Catering also includes a bolder celebration concept, with tablet and phone previews of both.
 - `/home`: a compatibility alias for the menu homepage; the previous separate homepage has been replaced by Catering.
-- `/our-story`: Joy’s journey from family cooking to a new chapter after tech, with her husband Marcus, their son Leo, and the supplied family-at-home photograph.
+- `/our-story`: a large mission headline over a silent kitchen-video loop, followed by Joy’s cooking roots, career change, and family story with Marcus and Leo and their supplied photograph.
 - Storybook contains page previews at desktop, tablet, 390px, and 320px; search/empty states; an optional five-noodle-concept menu; component examples; brand logos; SVG icons; the three original icon directions; mascot illustrations; and the local photography library.
 
 The reference screenshots inform layout, proportions, sticky navigation, rules, and the footer. The code, icons, brand assets, and restaurant content are specific to Rollin’ Asia. Délice’s dishes, pricing, reservations, gift cards, and contact details are not included.
@@ -62,6 +62,8 @@ The five additional noodle ideas live in `noodleConcepts` and appear only in the
 
 Food images are illustrative generated mockups, not photographs of final restaurant dishes. The supplied photograph of Joy, Marcus, and Leo sharing a meal at home is proportionally resized and encoded for the web, with source metadata removed. The story uses their confirmed relationships, Joy’s cooking roots with her mother and grandmother, her career change from tech, and her wish to bring friends and community together through food. The earlier Joy-and-son image is retained as an unused asset. The original image sheets remain in Storybook for review; production icons are scalable SVGs drawn to follow the approved rounded line style. See `assets/README.md`.
 
+The Our Story opening adapts the oversized headline and centered video treatment of [Square’s about page](https://squareup.com/us/en/about), with the origin-to-people content progression of [Momofuku’s about page](https://www.momofuku.com/pages/about). All brand copy remains specific to Rollin’ Asia. `StoryVideoHero.tsx` uses an 18-second silent H.264 loop (about 2 MB) made from the supplied `video-about.mp4`. The original film is preserved outside the repository. The loop and poster are committed local assets; `assets/about-video.json` records the selections and encoding details. The video plays inline and muted with a pause control. Reduced-motion visitors receive the poster without requesting the MP4 until they explicitly choose Play. Storybook includes a Reduced Motion preview. Story layout lives in `src/styles/our-story.css`.
+
 Prices, precise ingredients, allergen assignments, contact details, actual hours, and delivery listing URLs need confirmation. The dietary guide is a legend, not a dish filter or a safety certification. No health or “free from” claims are made. The sample-hours story is labeled and separate from the website, which displays “To be confirmed.” Hours use US AM/PM formatting in the sample and `America/New_York` for the current weekday, respecting Eastern daylight saving time.
 
 This is a **display-only website**. DoorDash and Uber Eats will handle ordering/payment through external links. Until listing URLs are supplied, those buttons are visibly inactive; there is no cart, checkout, payment integration, or internal ordering flow.
@@ -76,7 +78,7 @@ npm run build-storybook
 npm run format:check
 ```
 
-Tests cover the menu homepage and compatibility routes, catering concepts, retained family story, Instagram navigation, actual menu/concept separation, search/reset, image preview, mobile-navigation interaction, pending/external partner links, and Eastern weekday/hour navigation. Storybook includes the accessibility addon. Responsive browser checks cover the menu and shared components; an automated accessibility scan complements manual review and does not certify the entire site.
+Tests cover the menu homepage and compatibility routes, catering concepts, retained family story, Instagram navigation, actual menu/concept separation, search/reset, image preview, mobile-navigation interaction, pending/external partner links, Eastern weekday/hour navigation, and video playback, pause/resume, reduced-motion loading, and media failure. Storybook includes the accessibility addon. Responsive browser checks cover the menu and shared components; an automated accessibility scan complements manual review and does not certify the entire site.
 
 ## Images
 

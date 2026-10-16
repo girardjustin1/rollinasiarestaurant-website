@@ -38,7 +38,7 @@ describe('The menu-first website', () => {
     render(<App />);
     expect(
       screen.getByRole('heading', {
-        name: /From our family\.\s*To your table\./,
+        name: /Bringing people\s*together\./,
         level: 1,
       }),
     ).toBeInTheDocument();
