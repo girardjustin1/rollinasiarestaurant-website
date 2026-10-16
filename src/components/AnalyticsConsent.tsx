@@ -94,15 +94,13 @@ export function AnalyticsConsentProvider({
           aria-describedby={`${id}-description`}
           data-analytics-consent-open="true"
         >
-          <BrandIcon name="noodles" className="analytics-consent-icon" />
           <div className="analytics-consent-copy">
-            <p className="eyebrow">{t('ANALYTICS COOKIES')}</p>
             <h2 ref={heading} tabIndex={-1} id={`${id}-title`}>
               {t('Your privacy. Your choice.')}
             </h2>
             <p id={`${id}-description`}>
               {t(
-                'We’d like to use Google Analytics to understand how visitors use our site. Analytics stays off unless you accept. You can change your choice anytime in the footer.',
+                'Google Analytics cookies help us understand visits. Off until you accept. Change your choice in the footer.',
               )}
             </p>
             <a

@@ -6,7 +6,8 @@ does not require a server API key or a Vercel environment variable.
 
 ## Visitor behavior
 
-- All site pages show a red-and-cream banner with equally prominent **Accept** and **Deny** buttons.
+- All site pages show a compact red-and-cream panel at the bottom left on desktop
+  and tablet, with equally prominent **Accept** and **Deny** buttons.
 - Before Accept, the site does not load the Google tag or send analytics requests,
   including cookieless consent pings. This is Google's basic consent-mode approach.
 - Accept loads GA4 with analytics storage granted. Advertising storage, advertising
