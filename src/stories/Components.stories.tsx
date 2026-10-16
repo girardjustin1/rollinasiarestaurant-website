@@ -49,6 +49,14 @@ export const CategoriesMobile: Story = {
   globals: { viewport: { value: 'mobile', isRotated: false } },
 };
 export const Hero: Story = { render: () => <MenuHero /> };
+export const HeroTablet: Story = {
+  render: () => <MenuHero />,
+  globals: { viewport: { value: 'tablet', isRotated: false } },
+};
+export const HeroTabletLandscape: Story = {
+  render: () => <MenuHero />,
+  globals: { viewport: { value: 'tablet', isRotated: true } },
+};
 export const HeroMobile: Story = {
   render: () => <MenuHero />,
   globals: { viewport: { value: 'mobile', isRotated: false } },
