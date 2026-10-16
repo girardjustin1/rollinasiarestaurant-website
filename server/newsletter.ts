@@ -220,7 +220,8 @@ export function createNewsletterService({
         headers: {
           'Content-Type': 'text/html; charset=utf-8',
           'Cache-Control': 'no-store',
-          'Referrer-Policy': 'no-referrer',
+          // Keep the same-origin POST's Origin header for CSRF validation; external requests get no referrer.
+          'Referrer-Policy': 'same-origin',
           'X-Content-Type-Options': 'nosniff',
           'Content-Security-Policy':
             "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
@@ -366,7 +367,7 @@ export function createNewsletterService({
         properties: {
           ra_status: 'confirmed',
           ra_confirmed_at: new Date(now()).toISOString(),
-          ra_token_hash: '',
+          ra_token_hash: null,
         },
       });
       return landing(language, 'success');

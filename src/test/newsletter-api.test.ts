@@ -9,7 +9,7 @@ const email = 'subscriber@example.com';
 function fixture(
   initial?: {
     unsubscribed: boolean;
-    properties: Record<string, string | number | undefined>;
+    properties: Record<string, string | number | null | undefined>;
   },
   responseShape: 'typed' | 'flat' = 'typed',
 ) {
@@ -19,7 +19,7 @@ function fixture(
         id: string;
         email: string;
         unsubscribed: boolean;
-        properties: Record<string, string | number | undefined>;
+        properties: Record<string, string | number | null | undefined>;
       }
     | undefined = initial ? { id: contactId, email, ...initial } : undefined;
   const messages: Record<string, unknown>[] = [];
@@ -148,6 +148,7 @@ describe('Resend newsletter signup', () => {
     expect(f.memberships.size).toBe(0);
     const page = await f.confirm(undefined, 'GET');
     expect(page.status).toBe(200);
+    expect(page.headers.get('Referrer-Policy')).toBe('same-origin');
     expect(await page.text()).toContain('确认订阅');
     expect(f.contact()?.unsubscribed).toBe(true);
     expect(f.memberships.size).toBe(0);
@@ -155,7 +156,7 @@ describe('Resend newsletter signup', () => {
     expect(f.contact()?.unsubscribed).toBe(false);
     expect(f.contact()?.properties.ra_status).toBe('confirmed');
     expect(f.contact()?.properties.ra_confirmed_at).toBe('2026-10-16T12:00:00.000Z');
-    expect(f.contact()?.properties.ra_token_hash).toBe('');
+    expect(f.contact()?.properties.ra_token_hash).toBeNull();
     expect(f.memberships.size).toBe(1);
   });
 
