@@ -10,6 +10,7 @@ export type Business = {
 
 // Replace only with confirmed restaurant details. Sunday = 0, Saturday = 6.
 export const business: Business = {
+  address: '486 Main St, Woburn, MA 01801',
   phone: '(857) 233-7099',
   email: 'rollingasiafood@gmail.com',
   hours: [null, null, null, null, null, null, null],
