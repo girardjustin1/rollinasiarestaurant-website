@@ -53,9 +53,8 @@
     --control-surface: var(--brand-red);
     --control-fill: var(--oxblood);
   }
-  .opening-notify {
-    --control-fill: var(--oxblood);
-    padding-inline: 8px;
+  .opening-dialog {
+    --control-outline: var(--brand-red);
   }
   .catering-page--celebration .catering-intro .text-link {
     --control-fill: var(--oxblood);
@@ -66,8 +65,6 @@
   :is(
     .site-header--story,
     .navigation-dialog--story,
-    .opening-announcement,
-    .opening-dialog,
     .newsletter-band,
     .story-video-hero,
     .catering-inquiry,

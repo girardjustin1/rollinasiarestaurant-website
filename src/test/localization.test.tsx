@@ -72,15 +72,14 @@ describe('English and Simplified Chinese', () => {
     render(
       <>
         <LanguageSwitch />
-        <OpeningAnnouncement />
+        <OpeningAnnouncement preview />
       </>,
     );
-    await user.click(screen.getByRole('button', { name: 'Get notified' }));
-    const dialog = screen.getByRole('dialog');
+    const dialog = await screen.findByRole('dialog');
     const email = within(dialog).getByRole('textbox', { name: 'Email address' });
     await user.type(email, 'reader@example.com');
     act(() => setLanguage('zh-CN'));
-    expect(screen.getByRole('dialog', { name: '接收新消息。' })).toBe(dialog);
+    expect(screen.getByRole('dialog', { name: '美好的事，正在发生。' })).toBe(dialog);
     expect(within(dialog).getByRole('textbox', { name: '电子邮箱' })).toHaveValue(
       'reader@example.com',
     );

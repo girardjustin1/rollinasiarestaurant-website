@@ -1,67 +1,4 @@
 @layer components {
-  .opening-announcement {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 32px;
-    min-height: 66px;
-    padding: 10px 5%;
-    background: var(--brand-red);
-    color: var(--cream);
-  }
-  .opening-message {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    font-size: 12px;
-    font-weight: 650;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-  .opening-countdown {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-  .opening-countdown-unit {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-width: 30px;
-    line-height: 1.1;
-  }
-  .opening-countdown-unit strong {
-    font-size: 23px;
-    font-weight: 650;
-    font-variant-numeric: tabular-nums;
-  }
-  .opening-countdown-unit > span {
-    margin-top: 4px;
-    font-size: 8px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  .opening-notify {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    min-height: 44px;
-    padding: 8px 0;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    font-size: 12px;
-    font-weight: 650;
-    text-decoration: underline;
-    text-underline-offset: 5px;
-    white-space: nowrap;
-  }
-  .opening-notify:hover {
-    text-decoration-thickness: 2px;
-  }
   body:has(.opening-dialog[open]) {
     overflow: hidden;
   }
@@ -72,101 +9,161 @@
     margin: auto;
     padding: 0;
     overflow: auto;
-    border: 1px solid var(--cream);
-    background: var(--oxblood);
-    color: var(--cream);
+    border: 1px solid var(--brand-red);
+    background: var(--cream);
+    color: var(--brand-red);
   }
   .opening-dialog::backdrop {
-    background: rgb(48 20 14 / 65%);
+    background: rgb(48 20 14 / 62%);
     backdrop-filter: blur(4px);
   }
   .opening-dialog-content {
     position: relative;
-    padding: 42px 36px 36px;
+    padding: 24px 36px 18px;
     text-align: center;
   }
   .opening-dialog-close {
     position: absolute;
     top: 8px;
     right: 8px;
-    color: var(--cream);
+    color: var(--brand-red);
   }
   .opening-dialog-mascot {
     width: 100px;
     height: 100px;
-    margin: 0 auto 24px;
-    padding: 8px;
-    border-radius: 50%;
-    background: var(--cream);
+    margin: 0 auto 12px;
     object-fit: contain;
   }
   .opening-dialog .eyebrow {
     font-size: 10px;
   }
   .opening-dialog h2 {
-    margin: 16px 0;
-    font-size: clamp(42px, 6vw, 64px);
+    max-width: 13ch;
+    margin: 14px auto;
+    font-size: clamp(42px, 5vw, 60px);
+    line-height: 1.04;
+    text-wrap: balance;
   }
   .opening-dialog-description {
-    max-width: 420px;
-    margin: 0 auto 28px;
-    font-size: 15px;
-    line-height: 1.6;
+    max-width: 400px;
+    margin: 0 auto 22px;
+    color: var(--oxblood);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .opening-countdown {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 360px;
+    margin: 0 auto 24px;
+  }
+  .opening-countdown-unit {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+  .opening-countdown-unit strong {
+    padding: 12px 5px;
+    background: var(--white);
+    border: 1px solid var(--brand-red);
+    font-size: 30px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  .opening-countdown-unit > span {
+    margin-top: 7px;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
   .opening-dialog .newsletter-form {
     text-align: left;
+    max-width: none;
+  }
+  .opening-dialog .newsletter-field {
+    border-color: var(--brand-red);
+    background: transparent;
+  }
+  .opening-dialog .newsletter-field:focus-within {
+    outline-color: var(--brand-red);
+  }
+  .opening-dialog .newsletter-field input {
+    color: var(--oxblood);
+  }
+  .opening-dialog .newsletter-field input::placeholder {
+    color: #772622b3;
+  }
+  .opening-dialog .newsletter-field button {
+    border: 1px solid var(--brand-red);
+    color: var(--brand-red);
+  }
+  .opening-dialog :is(.newsletter-hint, .newsletter-status) {
+    color: var(--oxblood);
+    margin-inline: 0;
+  }
+  .opening-dialog .newsletter-status[role='alert'] {
+    color: #a12816;
+  }
+  .opening-later {
+    display: block;
+    min-height: 44px;
+    margin: 12px auto 0;
+    padding: 10px 16px;
+    border: 0;
+    background: transparent;
+    font-size: 12px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 }
 @layer responsive {
-  @media (max-width: 700px) {
-    .opening-announcement {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px 20px;
-      padding: 10px 6% 8px;
-    }
-    .opening-message {
-      grid-column: 1 / -1;
-      font-size: 10px;
-    }
-    .opening-announcement[data-open='true'] {
-      display: flex;
-      flex-wrap: wrap;
-    }
-    .opening-countdown {
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .opening-countdown-unit {
-      min-width: 24px;
-    }
-    .opening-countdown-unit strong {
-      font-size: 20px;
-    }
-    .opening-countdown-unit > span {
-      font-size: 7px;
-    }
-    .opening-notify {
-      gap: 8px;
-      font-size: 11px;
-    }
+  @media (max-width: 600px) {
     .opening-dialog-content {
-      padding: 40px 20px 24px;
+      padding: 24px 20px 12px;
+    }
+    .opening-dialog-mascot {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 10px;
+    }
+    .opening-dialog h2 {
+      font-size: clamp(37px, 9vw, 48px);
+      margin-block: 12px;
     }
     .opening-dialog-description {
-      font-size: 14px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .opening-countdown {
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .opening-countdown-unit strong {
+      font-size: 25px;
+      padding-block: 10px;
     }
     .opening-dialog .newsletter-field {
       flex-direction: column;
       gap: 6px;
       padding: 6px;
-      border-radius: 0;
     }
     .opening-dialog .newsletter-field input {
-      padding: 10px 14px;
+      padding: 9px 12px;
     }
     .opening-dialog .newsletter-field button {
       width: 100%;
+      min-height: 44px;
+      padding-block: 9px;
+    }
+  }
+  @media (max-height: 700px) and (min-width: 601px) {
+    .opening-dialog-mascot {
+      width: 72px;
+      height: 72px;
+    }
+    .opening-dialog h2 {
+      font-size: 48px;
     }
   }
 }
