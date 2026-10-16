@@ -69,7 +69,7 @@ export function CateringPage({
   return (
     <>
       <title>Catering — Rollin’ Asia · Good food. Great company.</title>
-      <SiteHeader page="catering" />
+      <SiteHeader page="catering" motion={motion} />
       <main id="main-content" className={`catering-page catering-page--${concept}`}>
         <section className="catering-hero" aria-labelledby="catering-title">
           <div className="catering-intro">

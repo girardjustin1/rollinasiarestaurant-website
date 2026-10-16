@@ -9,6 +9,7 @@
 @import './dumpling-mascot.css';
 @import './delivery-mascot.css';
 @import './newsletter.css';
+@import './scroll-action-bar.css';
 @layer reset {
   *,
   *::before,

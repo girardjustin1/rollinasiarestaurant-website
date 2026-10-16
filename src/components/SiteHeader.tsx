@@ -3,8 +3,15 @@ import { BrandIcon } from './BrandIcon';
 import { BrandIllustration } from './BrandIllustration';
 import { InstagramLink } from './InstagramLink';
 import { siteLinks, type SitePage } from '../data/navigation';
+import { ScrollActionBar } from './ScrollActionBar';
 
-export function SiteHeader({ page = 'menu' }: { page?: SitePage }) {
+export function SiteHeader({
+  page = 'menu',
+  motion = 'auto',
+}: {
+  page?: SitePage;
+  motion?: 'auto' | 'off';
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const element = dialog.current;
@@ -95,6 +102,7 @@ export function SiteHeader({ page = 'menu' }: { page?: SitePage }) {
           <p className="navigation-instagram-handle">@rolling_asia_woburn</p>
         </div>
       </dialog>
+      {page !== 'menu' ? <ScrollActionBar motion={motion} /> : null}
     </>
   );
 }

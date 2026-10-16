@@ -11,7 +11,7 @@ export function OurStoryPage({ motion = 'auto' }: { motion?: StoryMotion }) {
   return (
     <>
       <title>Our story — Joy, Marcus &amp; Leo · Rollin’ Asia</title>
-      <SiteHeader page="story" />
+      <SiteHeader page="story" motion={motion} />
       <main id="main-content" className="our-story-page">
         <StoryVideoHero motion={motion} />
         <section className="story-introduction" aria-labelledby="story-introduction-title">
