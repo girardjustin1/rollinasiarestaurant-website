@@ -1243,10 +1243,6 @@
       scrollbar-width: none;
       scroll-snap-type: x mandatory;
     }
-    .category-track::after {
-      content: '';
-      flex: 0 0 calc(100% - var(--category-tile-width));
-    }
     .category-track::-webkit-scrollbar {
       display: none;
     }
