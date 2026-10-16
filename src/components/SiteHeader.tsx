@@ -13,6 +13,8 @@ export function SiteHeader({
   motion?: 'auto' | 'off';
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const storyTheme = page === 'story';
+  const logoSrc = storyTheme ? '/brand/logo-english-cream.svg' : '/brand/logo-english.svg';
   useEffect(() => {
     const element = dialog.current;
     if (!element) return;
@@ -30,7 +32,7 @@ export function SiteHeader({
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
-      <header className="site-header">
+      <header className={`site-header${storyTheme ? ' site-header--story' : ''}`}>
         <div className="announcement">
           <span>
             <BrandIcon name="noodles" /> GOOD FOOD. GOOD MOOD.
@@ -50,7 +52,7 @@ export function SiteHeader({
             ))}
           </nav>
           <a className="brand-logo" href="/" aria-label="Rollin’ Asia home">
-            <img src="/brand/logo-english.svg" alt="Rollin’ Asia" width="200" height="65" />
+            <img src={logoSrc} alt="Rollin’ Asia" width="200" height="65" />
           </a>
           <nav aria-label="More navigation" className="desktop-nav desktop-nav--right">
             <a href="/our-story" aria-current={page === 'story' ? 'page' : undefined}>
@@ -67,9 +69,13 @@ export function SiteHeader({
           </button>
         </div>
       </header>
-      <dialog ref={dialog} className="navigation-dialog" aria-label="Navigation">
+      <dialog
+        ref={dialog}
+        className={`navigation-dialog${storyTheme ? ' navigation-dialog--story' : ''}`}
+        aria-label="Navigation"
+      >
         <div className="navigation-dialog-top">
-          <img src="/brand/logo-english.svg" alt="Rollin’ Asia" />
+          <img src={logoSrc} alt="Rollin’ Asia" />
           <button
             className="icon-button"
             aria-label="Close navigation"
