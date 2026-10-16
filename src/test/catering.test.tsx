@@ -94,8 +94,8 @@ describe('The supplied catering menu', () => {
       'tel:+18572337099',
     );
     expect(
-      within(inquiry).getByRole('link', { name: 'rollingasiafood@gmail.com' }),
-    ).toHaveAttribute('href', 'mailto:rollingasiafood@gmail.com');
+      within(inquiry).getByRole('link', { name: 'catering@rollinasiarestaurant.com' }),
+    ).toHaveAttribute('href', 'mailto:catering@rollinasiarestaurant.com');
     expect(
       within(screen.getByRole('complementary', { name: 'Catering advance notice' })).getByText(
         '3 days in advance.',

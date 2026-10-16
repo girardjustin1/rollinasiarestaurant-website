@@ -35,8 +35,7 @@ const favorites: { label: string; href: string; icon: IconName }[] = [
 const questions = [
   {
     title: 'How do we start planning?',
-    answer:
-      'Email rollingasiafood@gmail.com or call (857) 233-7099 with your date, guest count, and location. Please submit catering orders at least 3 days in advance.',
+    answer: `Email ${cateringContact.email} or call ${cateringContact.phone} with your date, guest count, and location. Please submit catering orders at least 3 days in advance.`,
   },
   {
     title: 'What about pickup and delivery?',

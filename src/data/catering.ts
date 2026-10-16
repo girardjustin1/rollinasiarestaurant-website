@@ -10,7 +10,7 @@ export type CateringDish = {
 // Transcribed from the catering menu supplied by the restaurant.
 // Tray capacities and guest yields are not specified; do not infer servings.
 export const cateringContact = {
-  email: 'rollingasiafood@gmail.com',
+  email: 'catering@rollinasiarestaurant.com',
   phone: '(857) 233-7099',
   phoneHref: 'tel:+18572337099',
   advanceDays: 3,
