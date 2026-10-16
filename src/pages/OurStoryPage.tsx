@@ -5,6 +5,7 @@ import { BrandIllustration } from '../components/BrandIllustration';
 import { StoryVideoHero, type StoryMotion } from '../components/StoryVideoHero';
 import { StoryValues } from '../components/StoryValues';
 import { StoryExplore } from '../components/StoryExplore';
+import { StoryInvitation } from '../components/StoryInvitation';
 
 export function OurStoryPage({ motion = 'auto' }: { motion?: StoryMotion }) {
   return (
@@ -97,6 +98,7 @@ export function OurStoryPage({ motion = 'auto' }: { motion?: StoryMotion }) {
         </section>
         <StoryValues motion={motion} />
         <StoryExplore motion={motion} />
+        <StoryInvitation />
       </main>
       <SiteFooter motion={motion} />
     </>
