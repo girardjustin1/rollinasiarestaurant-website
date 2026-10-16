@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import { RotatingAnnouncement, announcementMessages } from '../components/RotatingAnnouncement';
 import { business } from '../data/business';
 import { setLanguage } from '../i18n';
@@ -18,7 +18,7 @@ afterEach(() => {
 });
 
 describe('The announcement rotation', () => {
-  it('fades to a different message, allows pausing, and translates the current message', () => {
+  it('keeps fading through messages without a pause button and translates the current message', () => {
     const { container } = render(<RotatingAnnouncement />);
     const message = container.querySelector('.announcement-message')!;
     expect(message).toHaveTextContent('GOOD FOOD. GOOD MOOD.');
@@ -27,14 +27,13 @@ describe('The announcement rotation', () => {
     act(() => vi.advanceTimersByTime(240));
     expect(message).toHaveTextContent('Good noodles. Great neighbors.');
     expect(message).toHaveAttribute('data-fading', 'false');
-    fireEvent.click(screen.getByRole('button', { name: 'Pause announcements' }));
-    act(() => vi.advanceTimersByTime(20000));
-    expect(message).toHaveTextContent('Good noodles. Great neighbors.');
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    act(() => vi.advanceTimersByTime(6500));
+    expect(message).toHaveTextContent('GOOD FOOD. GOOD MOOD.');
     act(() => setLanguage('zh-CN'));
-    expect(message).toHaveTextContent('好面条，好邻居。');
-    fireEvent.click(screen.getByRole('button', { name: '继续公告轮播' }));
-    act(() => vi.advanceTimersByTime(6740));
     expect(message).toHaveTextContent('好美食，好心情。');
+    act(() => vi.advanceTimersByTime(6500));
+    expect(message).toHaveTextContent('好面条，好邻居。');
     expect(container.querySelector('.rotating-announcement')).toHaveAttribute('aria-live', 'off');
   });
 
@@ -74,7 +73,7 @@ describe('The announcement rotation', () => {
     render(<RotatingAnnouncement />);
     act(() => vi.advanceTimersByTime(15000));
     expect(screen.getByText('GOOD FOOD. GOOD MOOD.')).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Pause announcements' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
     act(() => {
       preference.matches = false;
       listener?.();

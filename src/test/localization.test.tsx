@@ -31,13 +31,17 @@ describe('English and Simplified Chinese', () => {
   it('switches shared navigation, sets the document language, and remembers the selection', async () => {
     const user = userEvent.setup();
     render(<SiteHeader page="story" motion="off" />);
+    const initialLanguage = screen.getByRole('group', { name: 'Language' });
+    expect(within(initialLanguage).getAllByRole('button')).toHaveLength(1);
+    expect(initialLanguage).toHaveTextContent('简体中文');
+    expect(within(initialLanguage).queryByText('EN')).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Switch to Simplified Chinese' }));
     expect(document.documentElement.lang).toBe('zh-CN');
     expect(window.localStorage.getItem(languageStorageKey)).toBe('zh-CN');
-    expect(screen.getByRole('button', { name: '切换为简体中文' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    const languages = screen.getByRole('group', { name: '语言' });
+    expect(within(languages).getAllByRole('button')).toHaveLength(1);
+    expect(within(languages).getByRole('button', { name: '切换为英文' })).toHaveTextContent('EN');
+    expect(within(languages).queryByText('简体中文')).not.toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: '主导航' })).toHaveTextContent('菜单聚餐服务');
     expect(screen.getByRole('navigation', { name: '更多导航' })).toHaveTextContent('我们的故事');
     expect(screen.getByRole('link', { name: '我们的故事' })).toHaveAttribute('href', '/our-story');
@@ -128,10 +132,10 @@ describe('English and Simplified Chinese', () => {
     render(<LanguageSwitch />);
     window.localStorage.setItem(languageStorageKey, 'zh-CN');
     act(() => window.dispatchEvent(new StorageEvent('storage', { key: languageStorageKey })));
-    expect(screen.getByRole('button', { name: '切换为简体中文' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    const languages = screen.getByRole('group', { name: '语言' });
+    expect(within(languages).getAllByRole('button')).toHaveLength(1);
+    expect(within(languages).getByRole('button', { name: '切换为英文' })).toHaveTextContent('EN');
+    expect(within(languages).queryByText('简体中文')).not.toBeInTheDocument();
     vi.spyOn(window.localStorage, 'setItem').mockImplementation(() => {
       throw new Error('Storage disabled');
     });

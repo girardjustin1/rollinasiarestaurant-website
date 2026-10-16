@@ -40,7 +40,6 @@ export function RotatingAnnouncement({
   const { t } = useLocale();
   const [message, setMessage] = useState(brandMessages[0]);
   const [fading, setFading] = useState(false);
-  const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(
     () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
   );
@@ -55,7 +54,7 @@ export function RotatingAnnouncement({
 
   useEffect(() => {
     setFading(false);
-    if (motion === 'off' || reduced || paused) return;
+    if (motion === 'off' || reduced) return;
     let fadeTimer: number | undefined;
     const timer = window.setInterval(() => {
       if (document.hidden) return;
@@ -74,7 +73,7 @@ export function RotatingAnnouncement({
       window.clearInterval(timer);
       window.clearTimeout(fadeTimer);
     };
-  }, [motion, reduced, paused, details]);
+  }, [motion, reduced, details]);
 
   return (
     <div className="rotating-announcement" aria-live="off">
@@ -82,19 +81,6 @@ export function RotatingAnnouncement({
       <p className="announcement-message" data-fading={fading}>
         {t(message.key, message.values)}
       </p>
-      {motion === 'auto' && !reduced && (
-        <button
-          className="announcement-control"
-          type="button"
-          aria-label={t(paused ? 'Resume announcements' : 'Pause announcements')}
-          aria-pressed={paused}
-          onClick={() => setPaused((current) => !current)}
-        >
-          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-            {paused ? <path d="m6 3 11 7-11 7z" /> : <path d="M5 4h3v12H5zm7 0h3v12h-3z" />}
-          </svg>
-        </button>
-      )}
     </div>
   );
 }

@@ -35,63 +35,27 @@
   .announcement-message[data-fading='true'] {
     opacity: 0;
   }
-  .announcement-control {
-    display: grid;
-    place-items: center;
-    width: 32px;
-    min-height: 44px;
-    flex-shrink: 0;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    opacity: 0.8;
-  }
-  .announcement .announcement-control svg {
-    width: 10px;
-    height: 10px;
-    fill: currentColor;
-  }
-  .announcement-control:hover,
-  .announcement-control:focus-visible {
-    opacity: 1;
-  }
   .language-switch {
     display: flex;
     align-items: center;
     flex-shrink: 0;
-    gap: 5px;
     margin-left: auto;
     white-space: nowrap;
   }
   .language-switch button {
-    position: relative;
     padding: 0 5px;
     min-height: 44px;
-    min-width: 28px;
+    min-width: 44px;
     border: 0;
     background: transparent;
     color: inherit;
     font-size: 11px;
-    font-weight: 500;
+    font-weight: 650;
     letter-spacing: 0.025em;
   }
-  .language-switch button[aria-pressed='true'] {
-    font-weight: 800;
-  }
-  .language-switch button::after {
-    content: '';
-    position: absolute;
-    bottom: 9px;
-    left: 5px;
-    right: 5px;
-    height: 1px;
-    background: currentColor;
-    transform: scaleX(0);
-    transition: transform 180ms ease;
-  }
-  .language-switch button[aria-pressed='true']::after,
-  .language-switch button:hover::after {
-    transform: scaleX(1);
+  .language-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
   }
   html[lang='zh-CN'] .brand-marquee-item > span {
     font-family: var(--sans);
@@ -115,15 +79,9 @@
     .rotating-announcement {
       gap: 5px;
     }
-    .announcement-control {
-      width: 24px;
-    }
     .announcement .rotating-announcement > svg {
       width: 17px;
       height: 17px;
-    }
-    .language-switch {
-      gap: 1px;
     }
     .language-switch button {
       padding: 0 3px;
@@ -131,8 +89,7 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .announcement-message,
-    .language-switch button::after {
+    .announcement-message {
       transition: none;
     }
   }

@@ -2,26 +2,16 @@ import { useLocale } from '../i18n';
 
 export function LanguageSwitch() {
   const { language, setLanguage, t } = useLocale();
+  const toChinese = language === 'en';
   return (
     <div className="language-switch" role="group" aria-label={t('Language')}>
       <button
+        className="language-toggle"
         type="button"
-        lang="en"
-        aria-label={t('Switch to English')}
-        aria-pressed={language === 'en'}
-        onClick={() => setLanguage('en')}
+        aria-label={t(toChinese ? 'Switch to Simplified Chinese' : 'Switch to English')}
+        onClick={() => setLanguage(toChinese ? 'zh-CN' : 'en')}
       >
-        EN
-      </button>
-      <span aria-hidden="true">/</span>
-      <button
-        type="button"
-        lang="zh-CN"
-        aria-label={t('Switch to Simplified Chinese')}
-        aria-pressed={language === 'zh-CN'}
-        onClick={() => setLanguage('zh-CN')}
-      >
-        简体中文
+        <span lang={toChinese ? 'zh-CN' : 'en'}>{toChinese ? '简体中文' : 'EN'}</span>
       </button>
     </div>
   );

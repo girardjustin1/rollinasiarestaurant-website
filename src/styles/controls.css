@@ -17,7 +17,7 @@
   /* A background layer wipes upward behind text without extra wrappers or
      clipping SVG motion, focus rings, and reaction captions. */
   :is(
-    button:not(.menu-item-photo, .dumpling-mascot, .delivery-mascot),
+    button:not(.menu-item-photo, .dumpling-mascot, .delivery-mascot, .language-toggle),
     .button,
     .text-link,
     .scroll-action-bar a,
@@ -74,7 +74,7 @@
   }
 
   :is(
-      button:not(.menu-item-photo, .dumpling-mascot, .delivery-mascot),
+      button:not(.menu-item-photo, .dumpling-mascot, .delivery-mascot, .language-toggle),
       .button,
       .text-link,
       .scroll-action-bar a,
@@ -102,7 +102,7 @@
 @media (hover: hover) and (pointer: fine) {
   @layer controls {
     :is(
-        button:not(.menu-item-photo, .dumpling-mascot, .delivery-mascot),
+        button:not(.menu-item-photo, .dumpling-mascot, .delivery-mascot, .language-toggle),
         .button,
         .text-link,
         .scroll-action-bar a,
@@ -126,7 +126,7 @@
 @media (prefers-reduced-motion: no-preference) {
   @layer controls {
     :is(
-      button:not(.menu-item-photo, .dumpling-mascot, .delivery-mascot),
+      button:not(.menu-item-photo, .dumpling-mascot, .delivery-mascot, .language-toggle),
       .button,
       .text-link,
       .scroll-action-bar a,
