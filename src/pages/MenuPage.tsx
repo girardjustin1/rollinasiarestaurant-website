@@ -1,3 +1,4 @@
+import { translate, useLocale } from '../i18n';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import {
   categories,
@@ -27,12 +28,13 @@ export function MenuPage({
   includeConcepts?: boolean;
   initialQuery?: string;
 }) {
+  const { t } = useLocale();
   const [query, setQuery] = useState(initialQuery);
   const [active, setActive] = useState<CategoryId>('noodles');
   const [selected, setSelected] = useState<MenuItem | null>(null);
   const pendingCategory = useRef<CategoryId | null>(null);
   const allItems = includeConcepts ? [...menuItems, ...noodleConcepts] : menuItems;
-  const filtered = filterMenu(allItems, query);
+  const filtered = filterMenu(allItems, query, (value) => translate(value, 'zh-CN'));
   useEffect(() => {
     // Incoming catering links can arrive before React has mounted the menu sections.
     const section = window.location.hash.slice(1);
@@ -71,7 +73,7 @@ export function MenuPage({
   }
   return (
     <>
-      <title>Rollin’ Asia — The menu · Good food. Good mood.</title>
+      <title>{t('Rollin’ Asia — The menu · Good food. Good mood.')}</title>
       <SiteHeader />
       <main id="main-content">
         <CategoryNav active={active} onSelect={goToCategory} />
@@ -79,9 +81,9 @@ export function MenuPage({
         <div className="menu-layout">
           <aside className="quick-access">
             <div className="quick-access-inner">
-              <p className="eyebrow">QUICK ACCESS</p>
-              <h2>The menu</h2>
-              <nav aria-label="Jump to a menu section">
+              <p className="eyebrow">{t('QUICK ACCESS')}</p>
+              <h2>{t('The menu')}</h2>
+              <nav aria-label={t('Jump to a menu section')}>
                 {categories.map((category) => (
                   <a
                     key={category.id}
@@ -92,23 +94,25 @@ export function MenuPage({
                       goToCategory(category.id);
                     }}
                   >
-                    <span>{category.name}</span>
-                    <span>{filtered.filter((item) => item.category === category.id).length}</span>
+                    <span>{t(category.name)}</span>
+                    <span>
+                      {t(filtered.filter((item) => item.category === category.id).length)}
+                    </span>
                   </a>
                 ))}
               </nav>
-              <DumplingMascot alt="Our mascot hugging a dumpling" className="sidebar-mascot" />
+              <DumplingMascot alt={t('Our mascot hugging a dumpling')} className="sidebar-mascot" />
               <p className="sidebar-tagline">
-                Little things.
+                {t('Little things.')}
                 <br />
-                <em>Big happy.</em>
+                <em>{t('Big happy.')}</em>
               </p>
             </div>
           </aside>
           <div className="menu-content">
             <div className="mobile-quick-access">
               <label htmlFor="quick-category">
-                <span className="eyebrow">QUICK ACCESS</span>
+                <span className="eyebrow">{t('QUICK ACCESS')}</span>
                 <select
                   id="quick-category"
                   value={active}
@@ -116,7 +120,7 @@ export function MenuPage({
                 >
                   {categories.map((category) => (
                     <option value={category.id} key={category.id}>
-                      {category.name}
+                      {t(category.name)}
                     </option>
                   ))}
                 </select>
@@ -124,19 +128,19 @@ export function MenuPage({
             </div>
             <div className="menu-tools">
               <div>
-                <p className="eyebrow">FIND YOUR NEXT FAVORITE</p>
+                <p className="eyebrow">{t('FIND YOUR NEXT FAVORITE')}</p>
                 <p>
-                  Made for sharing.
+                  {t('Made for sharing.')}
                   <br />
-                  <em>Or a very good lunch for one.</em>
+                  <em>{t('Or a very good lunch for one.')}</em>
                 </p>
               </div>
               <label className="menu-search">
                 <BrandIcon name="search" />
-                <span className="sr-only">Search the menu</span>
+                <span className="sr-only">{t('Search the menu')}</span>
                 <input
                   type="search"
-                  placeholder="Find a dish…"
+                  placeholder={t('Find a dish…')}
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                 />
@@ -144,7 +148,7 @@ export function MenuPage({
                   <button
                     className="icon-button"
                     onClick={() => setQuery('')}
-                    aria-label="Clear search"
+                    aria-label={t('Clear search')}
                   >
                     <BrandIcon name="close" />
                   </button>
@@ -152,24 +156,29 @@ export function MenuPage({
               </label>
             </div>
             <div className="menu-notice">
-              <p>Browse here. Order with our delivery partners.</p>
+              <p>{t('Browse here. Order with our delivery partners.')}</p>
               <p>
-                See delivery apps for current prices and availability. Food images are illustrative
-                mockups.
+                {t(
+                  'See delivery apps for current prices and availability. Food images are illustrative mockups.',
+                )}
               </p>
-              <p>Heat ideas are design suggestions. Joy will confirm each dish’s spice level.</p>
+              <p>
+                {t('Heat ideas are design suggestions. Joy will confirm each dish’s spice level.')}
+              </p>
             </div>
             {includeConcepts && (
               <div className="concept-notice">
-                Design exploration: includes five proposed noodle dishes. These are not confirmed
-                menu additions.
+                {t(
+                  'Design exploration: includes five proposed noodle dishes. These are not confirmed menu additions.',
+                )}
               </div>
             )}
             <DietaryGuide />
             <div className="search-status sr-only" role="status">
-              {query
-                ? `${filtered.length} dishes found for ${query}`
-                : `${filtered.length} dishes on the menu`}
+              {t(query ? '{count} dishes found for {query}' : '{count} dishes on the menu', {
+                count: filtered.length,
+                query,
+              })}
             </div>
             {filtered.length ? (
               categories.map((category) => {
@@ -182,9 +191,9 @@ export function MenuPage({
                       <figure className="menu-photo-break">
                         <FoodImage
                           image="campaign-10"
-                          alt="Hands sharing dumplings in a branded Rollin’ Asia takeout tray"
+                          alt={t('Hands sharing dumplings in a branded Rollin’ Asia takeout tray')}
                         />
-                        <figcaption>A little bite. A lot of happy.</figcaption>
+                        <figcaption>{t('A little bite. A lot of happy.')}</figcaption>
                       </figure>
                     )}
                   </Fragment>
@@ -193,27 +202,28 @@ export function MenuPage({
             ) : (
               <div className="empty-state">
                 <BrandIcon name="noodles" />
-                <h2>No noodles by that name.</h2>
-                <p>Try “dumplings,” “chicken,” or something else you’re craving.</p>
+                <h2>{t('No noodles by that name.')}</h2>
+                <p>{t('Try “dumplings,” “chicken,” or something else you’re craving.')}</p>
                 <button className="button" onClick={() => setQuery('')}>
-                  See the whole menu
+                  {t('See the whole menu')}
                 </button>
               </div>
             )}
             <div className="menu-closing">
               <BrandIllustration
                 name="mascot-thank-you"
-                alt="Our smiling mascot saying thank you"
+                alt={t('Our smiling mascot saying thank you')}
               />
               <div>
-                <p className="eyebrow">FROM JOY, WITH LOVE</p>
+                <p className="eyebrow">{t('FROM JOY, WITH LOVE')}</p>
                 <h2>
-                  More than a meal.
+                  {t('More than a meal.')}
                   <br />
-                  <em>A little feeling of home.</em>
+                  <em>{t('A little feeling of home.')}</em>
                 </h2>
                 <a className="text-link" href="/our-story">
-                  Meet the heart of our kitchen <BrandIcon name="arrow" />
+                  {t('Meet the heart of our kitchen ')}
+                  <BrandIcon name="arrow" />
                 </a>
               </div>
             </div>

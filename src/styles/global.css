@@ -11,6 +11,7 @@
 @import './newsletter.css';
 @import './scroll-action-bar.css';
 @import './opening-announcement.css';
+@import './localization.css';
 @layer reset {
   *,
   *::before,
@@ -1188,8 +1189,8 @@
       padding: 0 6%;
     }
     .announcement {
-      justify-content: center;
-      min-height: 39px;
+      justify-content: space-between;
+      min-height: 49px;
       font-size: 9px;
     }
     .announcement .announcement-right {

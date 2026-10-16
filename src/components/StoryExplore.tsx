@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n';
 import { useState } from 'react';
 import { BrandIllustration } from './BrandIllustration';
 import { FoodImage } from './FoodImage';
@@ -37,30 +38,31 @@ const destinations: {
 ];
 
 export function StoryExplore({ motion = 'auto' }: { motion?: StoryMotion }) {
+  const { t } = useLocale();
   const [paused, setPaused] = useState(false);
   return (
     <nav
       className="story-explore"
-      aria-label="More from Rollin’ Asia"
+      aria-label={t('More from Rollin’ Asia')}
       data-motion={motion}
       data-paused={paused}
     >
       <div className="story-explore-heading">
-        <p className="eyebrow">THERE’S ALWAYS ROOM FOR ANOTHER BOWL</p>
+        <p className="eyebrow">{t('THERE’S ALWAYS ROOM FOR ANOTHER BOWL')}</p>
         {motion === 'auto' && (
           <button
             className="story-explore-control"
             type="button"
-            aria-label={
-              paused ? 'Resume menu and catering marquees' : 'Pause menu and catering marquees'
-            }
+            aria-label={t(
+              paused ? 'Resume menu and catering marquees' : 'Pause menu and catering marquees',
+            )}
             aria-pressed={paused}
             onClick={() => setPaused((previous) => !previous)}
           >
             <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
               {paused ? <path d="m6 3 11 7-11 7z" /> : <path d="M5 4h3v12H5zm7 0h3v12h-3z" />}
             </svg>
-            <span>{paused ? 'Resume motion' : 'Pause motion'}</span>
+            <span>{t(paused ? 'Resume motion' : 'Pause motion')}</span>
           </button>
         )}
       </div>
@@ -69,20 +71,20 @@ export function StoryExplore({ motion = 'auto' }: { motion?: StoryMotion }) {
           key={destination.id}
           className={`story-explore-link story-explore-link--${destination.id}`}
           href={destination.href}
-          aria-label={destination.label}
+          aria-label={t(destination.label)}
         >
           <div className="story-explore-label" aria-hidden="true">
             <span>
-              0{index + 1} / {destination.title}
+              0{t(index + 1)} / {t(destination.title)}
             </span>
             <span>
-              {destination.caption} <span className="story-explore-arrow">↗</span>
+              {t(destination.caption)} <span className="story-explore-arrow">↗</span>
             </span>
           </div>
           <div className="story-explore-track" aria-hidden="true">
             {[0, 1].map((group) => (
               <div className="story-explore-group" key={group}>
-                <span className="story-explore-word">{destination.title}</span>
+                <span className="story-explore-word">{t(destination.title)}</span>
                 <span className="story-explore-photo">
                   <FoodImage
                     image={destination.image}
@@ -90,9 +92,9 @@ export function StoryExplore({ motion = 'auto' }: { motion?: StoryMotion }) {
                     sizes="(max-width: 600px) 130px, 250px"
                   />
                 </span>
-                <span className="story-explore-word">{destination.title}</span>
+                <span className="story-explore-word">{t(destination.title)}</span>
                 <span className="story-explore-plate">
-                  <span>{destination.seal}</span>
+                  <span>{t(destination.seal)}</span>
                   <span className="story-explore-arrow">↗</span>
                 </span>
                 <span className="story-explore-mascot">

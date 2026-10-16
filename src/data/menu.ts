@@ -183,9 +183,11 @@ export const noodleConcepts: MenuItem[] = [
   },
 ];
 
-export function filterMenu(items: MenuItem[], query: string) {
+export function filterMenu(items: MenuItem[], query: string, localized?: (text: string) => string) {
   const normalized = query.trim().toLocaleLowerCase();
   return items.filter((item) =>
-    `${item.name} ${item.description}`.toLocaleLowerCase().includes(normalized),
+    `${item.name} ${item.description} ${localized?.(item.name) ?? ''} ${localized?.(item.description) ?? ''}`
+      .toLocaleLowerCase()
+      .includes(normalized),
   );
 }

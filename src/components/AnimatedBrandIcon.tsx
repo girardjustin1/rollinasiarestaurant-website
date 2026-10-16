@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n';
 import { useState } from 'react';
 import { BrandIcon, type IconName } from './BrandIcon';
 
@@ -10,13 +11,14 @@ export function AnimatedBrandIcon({
   label: string;
   motion?: 'auto' | 'off';
 }) {
+  const { t } = useLocale();
   const [play, setPlay] = useState(0);
   const [tapped, setTapped] = useState(false);
   return (
     <button
       type="button"
       className="animated-brand-icon"
-      aria-label={label}
+      aria-label={t(label)}
       data-icon-motion={motion}
       data-icon-tapped={tapped}
       onPointerLeave={(event) => {

@@ -1,8 +1,10 @@
+import { useLocale } from '../i18n';
 import { useEffect, useRef, useState } from 'react';
 import { business } from '../data/business';
 import { InstagramLink } from './InstagramLink';
 
 export function ScrollActionBar({ motion = 'auto' }: { motion?: 'auto' | 'off' }) {
+  const { t } = useLocale();
   const [visible, setVisible] = useState(false);
   const navigation = useRef<HTMLElement>(null);
 
@@ -52,16 +54,17 @@ export function ScrollActionBar({ motion = 'auto' }: { motion?: 'auto' | 'off' }
     <nav
       ref={navigation}
       className="scroll-action-bar"
-      aria-label="Quick links"
+      aria-label={t('Quick links')}
       aria-hidden={!visible}
       inert={!visible}
       data-visible={visible}
       data-motion={motion}
     >
-      <a href="/">The menu</a>
-      <a href={phoneHref}>{business.phone ?? 'Call us'}</a>
+      <a href="/">{t('The menu')}</a>
+      <a href={phoneHref}>{t(business.phone ?? 'Call us')}</a>
       <a href={directionsHref} target="_blank" rel="noopener noreferrer">
-        Get directions<span className="sr-only"> (opens in a new tab)</span>
+        {t('Get directions')}
+        <span className="sr-only"> {t(' (opens in a new tab)')}</span>
       </a>
       <InstagramLink />
     </nav>

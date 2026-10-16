@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n';
 import { FoodImage } from './FoodImage';
 
 export function NoodleRibbon({ className = '' }: { className?: string }) {
@@ -75,37 +76,41 @@ function HeroTransition({ stacked = false }: { stacked?: boolean }) {
 }
 
 export function MenuHero() {
+  const { t } = useLocale();
   return (
     <section className="menu-hero" aria-labelledby="menu-title">
       <div className="menu-hero-copy">
-        <p className="eyebrow">THE ROLLIN’ ASIA MENU</p>
+        <p className="eyebrow">{t('THE ROLLIN’ ASIA MENU')}</p>
         <h1 id="menu-title">
-          Good noodles.
+          {t('Good noodles.')}
           <br />
-          <em>Good mood.</em>
+          <em>{t('Good mood.')}</em>
         </h1>
         <p className="hero-description">
-          Chinese comfort food, from our kitchen to wherever your day takes you.
+          {t('Chinese comfort food, from our kitchen to wherever your day takes you.')}
         </p>
         <div className="hero-bottom">
           <span className="tiny-star" aria-hidden="true">
             ✳
           </span>
           <p>
-            Noodles at the heart.
-            <br />A little Joy in every bowl.
+            {t('Noodles at the heart.')}
+            <br />
+            {t('A little Joy in every bowl.')}
           </p>
         </div>
       </div>
       <div className="menu-hero-image">
         <FoodImage
           image="campaign-20"
-          alt="A shared spread of Rollin’ Asia noodles, dumplings, rice, and crispy favorites in branded takeout containers"
+          alt={t(
+            'A shared spread of Rollin’ Asia noodles, dumplings, rice, and crispy favorites in branded takeout containers',
+          )}
           eager
           sizes="(max-width: 1050px) 100vw, 56vw"
         />
         <HeroTransition stacked />
-        <span className="photo-caption">GOOD FOOD. BETTER TOGETHER.</span>
+        <span className="photo-caption">{t('GOOD FOOD. BETTER TOGETHER.')}</span>
       </div>
       <HeroTransition />
     </section>

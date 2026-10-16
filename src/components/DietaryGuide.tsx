@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n';
 import { BrandIcon, type IconName } from './BrandIcon';
 import { SpiceKey } from './SpiceKey';
 const dietaryIcons: { icon: IconName; label: string }[] = [
@@ -16,12 +17,13 @@ const allergenIcons: { icon: IconName; label: string }[] = [
   { icon: 'shellfish', label: 'Shellfish' },
 ];
 export function DietaryGuide({ defaultOpen = false }: { defaultOpen?: boolean }) {
+  const { t } = useLocale();
   return (
     <details className="dietary-guide" open={defaultOpen}>
       <summary>
         <span>
-          Good food starts with
-          <br className="desktop-only" /> knowing what’s in your bowl.
+          {t('Good food starts with')}
+          <br className="desktop-only" /> {t(' knowing what’s in your bowl.')}
         </span>
         <span className="details-plus" aria-hidden="true">
           +
@@ -29,22 +31,23 @@ export function DietaryGuide({ defaultOpen = false }: { defaultOpen?: boolean })
       </summary>
       <div className="dietary-guide-body">
         <p>
-          Have an allergy or dietary question? Please check with our team and your delivery provider
-          before ordering.
+          {t(
+            'Have an allergy or dietary question? Please check with our team and your delivery provider before ordering.',
+          )}
         </p>
-        <p className="eyebrow">OUR ICON LANGUAGE</p>
+        <p className="eyebrow">{t('OUR ICON LANGUAGE')}</p>
         <div className="dietary-chips">
           {[...dietaryIcons, ...allergenIcons].map(({ icon, label }) => (
             <span className="dietary-chip" key={icon}>
               <BrandIcon name={icon} />
-              {label}
+              {t(label)}
             </span>
           ))}
         </div>
         <p className="dietary-disclaimer">
-          Dish-specific dietary and allergen information is still being confirmed; these dietary
-          symbols are not yet assigned to menu items. Any “Heat idea” badges are suggestions for
-          review, not confirmed recipe heat levels.
+          {t(
+            'Dish-specific dietary and allergen information is still being confirmed; these dietary symbols are not yet assigned to menu items. Any “Heat idea” badges are suggestions for review, not confirmed recipe heat levels.',
+          )}
         </p>
         <SpiceKey />
       </div>

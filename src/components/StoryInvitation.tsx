@@ -1,7 +1,9 @@
+import { useLocale } from '../i18n';
 import { useId } from 'react';
 import { business } from '../data/business';
 
 export function StoryInvitation() {
+  const { t } = useLocale();
   const titleId = useId();
   const phoneDigits = business.phone?.replace(/\D/g, '');
   const phoneHref = phoneDigits
@@ -12,24 +14,26 @@ export function StoryInvitation() {
     <section className="story-invitation" aria-labelledby={titleId}>
       <div className="story-invitation-main">
         <h2 id={titleId}>
-          What are you
+          {t('What are you')}
           <br />
-          waiting for?
+          {t('waiting for?')}
         </h2>
         <div className="story-invitation-actions">
           <a className="button" href="/">
-            Explore the menu <span aria-hidden="true">↗</span>
+            {t('Explore the menu ')}
+            <span aria-hidden="true">↗</span>
           </a>
           {business.phone && phoneHref && (
             <a className="text-link" href={phoneHref}>
-              {business.phone}
+              {t(business.phone)}
             </a>
           )}
         </div>
       </div>
       <p className="story-invitation-copy">
-        A bowl for yourself. A spread for your people. Wherever you’re eating, let’s make it a good
-        meal.
+        {t(
+          'A bowl for yourself. A spread for your people. Wherever you’re eating, let’s make it a good meal.',
+        )}
       </p>
     </section>
   );

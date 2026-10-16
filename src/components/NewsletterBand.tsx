@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n';
 import { useId, useRef, useState, type FormEvent } from 'react';
 
 export type NewsletterSubscribe = (email: string) => Promise<void>;
@@ -11,16 +12,17 @@ function MarqueeSpark() {
 }
 
 export function BrandMarquee({ motion = 'auto' }: { motion?: 'auto' | 'off' }) {
+  const { t } = useLocale();
   const [paused, setPaused] = useState(false);
   return (
     <div className="brand-marquee" data-motion={motion} data-paused={paused}>
-      <p className="sr-only">Good Food. Good Mood.</p>
+      <p className="sr-only">{t('Good Food. Good Mood.')}</p>
       <div className="brand-marquee-track" aria-hidden="true">
         {[0, 1].map((group) => (
           <div className="brand-marquee-group" key={group}>
             {[0, 1, 2, 3].map((item) => (
               <span className="brand-marquee-item" key={item}>
-                <span>Good Food. Good Mood.</span>
+                <span>{t('Good Food. Good Mood.')}</span>
                 <MarqueeSpark />
               </span>
             ))}
@@ -31,7 +33,7 @@ export function BrandMarquee({ motion = 'auto' }: { motion?: 'auto' | 'off' }) {
         <button
           type="button"
           className="brand-marquee-control"
-          aria-label={paused ? 'Resume scrolling text' : 'Pause scrolling text'}
+          aria-label={t(paused ? 'Resume scrolling text' : 'Pause scrolling text')}
           aria-pressed={paused}
           onClick={() => setPaused((previous) => !previous)}
         >
@@ -45,6 +47,7 @@ export function BrandMarquee({ motion = 'auto' }: { motion?: 'auto' | 'off' }) {
 }
 
 export function NewsletterSignup({ onSubscribe }: { onSubscribe?: NewsletterSubscribe }) {
+  const { t } = useLocale();
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const [email, setEmail] = useState('');
@@ -81,13 +84,13 @@ export function NewsletterSignup({ onSubscribe }: { onSubscribe?: NewsletterSubs
   return (
     <form
       className="newsletter-form"
-      aria-label="Newsletter signup"
+      aria-label={t('Newsletter signup')}
       aria-busy={status === 'submitting'}
       noValidate
       onSubmit={submit}
     >
       <label className="sr-only" htmlFor={`${id}-email`}>
-        Email address
+        {t('Email address')}
       </label>
       <div className="newsletter-field" data-invalid={invalid}>
         <input
@@ -97,7 +100,7 @@ export function NewsletterSignup({ onSubscribe }: { onSubscribe?: NewsletterSubs
           name="email"
           autoComplete="email"
           inputMode="email"
-          placeholder="Email address"
+          placeholder={t('Email address')}
           required
           value={email}
           readOnly={status === 'submitting'}
@@ -110,24 +113,28 @@ export function NewsletterSignup({ onSubscribe }: { onSubscribe?: NewsletterSubs
           }}
         />
         <button type="submit" disabled={status === 'submitting'}>
-          {status === 'submitting' ? 'Signing up…' : 'Sign up'}
+          {t(status === 'submitting' ? 'Signing up…' : 'Sign up')}
           {status !== 'submitting' && <span aria-hidden="true">↗</span>}
         </button>
       </div>
       <p className="newsletter-hint" id={`${id}-hint`}>
-        {preview
-          ? 'Design preview · Newsletter signup opens soon.'
-          : 'A little news from our kitchen.'}
+        {t(
+          preview
+            ? 'Design preview · Newsletter signup opens soon.'
+            : 'A little news from our kitchen.',
+        )}
       </p>
       <p
         className="newsletter-status"
         id={`${id}-status`}
         role={invalid || status === 'error' ? 'alert' : 'status'}
       >
-        {invalid && 'Please enter a valid email address.'}
-        {!invalid && status === 'preview' && 'Preview only. Your email hasn’t been sent or saved.'}
-        {status === 'success' && 'Thanks for signing up! Keep an eye on your inbox.'}
-        {status === 'error' && 'We couldn’t sign you up. Please try again.'}
+        {t(invalid && 'Please enter a valid email address.')}
+        {t(
+          !invalid && status === 'preview' && 'Preview only. Your email hasn’t been sent or saved.',
+        )}
+        {t(status === 'success' && 'Thanks for signing up! Keep an eye on your inbox.')}
+        {t(status === 'error' && 'We couldn’t sign you up. Please try again.')}
       </p>
     </form>
   );
@@ -140,14 +147,15 @@ export function NewsletterBand({
   motion?: 'auto' | 'off';
   onSubscribe?: NewsletterSubscribe;
 }) {
+  const { t } = useLocale();
   const titleId = useId();
   return (
     <section className="newsletter-band" aria-labelledby={titleId}>
       <div className="newsletter-main">
         <div className="newsletter-copy">
-          <p className="eyebrow">A LITTLE JOY IN YOUR INBOX</p>
-          <h2 id={titleId}>Good things are rollin’.</h2>
-          <p>Kitchen stories, fresh news, and good things worth sharing.</p>
+          <p className="eyebrow">{t('A LITTLE JOY IN YOUR INBOX')}</p>
+          <h2 id={titleId}>{t('Good things are rollin’.')}</h2>
+          <p>{t('Kitchen stories, fresh news, and good things worth sharing.')}</p>
         </div>
         <NewsletterSignup onSubscribe={onSubscribe} />
       </div>

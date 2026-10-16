@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n';
 import { SiteHeader } from '../components/SiteHeader';
 import { SiteFooter } from '../components/SiteFooter';
 import { FoodImage } from '../components/FoodImage';
@@ -8,62 +9,66 @@ import { StoryExplore } from '../components/StoryExplore';
 import { StoryInvitation } from '../components/StoryInvitation';
 
 export function OurStoryPage({ motion = 'auto' }: { motion?: StoryMotion }) {
+  const { t } = useLocale();
   return (
     <>
-      <title>Our story — Joy, Marcus &amp; Leo · Rollin’ Asia</title>
+      <title>{t('Our story — Joy, Marcus & Leo · Rollin’ Asia')}</title>
       <SiteHeader page="story" motion={motion} />
       <main id="main-content" className="our-story-page">
         <StoryVideoHero motion={motion} />
         <section className="story-introduction" aria-labelledby="story-introduction-title">
-          <p className="eyebrow">CHINESE COMFORT FOOD. MADE WITH JOY.</p>
+          <p className="eyebrow">{t('CHINESE COMFORT FOOD. MADE WITH JOY.')}</p>
           <h2 id="story-introduction-title">
-            Noodles at the heart.
+            {t('Noodles at the heart.')}
             <br />
-            <em>People at the center.</em>
+            <em>{t('People at the center.')}</em>
           </h2>
           <p>
-            Rollin’ Asia grows from Joy’s love of Chinese home cooking and the simple happiness of
-            sharing a meal. It’s the warmth of a family kitchen, carried into your day.
+            {t(
+              'Rollin’ Asia grows from Joy’s love of Chinese home cooking and the simple happiness of sharing a meal. It’s the warmth of a family kitchen, carried into your day.',
+            )}
           </p>
         </section>
-        <section className="story-origins" aria-label="How our story began">
+        <section className="story-origins" aria-label={t('How our story began')}>
           <article>
-            <p className="eyebrow">01 / OUR ROOTS</p>
+            <p className="eyebrow">{t('01 / OUR ROOTS')}</p>
             <h2>
-              Before Rollin’ Asia,
+              {t('Before Rollin’ Asia,')}
               <br />
-              <em>there was home.</em>
+              <em>{t('there was home.')}</em>
             </h2>
             <p>
-              Joy’s love of Chinese cooking began with her mother and grandmother. From them, she
-              learned the pleasure of making something good for the people you love, and bringing
-              everyone together to enjoy it.
+              {t(
+                'Joy’s love of Chinese cooking began with her mother and grandmother. From them, she learned the pleasure of making something good for the people you love, and bringing everyone together to enjoy it.',
+              )}
             </p>
             <p>
-              Those family roots still shape what she loves about food: the comfort of a familiar
-              dish, the care that goes into it, and the company around the table.
+              {t(
+                'Those family roots still shape what she loves about food: the comfort of a familiar dish, the care that goes into it, and the company around the table.',
+              )}
             </p>
-            <BrandIllustration name="mascot-wok" alt="Our mascot cooking at a wok" />
+            <BrandIllustration name="mascot-wok" alt={t('Our mascot cooking at a wok')} />
           </article>
           <article>
-            <p className="eyebrow">02 / A NEW CHAPTER</p>
+            <p className="eyebrow">{t('02 / A NEW CHAPTER')}</p>
             <h2>
-              A new chapter.
+              {t('A new chapter.')}
               <br />
-              <em>A familiar love.</em>
+              <em>{t('A familiar love.')}</em>
             </h2>
             <p>
-              After a career in tech, Joy chose to follow the passion that had always felt like
-              home: cooking. Rollin’ Asia is that next chapter, a way to bring the food she loves
-              beyond her own kitchen and into the everyday lives of her community.
+              {t(
+                'After a career in tech, Joy chose to follow the passion that had always felt like home: cooking. Rollin’ Asia is that next chapter, a way to bring the food she loves beyond her own kitchen and into the everyday lives of her community.',
+              )}
             </p>
             <p>
-              Noodles are at the heart of it. A comforting bowl for a busy day. Dumplings to pass
-              between friends. A meal that gives people a reason to pause and spend a little time
-              together.
+              {t(
+                'Noodles are at the heart of it. A comforting bowl for a busy day. Dumplings to pass between friends. A meal that gives people a reason to pause and spend a little time together.',
+              )}
             </p>
             <a className="text-link" href="/">
-              Get to know our food <span aria-hidden="true">↗</span>
+              {t('Get to know our food ')}
+              <span aria-hidden="true">↗</span>
             </a>
           </article>
         </section>
@@ -71,29 +76,29 @@ export function OurStoryPage({ motion = 'auto' }: { motion?: StoryMotion }) {
           <figure className="story-family-portrait">
             <FoodImage
               image="joy-marcus-leo"
-              alt="Joy, her husband Marcus, and their son Leo sharing a meal at home"
+              alt={t('Joy, her husband Marcus, and their son Leo sharing a meal at home')}
               sizes="(max-width: 800px) 100vw, 55vw"
             />
-            <figcaption>JOY, MARCUS &amp; LEO · THE HEART OF OUR STORY</figcaption>
+            <figcaption>{t('JOY, MARCUS & LEO · THE HEART OF OUR STORY')}</figcaption>
           </figure>
           <div className="story-family-copy">
-            <p className="eyebrow">THE PEOPLE BEHIND THE BOWLS</p>
+            <p className="eyebrow">{t('THE PEOPLE BEHIND THE BOWLS')}</p>
             <h2 id="story-family-title">
-              Joy, Marcus &amp; Leo.
+              {t('Joy, Marcus & Leo.')}
               <br />
-              <em>The heart of it all.</em>
+              <em>{t('The heart of it all.')}</em>
             </h2>
             <p>
-              At home, Joy shares life with her husband, Marcus, and their son, Leo. Cooking for her
-              family keeps those early lessons close, connecting the generations who taught her with
-              the next one growing up around the table.
+              {t(
+                'At home, Joy shares life with her husband, Marcus, and their son, Leo. Cooking for her family keeps those early lessons close, connecting the generations who taught her with the next one growing up around the table.',
+              )}
             </p>
             <p>
-              That’s the feeling behind Rollin’ Asia: good food, good company, and a warm welcome.
-              Whether you’re picking up lunch, feeding your family, or gathering with friends, Joy
-              hopes there’s a little of that feeling in every bowl you bring home.
+              {t(
+                'That’s the feeling behind Rollin’ Asia: good food, good company, and a warm welcome. Whether you’re picking up lunch, feeding your family, or gathering with friends, Joy hopes there’s a little of that feeling in every bowl you bring home.',
+              )}
             </p>
-            <p className="story-family-signoff">From our family. To your table.</p>
+            <p className="story-family-signoff">{t('From our family. To your table.')}</p>
           </div>
         </section>
         <StoryValues motion={motion} />

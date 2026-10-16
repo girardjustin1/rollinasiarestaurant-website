@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n';
 import { useEffect, useRef } from 'react';
 import { BrandIcon } from './BrandIcon';
 import { BrandIllustration } from './BrandIllustration';
@@ -5,6 +6,8 @@ import { InstagramLink } from './InstagramLink';
 import { siteLinks, type SitePage } from '../data/navigation';
 import { ScrollActionBar } from './ScrollActionBar';
 import { OpeningAnnouncement } from './OpeningAnnouncement';
+import { RotatingAnnouncement } from './RotatingAnnouncement';
+import { LanguageSwitch } from './LanguageSwitch';
 
 export function SiteHeader({
   page = 'menu',
@@ -13,6 +16,7 @@ export function SiteHeader({
   page?: SitePage;
   motion?: 'auto' | 'off';
 }) {
+  const { t } = useLocale();
   const dialog = useRef<HTMLDialogElement>(null);
   const storyTheme = page === 'story';
   const logoSrc = storyTheme ? '/brand/logo-english-cream.svg' : '/brand/logo-english.svg';
@@ -31,40 +35,38 @@ export function SiteHeader({
   return (
     <>
       <a className="skip-link" href="#main-content">
-        Skip to content
+        {t('Skip to content')}
       </a>
       <OpeningAnnouncement />
       <header className={`site-header${storyTheme ? ' site-header--story' : ''}`}>
         <div className="announcement">
-          <span>
-            <BrandIcon name="noodles" /> GOOD FOOD. GOOD MOOD.
-          </span>
-          <span className="announcement-right">Chinese comfort food. Made with Joy.</span>
+          <RotatingAnnouncement motion={motion} />
+          <LanguageSwitch />
         </div>
         <div className="header-main">
-          <nav aria-label="Main navigation" className="desktop-nav">
+          <nav aria-label={t('Main navigation')} className="desktop-nav">
             {siteLinks.slice(0, 2).map((link) => (
               <a
                 key={link.href}
                 aria-current={page === link.page ? 'page' : undefined}
                 href={link.href}
               >
-                {link.label}
+                {t(link.label)}
               </a>
             ))}
           </nav>
-          <a className="brand-logo" href="/" aria-label="Rollin’ Asia home">
-            <img src={logoSrc} alt="Rollin’ Asia" width="200" height="65" />
+          <a className="brand-logo" href="/" aria-label={t('Rollin’ Asia home')}>
+            <img src={logoSrc} alt={t('Rollin’ Asia')} width="200" height="65" />
           </a>
-          <nav aria-label="More navigation" className="desktop-nav desktop-nav--right">
+          <nav aria-label={t('More navigation')} className="desktop-nav desktop-nav--right">
             <a href="/our-story" aria-current={page === 'story' ? 'page' : undefined}>
-              Our story
+              {t('Our story')}
             </a>
             <InstagramLink />
           </nav>
           <button
             className="mobile-menu-toggle icon-button"
-            aria-label="Open navigation"
+            aria-label={t('Open navigation')}
             onClick={() => dialog.current?.showModal()}
           >
             <BrandIcon name="menu" />
@@ -74,19 +76,19 @@ export function SiteHeader({
       <dialog
         ref={dialog}
         className={`navigation-dialog${storyTheme ? ' navigation-dialog--story' : ''}`}
-        aria-label="Navigation"
+        aria-label={t('Navigation')}
       >
         <div className="navigation-dialog-top">
-          <img src={logoSrc} alt="Rollin’ Asia" />
+          <img src={logoSrc} alt={t('Rollin’ Asia')} />
           <button
             className="icon-button"
-            aria-label="Close navigation"
+            aria-label={t('Close navigation')}
             onClick={() => dialog.current?.close()}
           >
             <BrandIcon name="close" />
           </button>
         </div>
-        <nav aria-label="Mobile navigation">
+        <nav aria-label={t('Mobile navigation')}>
           {siteLinks.map((link) => (
             <a
               key={link.href}
@@ -94,20 +96,20 @@ export function SiteHeader({
               aria-current={page === link.page ? 'page' : undefined}
               onClick={() => dialog.current?.close()}
             >
-              {link.label}
+              {t(link.label)}
             </a>
           ))}
           <InstagramLink onClick={() => dialog.current?.close()} />
         </nav>
-        <p className="eyebrow">A LITTLE JOY IN EVERY BOWL</p>
+        <p className="eyebrow">{t('A LITTLE JOY IN EVERY BOWL')}</p>
         <BrandIllustration
           className="nav-mascot"
           name="mascot-noodles"
-          alt="Our noodle-loving mascot"
+          alt={t('Our noodle-loving mascot')}
         />
         <div className="navigation-dialog-bottom">
-          <p>Good food. Good company.</p>
-          <p className="navigation-instagram-handle">@rolling_asia_woburn</p>
+          <p>{t('Good food. Good company.')}</p>
+          <p className="navigation-instagram-handle">{t('@rolling_asia_woburn')}</p>
         </div>
       </dialog>
       {page !== 'menu' ? <ScrollActionBar motion={motion} /> : null}

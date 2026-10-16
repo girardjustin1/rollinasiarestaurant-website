@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n';
 import type { SVGProps } from 'react';
 
 export const iconNames = [
@@ -189,6 +190,7 @@ export function BrandIcon({
   title,
   ...props
 }: SVGProps<SVGSVGElement> & { name: IconName; title?: string }) {
+  const { t } = useLocale();
   return (
     <svg
       viewBox="0 0 48 48"
@@ -201,7 +203,7 @@ export function BrandIcon({
       role={title ? 'img' : undefined}
       {...props}
     >
-      {title && <title>{title}</title>}
+      {title && <title>{t(title)}</title>}
       {paths[name]}
     </svg>
   );

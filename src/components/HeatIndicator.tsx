@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n';
 import { useId, useState } from 'react';
 import { heatLabels, heatReactions, type HeatLevel } from '../data/heat';
 
@@ -50,6 +51,7 @@ export function HeatIndicator({
   suggested?: boolean;
   motion?: 'auto' | 'off';
 }) {
+  const { t } = useLocale();
   const descriptionId = useId();
   const [tapped, setTapped] = useState(false);
   const [dismissed, setDismissed] = useState(false);
@@ -68,7 +70,11 @@ export function HeatIndicator({
       <button
         type="button"
         className="heat-trigger"
-        aria-label={`${suggested ? 'Suggested heat' : 'Spice icon'}: ${label}${dish ? ` for ${dish}` : ''}. Play chili animation`}
+        aria-label={t('{kind}: {heat}{dish}. Play chili animation', {
+          kind: t(suggested ? 'Suggested heat' : 'Spice icon'),
+          heat: t(label),
+          dish: dish ? t(' for {dish}', { dish: t(dish) }) : '',
+        })}
         aria-describedby={descriptionId}
         onFocus={() => setDismissed(false)}
         onPointerLeave={(event) => {
@@ -92,13 +98,14 @@ export function HeatIndicator({
       >
         <HeatArtwork level={level} key={play} />
         <span className="heat-label">
-          {suggested && <small>Heat idea</small>}
-          <strong>{label}</strong>
+          {suggested && <small>{t('Heat idea')}</small>}
+          <strong>{t(label)}</strong>
         </span>
       </button>
       <span className="heat-reaction" role="tooltip" id={descriptionId}>
-        <span>{reaction ?? heatReactions[level]}</span>{' '}
-        {suggested && <small>Suggested heat. Recipe level to be confirmed.</small>}
+        <span>{t(reaction ?? heatReactions[level])}</span>
+        {t(' ')}
+        {suggested && <small>{t('Suggested heat. Recipe level to be confirmed.')}</small>}
       </span>
     </div>
   );

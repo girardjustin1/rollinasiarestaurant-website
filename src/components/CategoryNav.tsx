@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n';
 import { useEffect, useRef } from 'react';
 import { categories, type CategoryId } from '../data/menu';
 import { BrandIcon } from './BrandIcon';
@@ -21,6 +22,7 @@ export function CategoryNav({
   onSelect?: (id: CategoryId) => void;
   motion?: 'auto' | 'off';
 }) {
+  const { t } = useLocale();
   const track = useRef<HTMLDivElement>(null);
   useEffect(() => {
     alignCategory(track.current, active, motion);
@@ -28,13 +30,14 @@ export function CategoryNav({
   return (
     <div className="category-sticky">
       <div className="service-note">
-        <span className="status-dot" /> MADE FOR TAKEOUT{' '}
-        <span className="service-note-divider">/</span> GOOD ANYWHERE
+        <span className="status-dot" /> {t(' MADE FOR TAKEOUT')}
+        {t(' ')}
+        <span className="service-note-divider">/</span> {t(' GOOD ANYWHERE')}
       </div>
-      <nav className="category-nav" aria-label="Menu categories" data-motion={motion}>
+      <nav className="category-nav" aria-label={t('Menu categories')} data-motion={motion}>
         <button
           className="category-arrow icon-button"
-          aria-label="Previous categories"
+          aria-label={t('Previous categories')}
           onClick={() => track.current?.scrollBy({ left: -240, behavior: 'smooth' })}
         >
           ‹
@@ -56,14 +59,14 @@ export function CategoryNav({
               }}
             >
               <BrandIcon name={category.id} className="category-icon" />
-              <span>{category.shortName}</span>
+              <span>{t(category.shortName)}</span>
               <span className="category-dot" />
             </a>
           ))}
         </div>
         <button
           className="category-arrow icon-button"
-          aria-label="Next categories"
+          aria-label={t('Next categories')}
           onClick={() => track.current?.scrollBy({ left: 240, behavior: 'smooth' })}
         >
           ›

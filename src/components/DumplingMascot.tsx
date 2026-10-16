@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n';
 import { useId, useState } from 'react';
 
 const artwork = '/illustrations/mascot-dumplings.svg';
@@ -40,6 +41,7 @@ export function DumplingMascot({
   alt?: string;
   motion?: 'auto' | 'off';
 }) {
+  const { t } = useLocale();
   const captionId = useId();
   const [play, setPlay] = useState(0);
   const [tapped, setTapped] = useState(false);
@@ -51,7 +53,7 @@ export function DumplingMascot({
       data-motion={motion}
       data-tapped={tapped}
       data-dismissed={dismissed}
-      aria-label={`${alt}. Play a happy dumpling hug`}
+      aria-label={t('{alt}. Play a happy dumpling hug', { alt: t(alt) })}
       aria-describedby={captionId}
       onPointerEnter={() => setDismissed(false)}
       onPointerLeave={(event) => {
@@ -76,7 +78,7 @@ export function DumplingMascot({
     >
       <DumplingArtwork key={play} />
       <span className="dumpling-mascot-caption" id={captionId} role="tooltip">
-        Sorry, these dumplings are taken.
+        {t('Sorry, these dumplings are taken.')}
       </span>
     </button>
   );

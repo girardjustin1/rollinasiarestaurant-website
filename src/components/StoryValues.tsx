@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n';
 import { useId } from 'react';
 import { BrandIcon, type IconName } from './BrandIcon';
 import { BrandIllustration } from './BrandIllustration';
@@ -33,24 +34,25 @@ const values: { id: string; title: string; copy: string; icon: IconName }[] = [
 ];
 
 export function StoryValues({ motion = 'auto' }: { motion?: StoryMotion }) {
+  const { t } = useLocale();
   const titleId = useId();
   return (
     <section className="story-values" aria-labelledby={titleId}>
       <div className="story-values-grid">
         <header className="story-values-heading">
-          <p className="eyebrow">WHAT WE BRING TO THE TABLE</p>
+          <p className="eyebrow">{t('WHAT WE BRING TO THE TABLE')}</p>
           <h2 id={titleId}>
-            A little home.
+            {t('A little home.')}
             <br />
-            <em>In everything we do.</em>
+            <em>{t('In everything we do.')}</em>
           </h2>
         </header>
         <div className="story-values-welcome" aria-hidden="true">
           <BrandIllustration name="mascot-wave" alt="" />
           <p>
-            Family roots.
+            {t('Family roots.')}
             <br />
-            Neighborhood heart.
+            {t('Neighborhood heart.')}
           </p>
         </div>
         {values.map((value, index) => (
@@ -62,10 +64,14 @@ export function StoryValues({ motion = 'auto' }: { motion?: StoryMotion }) {
             <span className="story-value-number" aria-hidden="true">
               0{index + 1}
             </span>
-            <h3>{value.title}</h3>
-            <p>{value.copy}</p>
+            <h3>{t(value.title)}</h3>
+            <p>{t(value.copy)}</p>
             {value.icon === 'takeout' ? (
-              <AnimatedBrandIcon name="takeout" label="Animate the takeout box" motion={motion} />
+              <AnimatedBrandIcon
+                name="takeout"
+                label={t('Animate the takeout box')}
+                motion={motion}
+              />
             ) : (
               <BrandIcon name={value.icon} className="category-icon story-value-icon" />
             )}
@@ -73,12 +79,12 @@ export function StoryValues({ motion = 'auto' }: { motion?: StoryMotion }) {
         ))}
         <div className="story-values-seal">
           <span className="eyebrow" aria-hidden="true">
-            FROM OUR FAMILY
+            {t('FROM OUR FAMILY')}
           </span>
           <p aria-hidden="true">
-            To your
+            {t('To your')}
             <br />
-            <em>table.</em>
+            <em>{t('table.')}</em>
           </p>
           <DeliveryMascot motion={motion} />
         </div>

@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n';
 import { useState } from 'react';
 import type { StoryMotion } from './StoryVideoHero';
 
@@ -37,6 +38,7 @@ export function DeliveryMascot({
   alt?: string;
   motion?: StoryMotion;
 }) {
+  const { t } = useLocale();
   const [play, setPlay] = useState(0);
   const [tapped, setTapped] = useState(false);
   return (
@@ -45,7 +47,7 @@ export function DeliveryMascot({
       className={`delivery-mascot ${className}`}
       data-motion={motion}
       data-tapped={tapped}
-      aria-label={`${alt}. Play a delivery ride`}
+      aria-label={t('{alt}. Play a delivery ride', { alt: t(alt) })}
       onPointerLeave={(event) => {
         if (event.pointerType === 'mouse') setTapped(false);
       }}

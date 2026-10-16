@@ -1,8 +1,10 @@
+import { useLocale } from '../i18n';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 export type StoryMotion = 'auto' | 'off';
 
 export function StoryVideoHero({ motion = 'auto' }: { motion?: StoryMotion }) {
+  const { t } = useLocale();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -50,23 +52,25 @@ export function StoryVideoHero({ motion = 'auto' }: { motion?: StoryMotion }) {
         />
       </div>
       <div className="story-video-copy">
-        <p className="eyebrow">OUR STORY · ROLLIN’ ASIA</p>
+        <p className="eyebrow">{t('OUR STORY · ROLLIN’ ASIA')}</p>
         <h1 id="story-title">
-          Bringing people <br />
-          <em>together.</em>
+          {t('Bringing people ')}
+          <br />
+          <em>{t('together.')}</em>
         </h1>
-        <p className="story-video-deck">One bowl at a time.</p>
+        <p className="story-video-deck">{t('One bowl at a time.')}</p>
       </div>
       <div className="story-video-footer">
         <a href="#our-family">
-          Meet Joy, Marcus &amp; Leo <span aria-hidden="true">↓</span>
+          {t('Meet Joy, Marcus & Leo ')}
+          <span aria-hidden="true">↓</span>
         </a>
         {!failed && (
           <button
             type="button"
             className="story-video-toggle"
             aria-pressed={playing}
-            aria-label={playing ? 'Pause background video' : 'Play background video'}
+            aria-label={t(playing ? 'Pause background video' : 'Play background video')}
             onClick={() => {
               if (playing) videoRef.current?.pause();
               else play();
@@ -75,7 +79,7 @@ export function StoryVideoHero({ motion = 'auto' }: { motion?: StoryMotion }) {
             <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
               {playing ? <path d="M5 4h3v12H5zm7 0h3v12h-3z" /> : <path d="m6 3 11 7-11 7z" />}
             </svg>
-            {playing ? 'Pause video' : 'Play video'}
+            {t(playing ? 'Pause video' : 'Play video')}
           </button>
         )}
       </div>

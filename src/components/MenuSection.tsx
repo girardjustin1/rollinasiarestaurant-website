@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n';
 import type { MenuItem, categories } from '../data/menu';
 import { BrandIcon } from './BrandIcon';
 import { FoodImage } from './FoodImage';
@@ -11,16 +12,17 @@ export function MenuItemCard({
   featured?: boolean;
   onView: (item: MenuItem) => void;
 }) {
+  const { t } = useLocale();
   return (
     <article className={`menu-item ${featured ? 'menu-item--featured' : ''}`}>
       <button
         className="menu-item-photo"
         onClick={() => onView(item)}
-        aria-label={`View ${item.name} image`}
+        aria-label={t('View {name} image', { name: t(item.name) })}
       >
         <FoodImage
           image={item.image}
-          alt={`${item.name} in Rollin’ Asia takeout packaging`}
+          alt={t('{name} in Rollin’ Asia takeout packaging', { name: t(item.name) })}
           sizes={featured ? '(max-width: 700px) 100vw, 35vw' : '(max-width: 700px) 120px, 180px'}
         />
         <span className="photo-open" aria-hidden="true">
@@ -29,20 +31,21 @@ export function MenuItemCard({
       </button>
       <div className="menu-item-copy">
         {(item.note || item.concept) && (
-          <p className="item-note">{item.concept ? 'EXPLORATION · CONCEPT DISH' : item.note}</p>
+          <p className="item-note">{t(item.concept ? 'EXPLORATION · CONCEPT DISH' : item.note)}</p>
         )}
-        <h3>{item.name}</h3>
-        <p>{item.description}</p>
+        <h3>{t(item.name)}</h3>
+        <p>{t(item.description)}</p>
         {item.heatIdea && (
           <HeatIndicator
             level={item.heatIdea.level}
-            reaction={item.heatIdea.reaction}
+            reaction={t(item.heatIdea.reaction)}
             dish={item.name}
             suggested
           />
         )}
         <button className="text-link" onClick={() => onView(item)}>
-          Take a closer look <BrandIcon name="arrow" />
+          {t('Take a closer look ')}
+          <BrandIcon name="arrow" />
         </button>
       </div>
     </article>
@@ -57,6 +60,7 @@ export function MenuSection({
   items: MenuItem[];
   onView: (item: MenuItem) => void;
 }) {
+  const { t } = useLocale();
   return (
     <section
       id={category.id}
@@ -66,18 +70,20 @@ export function MenuSection({
       <div className="section-heading">
         <div>
           <p className="eyebrow">
-            {category.id === 'noodles' ? 'THE MAIN EVENT' : 'A LITTLE MORE COMFORT'}
+            {t(category.id === 'noodles' ? 'THE MAIN EVENT' : 'A LITTLE MORE COMFORT')}
           </p>
-          <h2 id={`${category.id}-title`}>{category.name}</h2>
+          <h2 id={`${category.id}-title`}>{t(category.name)}</h2>
         </div>
         <span
           className="section-count"
-          aria-label={`${items.length} ${items.length === 1 ? 'dish' : 'dishes'}`}
+          aria-label={t(items.length === 1 ? '{count} dish' : '{count} dishes', {
+            count: items.length,
+          })}
         >
-          {String(items.length).padStart(2, '0')}
+          {t(String(items.length).padStart(2, '0'))}
         </span>
       </div>
-      <p className="section-intro">{category.intro}</p>
+      <p className="section-intro">{t(category.intro)}</p>
       <div className={category.id === 'noodles' ? 'noodle-grid' : 'menu-list'}>
         {items.map((item) => (
           <MenuItemCard

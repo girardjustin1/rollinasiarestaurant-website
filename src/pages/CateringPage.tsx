@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n';
 import { BrandIcon, type IconName } from '../components/BrandIcon';
 import { BrandIllustration } from '../components/BrandIllustration';
 import { DumplingMascot } from '../components/DumplingMascot';
@@ -37,7 +38,8 @@ const favorites: { label: string; href: string; icon: IconName }[] = [
 const questions = [
   {
     title: 'How do we start planning?',
-    answer: `Email ${cateringContact.email} or call ${cateringContact.phone} with your date, guest count, and location. Please submit catering orders at least 3 days in advance.`,
+    answer:
+      'Email {email} or call {phone} with your date, guest count, and location. Please submit catering orders at least 3 days in advance.',
   },
   {
     title: 'What about pickup and delivery?',
@@ -65,44 +67,47 @@ export function CateringPage({
   concept?: CateringConcept;
   motion?: 'auto' | 'off';
 }) {
+  const { t } = useLocale();
   const celebration = concept === 'celebration';
   return (
     <>
-      <title>Catering — Rollin’ Asia · Good food. Great company.</title>
+      <title>{t('Catering — Rollin’ Asia · Good food. Great company.')}</title>
       <SiteHeader page="catering" motion={motion} />
       <main id="main-content" className={`catering-page catering-page--${concept}`}>
         <section className="catering-hero" aria-labelledby="catering-title">
           <div className="catering-intro">
             <div className="catering-intro-title">
-              <p className="eyebrow">ROLLIN’ ASIA CATERING · MADE FOR COMING TOGETHER</p>
+              <p className="eyebrow">{t('ROLLIN’ ASIA CATERING · MADE FOR COMING TOGETHER')}</p>
               <h1 id="catering-title">
                 {celebration ? (
                   <>
-                    Bring your people.
+                    {t('Bring your people.')}
                     <br />
-                    <em>We’ll bring the noodles.</em>
+                    <em>{t('We’ll bring the noodles.')}</em>
                   </>
                 ) : (
                   <>
-                    Good food.
+                    {t('Good food.')}
                     <br />
-                    <em>Great company.</em>
+                    <em>{t('Great company.')}</em>
                   </>
                 )}
               </h1>
             </div>
             <div className="catering-intro-aside">
               <p>
-                Chinese comfort food for the people you bring together. Noodles at the center.
-                Dumplings to pass around. A little Joy for everyone.
+                {t(
+                  'Chinese comfort food for the people you bring together. Noodles at the center. Dumplings to pass around. A little Joy for everyone.',
+                )}
               </p>
               <a className="text-link" href="#catering-menu">
-                Explore the catering menu <BrandIcon name="arrow" />
+                {t('Explore the catering menu ')}
+                <BrandIcon name="arrow" />
               </a>
             </div>
             {celebration && (
               <div className="catering-mascot-seal" aria-hidden="true">
-                <span>GOOD FOOD. GOOD COMPANY.</span>
+                <span>{t('GOOD FOOD. GOOD COMPANY.')}</span>
                 <BrandIllustration name="mascot-feast" alt="" loading="eager" />
               </div>
             )}
@@ -110,23 +115,23 @@ export function CateringPage({
           <div className="catering-hero-photos">
             <FoodImage
               image={celebration ? 'catering-noodles' : 'catering-spread'}
-              alt={
+              alt={t(
                 celebration
                   ? 'Generous catering trays of Chinese noodles, with a noodle lift for sharing'
-                  : 'A catering spread of noodle trays, dumplings, chicken wings, lemongrass chicken, and rice'
-              }
+                  : 'A catering spread of noodle trays, dumplings, chicken wings, lemongrass chicken, and rice',
+              )}
               eager
               sizes={celebration ? '(max-width: 650px) 100vw, 66vw' : '100vw'}
             />
             {celebration && (
               <FoodImage
                 image="catering-appetizers"
-                alt="Catering trays of dumplings, wings, and fresh salads"
+                alt={t('Catering trays of dumplings, wings, and fresh salads')}
                 eager
                 sizes="(max-width: 650px) 40vw, 34vw"
               />
             )}
-            <span className="catering-photo-label">PASS THE NOODLES. STAY A WHILE.</span>
+            <span className="catering-photo-label">{t('PASS THE NOODLES. STAY A WHILE.')}</span>
           </div>
         </section>
 
@@ -134,11 +139,11 @@ export function CateringPage({
 
         <section className="catering-occasions" aria-labelledby="occasions-title">
           <div className="catering-section-heading">
-            <p className="eyebrow">A FEW OF OUR FAVORITE REASONS</p>
+            <p className="eyebrow">{t('A FEW OF OUR FAVORITE REASONS')}</p>
             <h2 id="occasions-title">
-              There’s always room
+              {t('There’s always room')}
               <br />
-              <em>for a little more Joy.</em>
+              <em>{t('for a little more Joy.')}</em>
             </h2>
           </div>
           <div className="catering-occasion-grid">
@@ -146,74 +151,81 @@ export function CateringPage({
               <article key={occasion.title}>
                 <AnimatedBrandIcon
                   name={occasion.icon}
-                  label={`Animate ${occasion.title.toLowerCase().replace(/\.$/, '')} icon`}
+                  label={t('Animate {occasion} icon', {
+                    occasion: t(occasion.title).replace(/[。.]$/, ''),
+                  })}
                   motion={motion}
                 />
-                <h3>{occasion.title}</h3>
-                <p>{occasion.copy}</p>
+                <h3>{t(occasion.title)}</h3>
+                <p>{t(occasion.copy)}</p>
               </article>
             ))}
           </div>
         </section>
 
-        <section className="catering-features" aria-label="Food for your gathering">
+        <section className="catering-features" aria-label={t('Food for your gathering')}>
           <article className="catering-feature">
             <FoodImage
               image="catering-entrees"
-              alt="Catering trays of grilled lemongrass chicken, curries, shaking beef, and rice"
+              alt={t(
+                'Catering trays of grilled lemongrass chicken, curries, shaking beef, and rice',
+              )}
               sizes="(max-width: 760px) 100vw, 50vw"
             />
             <div>
-              <p className="eyebrow">01 / SOMETHING GOOD FOR THE TEAM</p>
+              <p className="eyebrow">{t('01 / SOMETHING GOOD FOR THE TEAM')}</p>
               <h2>
-                Lunch worth
+                {t('Lunch worth')}
                 <br />
-                <em>logging off for.</em>
+                <em>{t('logging off for.')}</em>
               </h2>
               <p>
-                Trade the usual lunch routine for Chinese comfort food. Think a table of noodles,
-                dumplings, rice bowls, and crispy favorites—with everyone finding something to look
-                forward to.
+                {t(
+                  'Trade the usual lunch routine for Chinese comfort food. Think a table of noodles, dumplings, rice bowls, and crispy favorites—with everyone finding something to look forward to.',
+                )}
               </p>
-              <p>Tell us about your team, your timing, and what sounds good.</p>
+              <p>{t('Tell us about your team, your timing, and what sounds good.')}</p>
               <a className="text-link" href="/">
-                Find your favorites <BrandIcon name="arrow" />
+                {t('Find your favorites ')}
+                <BrandIcon name="arrow" />
               </a>
             </div>
           </article>
           <article className="catering-feature">
             <FoodImage
               image="catering-appetizers"
-              alt="An appetizer spread in catering trays, ready for passing around"
+              alt={t('An appetizer spread in catering trays, ready for passing around')}
               sizes="(max-width: 760px) 100vw, 50vw"
             />
             <div>
-              <p className="eyebrow">02 / YOUR PEOPLE, AROUND THE TABLE</p>
+              <p className="eyebrow">{t('02 / YOUR PEOPLE, AROUND THE TABLE')}</p>
               <h2>
-                Less hosting.
+                {t('Less hosting.')}
                 <br />
-                <em>More being together.</em>
+                <em>{t('More being together.')}</em>
               </h2>
               <p>
-                A birthday. A family catch-up. Friends who don’t need an occasion. Bring the warmth
-                of Joy’s kitchen to your gathering, with familiar favorites made for passing around.
+                {t(
+                  'A birthday. A family catch-up. Friends who don’t need an occasion. Bring the warmth of Joy’s kitchen to your gathering, with familiar favorites made for passing around.',
+                )}
               </p>
-              <p>Because the best part of a good meal is who you share it with.</p>
+              <p>{t('Because the best part of a good meal is who you share it with.')}</p>
               <a className="text-link" href="/our-story">
-                Meet the heart of our kitchen <BrandIcon name="arrow" />
+                {t('Meet the heart of our kitchen ')}
+                <BrandIcon name="arrow" />
               </a>
             </div>
           </article>
         </section>
 
         <section className="catering-favorites" aria-labelledby="favorites-title">
-          <p className="eyebrow">START WITH SOMETHING YOU LOVE</p>
-          <h2 id="favorites-title">A good spread starts here.</h2>
+          <p className="eyebrow">{t('START WITH SOMETHING YOU LOVE')}</p>
+          <h2 id="favorites-title">{t('A good spread starts here.')}</h2>
           <div>
             {favorites.map((favorite) => (
               <a href={favorite.href} key={favorite.href} data-icon-motion={motion}>
                 <BrandIcon name={favorite.icon} className="category-icon" />
-                <span>{favorite.label}</span>
+                <span>{t(favorite.label)}</span>
                 <span aria-hidden="true">↗</span>
               </a>
             ))}
@@ -222,53 +234,60 @@ export function CateringPage({
 
         <section className="catering-inquiry" id="lets-gather" aria-labelledby="inquiry-title">
           <div>
-            <p className="eyebrow">LET’S MAKE SOMETHING GOOD HAPPEN</p>
+            <p className="eyebrow">{t('LET’S MAKE SOMETHING GOOD HAPPEN')}</p>
             <h2 id="inquiry-title">
-              Got a reason
+              {t('Got a reason')}
               <br />
-              <em>to gather?</em>
+              <em>{t('to gather?')}</em>
             </h2>
             <DumplingMascot motion={motion} />
           </div>
           <div className="catering-inquiry-copy">
             <p>
-              We’d love to hear what you have in mind. Email or call us at least 3 days in advance,
-              and bring a few details along:
+              {t(
+                'We’d love to hear what you have in mind. Email or call us at least 3 days in advance, and bring a few details along:',
+              )}
             </p>
             <ul>
-              <li>Your date and time</li>
-              <li>How many people are joining</li>
-              <li>Where you’re gathering</li>
-              <li>Your favorite dishes and any dietary needs</li>
+              <li>{t('Your date and time')}</li>
+              <li>{t('How many people are joining')}</li>
+              <li>{t('Where you’re gathering')}</li>
+              <li>{t('Your favorite dishes and any dietary needs')}</li>
             </ul>
             <a className="button" href={cateringEmailHref}>
-              Let’s talk catering <span aria-hidden="true">↗</span>
+              {t('Let’s talk catering ')}
+              <span aria-hidden="true">↗</span>
             </a>
             <div className="catering-direct-contact">
-              <a href={`mailto:${cateringContact.email}`}>{cateringContact.email}</a>
-              <a href={cateringContact.phoneHref}>{cateringContact.phone}</a>
+              <a href={`mailto:${cateringContact.email}`}>{t(cateringContact.email)}</a>
+              <a href={cateringContact.phoneHref}>{t(cateringContact.phone)}</a>
             </div>
             <p className="catering-contact-handle">
-              <InstagramLink>Follow along on Instagram</InstagramLink>
+              <InstagramLink>{t('Follow along on Instagram')}</InstagramLink>
             </p>
           </div>
         </section>
 
         <section className="catering-questions" aria-labelledby="questions-title">
-          <h2 id="questions-title">A little more to know.</h2>
+          <h2 id="questions-title">{t('A little more to know.')}</h2>
           <div>
             {questions.map((question) => (
               <details key={question.title}>
                 <summary>
-                  {question.title}
+                  {t(question.title)}
                   <span aria-hidden="true">+</span>
                 </summary>
-                <p>{question.answer}</p>
+                <p>
+                  {t(question.answer, {
+                    email: cateringContact.email,
+                    phone: cateringContact.phone,
+                  })}
+                </p>
               </details>
             ))}
           </div>
           <p className="catering-image-note">
-            Food imagery is illustrative. Catering details are confirmed with your inquiry.
+            {t('Food imagery is illustrative. Catering details are confirmed with your inquiry.')}
           </p>
         </section>
       </main>

@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n';
 import { useEffect, useId, useRef, useState } from 'react';
 import { fullOpening, secondsUntilOpening } from '../data/opening';
 import { BrandIcon } from './BrandIcon';
@@ -5,6 +6,7 @@ import { BrandIllustration } from './BrandIllustration';
 import { NewsletterSignup, type NewsletterSubscribe } from './NewsletterBand';
 
 export function OpeningAnnouncement({ onSubscribe }: { onSubscribe?: NewsletterSubscribe }) {
+  const { t, language } = useLocale();
   const [remaining, setRemaining] = useState(() => secondsUntilOpening(Date.now()));
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -37,25 +39,30 @@ export function OpeningAnnouncement({ onSubscribe }: { onSubscribe?: NewsletterS
     { label: 'Secs', value: seconds, spoken: 'second' },
   ];
   const spokenCountdown = units
-    .map(({ value, spoken }) => `${value} ${spoken}${value === 1 ? '' : 's'}`)
-    .join(', ');
+    .map(
+      ({ value, spoken }) =>
+        `${value}${language === 'en' ? ' ' : ''}${t(`${spoken}${value === 1 ? '' : 's'}`)}`,
+    )
+    .join(language === 'en' ? ', ' : '');
 
   return (
     <>
       <div
         className="opening-announcement"
         role="region"
-        aria-label="Full opening announcement"
+        aria-label={t('Full opening announcement')}
         data-open={remaining === 0}
       >
         <p className="opening-message">
           {remaining > 0 ? (
             <>
-              Full opening <span aria-hidden="true">·</span>{' '}
-              <time dateTime={fullOpening.dateTime}>{fullOpening.shortLabel}</time>
+              {t('Full opening ')}
+              <span aria-hidden="true">·</span>
+              {t(' ')}
+              <time dateTime={fullOpening.dateTime}>{t(fullOpening.shortLabel)}</time>
             </>
           ) : (
-            'We’re fully open.'
+            t('We’re fully open.')
           )}
         </p>
         {remaining > 0 && (
@@ -63,12 +70,15 @@ export function OpeningAnnouncement({ onSubscribe }: { onSubscribe?: NewsletterS
             className="opening-countdown"
             role="timer"
             aria-live="off"
-            aria-label={`Full opening in ${spokenCountdown}. ${fullOpening.label}, Eastern Time.`}
+            aria-label={t('Full opening in {duration}. {date}, Eastern Time.', {
+              duration: spokenCountdown,
+              date: t(fullOpening.label),
+            })}
           >
             {units.map(({ label, value }) => (
               <span className="opening-countdown-unit" key={label} aria-hidden="true">
-                <strong>{String(value).padStart(2, '0')}</strong>
-                <span>{label}</span>
+                <strong>{t(String(value).padStart(2, '0'))}</strong>
+                <span>{t(label)}</span>
               </span>
             ))}
           </div>
@@ -84,7 +94,8 @@ export function OpeningAnnouncement({ onSubscribe }: { onSubscribe?: NewsletterS
             dialog.current?.querySelector<HTMLInputElement>('input[type="email"]')?.focus();
           }}
         >
-          Get notified <span aria-hidden="true">↗</span>
+          {t('Get notified ')}
+          <span aria-hidden="true">↗</span>
         </button>
       </div>
       <dialog
@@ -102,17 +113,21 @@ export function OpeningAnnouncement({ onSubscribe }: { onSubscribe?: NewsletterS
           <button
             type="button"
             className="icon-button opening-dialog-close"
-            aria-label="Close signup"
+            aria-label={t('Close signup')}
             onClick={() => dialog.current?.close()}
           >
             <BrandIcon name="close" />
           </button>
           <BrandIllustration className="opening-dialog-mascot" name="mascot-wave" alt="" />
-          <p className="eyebrow">FULLY OPEN · {fullOpening.shortLabel.toUpperCase()}</p>
-          <h2 id={`${id}-title`}>Get notified.</h2>
+          <p className="eyebrow">
+            {t('FULLY OPEN · ')}
+            {t(fullOpening.shortLabel.toUpperCase())}
+          </p>
+          <h2 id={`${id}-title`}>{t('Get notified.')}</h2>
           <p className="opening-dialog-description" id={`${id}-description`}>
-            A little Joy is on the way. Join our newsletter for opening news, kitchen stories, and
-            good things worth sharing.
+            {t(
+              'A little Joy is on the way. Join our newsletter for opening news, kitchen stories, and good things worth sharing.',
+            )}
           </p>
           <NewsletterSignup onSubscribe={onSubscribe} />
         </div>

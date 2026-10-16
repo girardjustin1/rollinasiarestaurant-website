@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n';
 import type { ImgHTMLAttributes } from 'react';
 import { illustrationByName, type IllustrationName } from '../data/illustrations';
 
@@ -7,11 +8,12 @@ type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'srcSet'> & {
 };
 
 export function BrandIllustration({ name, alt, ...props }: Props) {
+  const { t } = useLocale();
   const illustration = illustrationByName[name];
   return (
     <img
       src={illustration.file}
-      alt={alt}
+      alt={t(alt)}
       width={illustration.width}
       height={illustration.height}
       loading="lazy"

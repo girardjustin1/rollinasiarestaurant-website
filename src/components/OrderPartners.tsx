@@ -1,3 +1,4 @@
+import { useLocale } from '../i18n';
 import { business, type Business } from '../data/business';
 import { BrandIcon } from './BrandIcon';
 
@@ -8,6 +9,7 @@ export function OrderPartners({
   details?: Business;
   compact?: boolean;
 }) {
+  const { t } = useLocale();
   return (
     <div className={`order-partners ${compact ? 'order-partners--compact' : ''}`}>
       <div className="partner-buttons">
@@ -23,19 +25,19 @@ export function OrderPartners({
               target="_blank"
               rel="noopener noreferrer"
             >
-              {name}
+              {t(name)}
               <span aria-hidden="true">↗</span>
             </a>
           ) : (
             <button className="button button--outline" key={name} disabled>
-              {name}
+              {t(name)}
               <BrandIcon name="arrow" />
             </button>
           ),
         )}
       </div>
       {!details.doorDashUrl && !details.uberEatsUrl && (
-        <p className="partner-note">Delivery links coming soon.</p>
+        <p className="partner-note">{t('Delivery links coming soon.')}</p>
       )}
     </div>
   );

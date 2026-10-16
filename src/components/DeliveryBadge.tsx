@@ -1,8 +1,10 @@
+import { useLocale } from '../i18n';
 import { useId } from 'react';
 import { DeliveryMascot } from './DeliveryMascot';
 import type { StoryMotion } from './StoryVideoHero';
 
 export function DeliveryBadge({ motion = 'auto' }: { motion?: StoryMotion }) {
+  const { t } = useLocale();
   const id = useId();
   return (
     <div className="delivery-badge">
@@ -18,18 +20,18 @@ export function DeliveryBadge({ motion = 'auto' }: { motion?: StoryMotion }) {
         </defs>
         <text textAnchor="middle">
           <textPath href={`#${id}-top`} startOffset="50%">
-            GOOD FOOD.
+            {t('GOOD FOOD.')}
           </textPath>
         </text>
         <text textAnchor="middle">
           <textPath href={`#${id}-bottom`} startOffset="50%">
-            GOOD MOOD.
+            {t('GOOD MOOD.')}
           </textPath>
         </text>
       </svg>
       <DeliveryMascot
         motion={motion}
-        alt="Good food. Good mood. Our mascot on a delivery scooter"
+        alt={t('Good food. Good mood. Our mascot on a delivery scooter')}
       />
     </div>
   );
