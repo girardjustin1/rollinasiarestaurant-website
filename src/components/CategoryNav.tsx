@@ -40,7 +40,7 @@ export function CategoryNav({
           aria-label={t('Previous categories')}
           onClick={() => track.current?.scrollBy({ left: -240, behavior: 'smooth' })}
         >
-          ‹
+          <BrandIcon name="chevron-left" className="ui-icon" />
         </button>
         <div className="category-track" ref={track}>
           {categories.map((category) => (
@@ -69,7 +69,7 @@ export function CategoryNav({
           aria-label={t('Next categories')}
           onClick={() => track.current?.scrollBy({ left: 240, behavior: 'smooth' })}
         >
-          ›
+          <BrandIcon name="chevron-right" className="ui-icon" />
         </button>
       </nav>
     </div>

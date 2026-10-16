@@ -226,7 +226,9 @@ export function CateringPage({
               <a href={favorite.href} key={favorite.href} data-icon-motion={motion}>
                 <BrandIcon name={favorite.icon} className="category-icon" />
                 <span>{t(favorite.label)}</span>
-                <span aria-hidden="true">↗</span>
+                <span aria-hidden="true">
+                  <BrandIcon name="arrow-up-right" className="ui-icon" />
+                </span>
               </a>
             ))}
           </div>
@@ -256,7 +258,9 @@ export function CateringPage({
             </ul>
             <a className="button" href={cateringEmailHref}>
               {t('Let’s talk catering ')}
-              <span aria-hidden="true">↗</span>
+              <span aria-hidden="true">
+                <BrandIcon name="arrow-up-right" className="ui-icon" />
+              </span>
             </a>
             <div className="catering-direct-contact">
               <a href={`mailto:${cateringContact.email}`}>{t(cateringContact.email)}</a>

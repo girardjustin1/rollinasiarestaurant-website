@@ -162,6 +162,10 @@
     height: 34px;
     flex-shrink: 0;
   }
+  .catering-favorites .ui-icon {
+    width: 20px;
+    height: 20px;
+  }
   .catering-favorites a:hover {
     background: var(--oxblood);
     color: var(--cream);

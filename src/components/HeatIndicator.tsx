@@ -1,6 +1,7 @@
 import { useLocale } from '../i18n';
 import { useId, useState } from 'react';
 import { heatLabels, heatReactions, type HeatLevel } from '../data/heat';
+import { BrandIcon } from './BrandIcon';
 
 function HeatArtwork({ level }: { level: HeatLevel }) {
   if (level === 'extra-hot') {
@@ -32,8 +33,12 @@ function HeatArtwork({ level }: { level: HeatLevel }) {
           draggable="false"
         />
       ))}
-      <span className="heat-pop heat-pop--one">✦</span>
-      <span className="heat-pop heat-pop--two">✦</span>
+      <span className="heat-pop heat-pop--one">
+        <BrandIcon name="sparkle" className="ui-icon" />
+      </span>
+      <span className="heat-pop heat-pop--two">
+        <BrandIcon name="sparkle" className="ui-icon" />
+      </span>
     </span>
   );
 }

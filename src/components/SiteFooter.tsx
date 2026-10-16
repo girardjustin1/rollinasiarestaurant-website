@@ -1,3 +1,4 @@
+import { BrandIcon } from './BrandIcon';
 import { useLocale } from '../i18n';
 import { business, type Business } from '../data/business';
 import { HoursCard } from './HoursCard';
@@ -68,7 +69,9 @@ export function SiteFooter({
             <span>
               © {new Date().getFullYear()} {t(' Rollin’ Asia')}
             </span>
-            <a href="#main-content">{t('Back to top ↑')}</a>
+            <a href="#main-content">
+              {t('Back to top')} <BrandIcon name="arrow-up" className="ui-icon" />
+            </a>
           </div>
           <div className="footer-seal" aria-hidden="true">
             <img src="/brand/logo-chinese.svg" alt="" />

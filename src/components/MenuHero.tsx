@@ -1,5 +1,6 @@
 import { useLocale } from '../i18n';
 import { FoodImage } from './FoodImage';
+import { BrandIcon } from './BrandIcon';
 
 export function NoodleRibbon({ className = '' }: { className?: string }) {
   return (
@@ -91,7 +92,7 @@ export function MenuHero() {
         </p>
         <div className="hero-bottom">
           <span className="tiny-star" aria-hidden="true">
-            ✳
+            <BrandIcon name="asterisk" className="ui-icon" />
           </span>
           <p>
             {t('Noodles at the heart.')}

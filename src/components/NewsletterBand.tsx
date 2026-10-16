@@ -1,3 +1,4 @@
+import { BrandIcon } from './BrandIcon';
 import { useLocale } from '../i18n';
 import { createContext, useContext, useId, useRef, useState, type FormEvent } from 'react';
 import type { NewsletterDetails } from '../lib/newsletter';
@@ -140,7 +141,11 @@ export function NewsletterSignup({
         />
         <button type="submit" disabled={status === 'submitting'}>
           {t(status === 'submitting' ? 'Signing up…' : 'Sign up')}
-          {status !== 'submitting' && <span aria-hidden="true">↗</span>}
+          {status !== 'submitting' && (
+            <span aria-hidden="true">
+              <BrandIcon name="arrow-up-right" className="ui-icon" />
+            </span>
+          )}
         </button>
       </div>
       {!preview && (

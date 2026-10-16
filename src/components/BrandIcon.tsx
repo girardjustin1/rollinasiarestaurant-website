@@ -21,6 +21,13 @@ export const iconNames = [
   'shellfish',
   'clock',
   'arrow',
+  'arrow-up-right',
+  'arrow-up',
+  'arrow-down',
+  'asterisk',
+  'sparkle',
+  'chevron-left',
+  'chevron-right',
   'search',
   'close',
   'menu',
@@ -175,6 +182,19 @@ const paths: Record<IconName, React.ReactNode> = {
     </>
   ),
   arrow: <path d="M8 24h31M28 12l12 12-12 12" />,
+  'arrow-up-right': <path d="m11 37 26-26M11 11h26v26" />,
+  'arrow-up': <path d="M24 40V8M12 20 24 8l12 12" />,
+  'arrow-down': <path d="M24 8v32M12 28l12 12 12-12" />,
+  asterisk: <path d="M24 5v38M5 24h38M10.5 10.5l27 27m0-27-27 27" />,
+  sparkle: (
+    <path
+      d="M24 3c2.5 14 7 18.5 21 21-14 2.5-18.5 7-21 21C21.5 31 17 26.5 3 24c14-2.5 18.5-7 21-21Z"
+      fill="currentColor"
+      stroke="none"
+    />
+  ),
+  'chevron-left': <path d="m30 11-13 13 13 13" />,
+  'chevron-right': <path d="m18 11 13 13-13 13" />,
   search: (
     <>
       <circle cx="21" cy="21" r="13" />
@@ -199,6 +219,7 @@ export function BrandIcon({
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
+      focusable="false"
       aria-hidden={title ? undefined : true}
       role={title ? 'img' : undefined}
       {...props}

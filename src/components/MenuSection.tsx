@@ -26,7 +26,7 @@ export function MenuItemCard({
           sizes={featured ? '(max-width: 700px) 100vw, 35vw' : '(max-width: 700px) 120px, 180px'}
         />
         <span className="photo-open" aria-hidden="true">
-          ↗
+          <BrandIcon name="arrow-up-right" className="ui-icon" />
         </span>
       </button>
       <div className="menu-item-copy">

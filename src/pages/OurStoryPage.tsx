@@ -1,3 +1,4 @@
+import { BrandIcon } from '../components/BrandIcon';
 import { useLocale } from '../i18n';
 import { SiteHeader } from '../components/SiteHeader';
 import { SiteFooter } from '../components/SiteFooter';
@@ -68,7 +69,9 @@ export function OurStoryPage({ motion = 'auto' }: { motion?: StoryMotion }) {
             </p>
             <a className="text-link" href="/">
               {t('Get to know our food ')}
-              <span aria-hidden="true">↗</span>
+              <span aria-hidden="true">
+                <BrandIcon name="arrow-up-right" className="ui-icon" />
+              </span>
             </a>
           </article>
         </section>

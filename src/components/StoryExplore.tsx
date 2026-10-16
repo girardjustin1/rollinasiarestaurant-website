@@ -1,3 +1,4 @@
+import { BrandIcon } from './BrandIcon';
 import { useLocale } from '../i18n';
 import { useState } from 'react';
 import { BrandIllustration } from './BrandIllustration';
@@ -78,7 +79,10 @@ export function StoryExplore({ motion = 'auto' }: { motion?: StoryMotion }) {
               0{t(index + 1)} / {t(destination.title)}
             </span>
             <span>
-              {t(destination.caption)} <span className="story-explore-arrow">↗</span>
+              {t(destination.caption)}{' '}
+              <span className="story-explore-arrow">
+                <BrandIcon name="arrow-up-right" className="ui-icon" />
+              </span>
             </span>
           </div>
           <div className="story-explore-track" aria-hidden="true">
@@ -95,7 +99,9 @@ export function StoryExplore({ motion = 'auto' }: { motion?: StoryMotion }) {
                 <span className="story-explore-word">{t(destination.title)}</span>
                 <span className="story-explore-plate">
                   <span>{t(destination.seal)}</span>
-                  <span className="story-explore-arrow">↗</span>
+                  <span className="story-explore-arrow">
+                    <BrandIcon name="arrow-up-right" className="ui-icon" />
+                  </span>
                 </span>
                 <span className="story-explore-mascot">
                   <BrandIllustration name={destination.mascot} alt="" />
