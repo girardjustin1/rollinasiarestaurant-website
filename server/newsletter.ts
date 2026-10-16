@@ -160,6 +160,7 @@ export function createNewsletterService({
     language: Locale,
     state: 'confirm' | 'success' | 'inactive' | 'invalid' | 'error',
     token = '',
+    responseStatus?: number,
   ) {
     const chinese = language === 'zh-CN';
     const copy = {
@@ -216,7 +217,7 @@ export function createNewsletterService({
     return new Response(
       `<!doctype html><html lang="${language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${copy[0]} — Rollin’ Asia</title><style>body{margin:0;background:#772622;color:#C63B16;font-family:Arial,sans-serif;min-height:100svh;display:grid;place-items:center}main{box-sizing:border-box;margin:24px;padding:clamp(28px,6vw,64px);max-width:640px;background:#F8F0DD;border:1px solid #C63B16}small{font-weight:bold;letter-spacing:.12em}h1{font:clamp(36px,6vw,58px)/1.05 Georgia,serif}p{font-size:18px;line-height:1.6;color:#772622}button,a{display:inline-block;margin-top:18px;background:#C63B16;color:#F8F0DD;border:0;border-radius:0;padding:18px 24px;font:700 16px Arial,sans-serif;text-decoration:none;cursor:pointer}button:hover,a:hover{background:#772622}button:focus-visible,a:focus-visible{outline:3px solid #772622;outline-offset:4px}</style></head><body><main><small>ROLLIN’ ASIA</small><h1>${copy[0]}</h1><p>${copy[1]}</p>${content}</main></body></html>`,
       {
-        status: state === 'invalid' ? 410 : state === 'error' ? 503 : 200,
+        status: responseStatus ?? (state === 'invalid' ? 410 : state === 'error' ? 503 : 200),
         headers: {
           'Content-Type': 'text/html; charset=utf-8',
           'Cache-Control': 'no-store',
@@ -340,12 +341,15 @@ export function createNewsletterService({
     let language: Locale = 'en';
     try {
       config();
-      if (
-        request.method === 'POST' &&
-        (!sameOrigin(request) ||
-          !request.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded'))
-      )
-        return new Response(null, { status: 403 });
+      if (request.method === 'POST') {
+        // The signed, expiring confirmation token authorizes this action. Email webviews and
+        // older open pages may omit Origin or send "null"; reject explicit foreign origins.
+        const origin = request.headers.get('origin');
+        if (origin && origin !== 'null' && !sameOrigin(request))
+          return landing(language, 'invalid', '', 403);
+        if (!request.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded'))
+          return landing(language, 'invalid', '', 415);
+      }
       const raw =
         request.method === 'GET'
           ? (new URL(request.url).searchParams.get('token') ?? '')

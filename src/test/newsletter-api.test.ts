@@ -84,14 +84,27 @@ function fixture(
       }),
     );
   const token = () => String(messages.at(-1)?.text).match(/token=([^\s]+)/)![1];
-  const confirm = (value = token(), method = 'POST') =>
-    service.confirm(
+  const confirm = (
+    value = token(),
+    method = 'POST',
+    overrides: Record<string, string | null> = {},
+  ) => {
+    const headers = new Headers({
+      Origin: origin,
+      'Content-Type': 'application/x-www-form-urlencoded',
+    });
+    for (const [name, value] of Object.entries(overrides)) {
+      if (value === null) headers.delete(name);
+      else headers.set(name, value);
+    }
+    return service.confirm(
       new Request(`${origin}/api/newsletter-confirm${method === 'GET' ? `?token=${value}` : ''}`, {
         method,
-        headers: { Origin: origin, 'Content-Type': 'application/x-www-form-urlencoded' },
+        headers,
         ...(method === 'POST' ? { body: new URLSearchParams({ token: value }) } : {}),
       }),
     );
+  };
   return {
     service,
     subscribe,
@@ -114,6 +127,40 @@ function fixture(
 }
 
 describe('Resend newsletter signup', () => {
+  it.each([null, 'null'])(
+    'confirms a signed email link when a private email browser sends Origin %j',
+    async (originHeader) => {
+      const f = fixture();
+      await f.subscribe();
+      const result = await f.confirm(undefined, 'POST', { Origin: originHeader });
+      expect(result.status).toBe(200);
+      expect(await result.text()).toContain('You’re on the list.');
+      expect(f.contact()?.unsubscribed).toBe(false);
+      expect(f.contact()?.properties.ra_status).toBe('confirmed');
+      expect(f.memberships.size).toBe(1);
+    },
+  );
+
+  it.each([null, 'null'])(
+    'requires a valid signed token when Origin is %j',
+    async (originHeader) => {
+      const f = fixture();
+      expect((await f.confirm('forged', 'POST', { Origin: originHeader })).status).toBe(410);
+      expect(f.fetcher).not.toHaveBeenCalled();
+    },
+  );
+
+  it('rejects an explicit foreign origin and shows a usable page instead of a blank browser denial', async () => {
+    const f = fixture();
+    await f.subscribe();
+    const calls = f.fetcher.mock.calls.length;
+    const result = await f.confirm(undefined, 'POST', { Origin: 'https://other.example' });
+    expect(result.status).toBe(403);
+    expect(await result.text()).toContain('Back to the website');
+    expect(f.fetcher.mock.calls.length).toBe(calls);
+    expect(f.contact()?.unsubscribed).toBe(true);
+  });
+
   it('also accepts scalar contact properties when confirming a pending signup', async () => {
     const f = fixture(undefined, 'flat');
     await f.subscribe();
@@ -181,6 +228,25 @@ describe('Resend newsletter signup', () => {
     expect((await f.subscribe({ website: 'spam' })).status).toBe(202);
     expect(f.fetcher).not.toHaveBeenCalled();
   });
+
+  it.each([undefined, 'null'])(
+    'still rejects public signup with Origin %j',
+    async (originHeader) => {
+      const f = fixture();
+      const response = await f.service.subscribe(
+        new Request(`${origin}/api/newsletter`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(originHeader === undefined ? {} : { Origin: originHeader }),
+          },
+          body: JSON.stringify({ email, consent: true, language: 'en', source: 'footer' }),
+        }),
+      );
+      expect(response.status).toBe(403);
+      expect(f.fetcher).not.toHaveBeenCalled();
+    },
+  );
 
   it('persists throttling across instances and limits confirmation sends to three per address per hour', async () => {
     const f = fixture();
