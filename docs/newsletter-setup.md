@@ -23,16 +23,16 @@ The domain’s public nameservers point to Squarespace. In the DNS settings for 
 
 After the records are published, start verification for `rollinasiarestaurant.com` in Resend. Receiving is disabled in Resend; Google Workspace continues to receive business mail.
 
-## 3. Point the website to Vercel when ready to launch
+## 3. Website domain on Vercel
 
-The domain is attached to the Vercel project. Its current A records still point to Squarespace. Vercel currently recommends these root-domain A records:
+The domain is attached to the Vercel project, and Vercel now recognizes its DNS configuration. The published root-domain A record is `216.150.16.1`. Vercel currently recommends these root-domain A records:
 
 | Type | Host/name | Value          |
 | ---- | --------- | -------------- |
 | A    | `@`       | `216.150.1.1`  |
 | A    | `@`       | `216.150.16.1` |
 
-When launching, replace the four Squarespace website A records with these Vercel values. Preserve Google Workspace MX and TXT records. Recheck Vercel’s domain settings before applying records, since Vercel can update its recommendations.
+Preserve Google Workspace MX and TXT records when adjusting website DNS. Recheck Vercel’s domain settings before applying records, since Vercel can update its recommendations. DNS caches can take time to catch up after changes.
 
 ## Signup behavior
 
