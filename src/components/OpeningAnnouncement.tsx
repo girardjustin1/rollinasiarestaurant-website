@@ -190,7 +190,7 @@ export function OpeningAnnouncement({
             ))}
           </div>
         )}
-        <NewsletterSignup onSubscribe={onSubscribe} />
+        <NewsletterSignup onSubscribe={onSubscribe} source="opening-popup" />
         <button type="button" className="opening-later" onClick={() => dialog.current?.close()}>
           {t('Maybe later')}
         </button>

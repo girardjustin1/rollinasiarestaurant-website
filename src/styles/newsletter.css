@@ -31,6 +31,29 @@
     max-width: 560px;
     justify-self: end;
   }
+  .newsletter-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 15px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+  .newsletter-consent input {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin: 1px 0 0;
+    accent-color: var(--red);
+  }
+  .newsletter-honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
   .newsletter-field {
     display: flex;
     gap: 5px;

@@ -1,7 +1,9 @@
 import { useLocale } from '../i18n';
-import { useId, useRef, useState, type FormEvent } from 'react';
+import { createContext, useContext, useId, useRef, useState, type FormEvent } from 'react';
+import type { NewsletterDetails } from '../lib/newsletter';
 
-export type NewsletterSubscribe = (email: string) => Promise<void>;
+export type NewsletterSubscribe = (email: string, details?: NewsletterDetails) => Promise<void>;
+export const NewsletterConnection = createContext<NewsletterSubscribe | undefined>(undefined);
 
 function MarqueeSpark() {
   return (
@@ -46,16 +48,28 @@ export function BrandMarquee({ motion = 'auto' }: { motion?: 'auto' | 'off' }) {
   );
 }
 
-export function NewsletterSignup({ onSubscribe }: { onSubscribe?: NewsletterSubscribe }) {
-  const { t } = useLocale();
+export function NewsletterSignup({
+  onSubscribe,
+  source = 'footer',
+}: {
+  onSubscribe?: NewsletterSubscribe;
+  source?: NewsletterDetails['source'];
+}) {
+  const { t, language } = useLocale();
+  const connection = useContext(NewsletterConnection);
+  const subscribe = onSubscribe ?? connection;
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
+  const consentInput = useRef<HTMLInputElement>(null);
+  const honeypot = useRef<HTMLInputElement>(null);
   const [email, setEmail] = useState('');
   const [invalid, setInvalid] = useState(false);
+  const [consent, setConsent] = useState(false);
+  const [consentError, setConsentError] = useState(false);
   const [status, setStatus] = useState<'idle' | 'submitting' | 'preview' | 'success' | 'error'>(
     'idle',
   );
-  const preview = !onSubscribe;
+  const preview = !subscribe;
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -67,14 +81,26 @@ export function NewsletterSignup({ onSubscribe }: { onSubscribe?: NewsletterSubs
       return;
     }
     setInvalid(false);
-    if (!onSubscribe) {
+    if (!subscribe) {
       setStatus('preview');
       return;
     }
+    if (!consent) {
+      setConsentError(true);
+      consentInput.current?.focus();
+      return;
+    }
+    setConsentError(false);
     setStatus('submitting');
     try {
-      await onSubscribe(email.trim());
+      await subscribe(email.trim(), {
+        language,
+        source,
+        consent: true,
+        website: honeypot.current?.value ?? '',
+      });
       setEmail('');
+      setConsent(false);
       setStatus('success');
     } catch {
       setStatus('error');
@@ -117,23 +143,61 @@ export function NewsletterSignup({ onSubscribe }: { onSubscribe?: NewsletterSubs
           {status !== 'submitting' && <span aria-hidden="true">↗</span>}
         </button>
       </div>
+      {!preview && (
+        <>
+          <label className="newsletter-consent">
+            <input
+              ref={consentInput}
+              type="checkbox"
+              name="newsletter-consent"
+              required
+              checked={consent}
+              disabled={status === 'submitting'}
+              aria-invalid={consentError || undefined}
+              aria-describedby={`${id}-status`}
+              onChange={(event) => {
+                setConsent(event.target.checked);
+                setConsentError(false);
+              }}
+            />
+            <span>
+              {t('I’d like opening news, kitchen stories, and offers. I can unsubscribe anytime.')}
+            </span>
+          </label>
+          <div className="newsletter-honeypot" aria-hidden="true">
+            <label htmlFor={`${id}-website`}>Website</label>
+            <input
+              ref={honeypot}
+              id={`${id}-website`}
+              name="website"
+              type="text"
+              autoComplete="off"
+              tabIndex={-1}
+            />
+          </div>
+        </>
+      )}
       <p className="newsletter-hint" id={`${id}-hint`}>
         {t(
           preview
             ? 'Design preview · Newsletter signup opens soon.'
-            : 'A little news from our kitchen.',
+            : 'We’ll send a confirmation link before adding you to the newsletter.',
         )}
       </p>
       <p
         className="newsletter-status"
         id={`${id}-status`}
-        role={invalid || status === 'error' ? 'alert' : 'status'}
+        role={invalid || consentError || status === 'error' ? 'alert' : 'status'}
       >
         {t(invalid && 'Please enter a valid email address.')}
+        {t(!invalid && consentError && 'Please agree to receive the newsletter.')}
         {t(
           !invalid && status === 'preview' && 'Preview only. Your email hasn’t been sent or saved.',
         )}
-        {t(status === 'success' && 'Thanks for signing up! Keep an eye on your inbox.')}
+        {t(
+          status === 'success' &&
+            'Check your inbox to confirm your signup. If you’re already subscribed, you’re all set.',
+        )}
         {t(status === 'error' && 'We couldn’t sign you up. Please try again.')}
       </p>
     </form>

@@ -5,6 +5,16 @@ import { NewsletterBand, NewsletterSignup, BrandMarquee } from '../components/Ne
 import { MenuPage } from '../pages/MenuPage';
 
 describe('Newsletter signup', () => {
+  it('requires an explicit newsletter opt-in before calling the connected service', async () => {
+    const user = userEvent.setup();
+    const onSubscribe = vi.fn();
+    render(<NewsletterSignup onSubscribe={onSubscribe} />);
+    await user.type(screen.getByRole('textbox', { name: 'Email address' }), 'noodle@example.com');
+    await user.click(screen.getByRole('button', { name: 'Sign up' }));
+    expect(onSubscribe).not.toHaveBeenCalled();
+    expect(screen.getByRole('alert')).toHaveTextContent('Please agree to receive the newsletter.');
+    expect(screen.getByRole('checkbox')).toHaveFocus();
+  });
   it('validates an email and honestly previews signup when no service is connected', async () => {
     const user = userEvent.setup();
     render(<NewsletterBand motion="off" />);
@@ -38,8 +48,14 @@ describe('Newsletter signup', () => {
     render(<NewsletterSignup onSubscribe={onSubscribe} />);
     const input = screen.getByRole('textbox', { name: 'Email address' });
     await user.type(input, 'noodle@example.com');
+    await user.click(screen.getByRole('checkbox'));
     await user.click(screen.getByRole('button', { name: 'Sign up' }));
-    expect(onSubscribe).toHaveBeenCalledExactlyOnceWith('noodle@example.com');
+    expect(onSubscribe).toHaveBeenCalledExactlyOnceWith('noodle@example.com', {
+      language: 'en',
+      source: 'footer',
+      consent: true,
+      website: '',
+    });
     const pending = screen.getByRole('button', { name: 'Signing up…' });
     expect(pending).toBeDisabled();
     expect(input).toHaveAttribute('readonly');
@@ -47,7 +63,9 @@ describe('Newsletter signup', () => {
     expect(onSubscribe).toHaveBeenCalledTimes(1);
     finish();
     await waitFor(() =>
-      expect(screen.getByRole('status')).toHaveTextContent('Thanks for signing up!'),
+      expect(screen.getByRole('status')).toHaveTextContent(
+        'Check your inbox to confirm your signup.',
+      ),
     );
     expect(input).toHaveValue('');
     expect(screen.getByRole('button', { name: 'Sign up' })).toBeEnabled();
@@ -62,13 +80,16 @@ describe('Newsletter signup', () => {
     render(<NewsletterSignup onSubscribe={onSubscribe} />);
     const input = screen.getByRole('textbox', { name: 'Email address' });
     await user.type(input, 'noodle@example.com');
+    await user.click(screen.getByRole('checkbox'));
     await user.click(screen.getByRole('button', { name: 'Sign up' }));
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'We couldn’t sign you up. Please try again.',
     );
     expect(input).toHaveValue('noodle@example.com');
     await user.click(screen.getByRole('button', { name: 'Sign up' }));
-    expect(await screen.findByRole('status')).toHaveTextContent('Thanks for signing up!');
+    expect(await screen.findByRole('status')).toHaveTextContent(
+      'Check your inbox to confirm your signup.',
+    );
     expect(onSubscribe).toHaveBeenCalledTimes(2);
   });
 
