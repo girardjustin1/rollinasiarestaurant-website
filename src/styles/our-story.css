@@ -233,6 +233,7 @@
   .story-next > img {
     width: 100%;
     max-width: 310px;
+    height: auto;
     margin: 0 auto;
   }
   .story-next h2 {
