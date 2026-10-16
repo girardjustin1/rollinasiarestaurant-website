@@ -1,9 +1,7 @@
 @layer components {
   .newsletter-band {
-    --newsletter-green: #263d31;
-    --newsletter-citron: #e3e5a1;
     color: var(--cream);
-    background: var(--newsletter-green);
+    background: var(--oxblood);
   }
   .newsletter-main {
     display: grid;
@@ -13,7 +11,7 @@
     padding: 42px 5%;
   }
   .newsletter-copy .eyebrow {
-    color: var(--newsletter-citron);
+    color: var(--cream);
     font-size: 10px;
   }
   .newsletter-copy h2 {
@@ -42,7 +40,7 @@
     background: #ffffff05;
   }
   .newsletter-field:focus-within {
-    outline: 2px solid var(--newsletter-citron);
+    outline: 2px solid var(--cream);
     outline-offset: 4px;
   }
   .newsletter-field[data-invalid='true'] {
@@ -77,17 +75,17 @@
     padding: 12px 23px;
     border: 0;
     border-radius: 80px;
-    color: var(--newsletter-green);
+    color: var(--oxblood);
     background: var(--cream);
     font-size: 14px;
     font-weight: 650;
     white-space: nowrap;
   }
   .newsletter-field button:hover {
-    background: var(--newsletter-citron);
+    background: var(--white);
   }
   .newsletter-field button:focus-visible {
-    outline: 2px solid var(--newsletter-green);
+    outline: 2px solid var(--oxblood);
     outline-offset: -5px;
   }
   .newsletter-field button > span {
@@ -116,8 +114,8 @@
     position: relative;
     overflow: hidden;
     padding: 19px 0 22px;
-    color: var(--newsletter-green, #263d31);
-    background: var(--newsletter-citron, #e3e5a1);
+    color: var(--brand-red);
+    background: var(--cream);
     border-block: 1px solid currentColor;
   }
   .brand-marquee-track {
@@ -162,11 +160,11 @@
     width: 44px;
     height: 44px;
     padding: 12px;
-    border: 1px solid var(--newsletter-citron, #e3e5a1);
+    border: 1px solid var(--cream);
     border-radius: 50%;
     color: var(--cream);
-    background: var(--newsletter-green, #263d31);
-    box-shadow: 0 0 0 8px var(--newsletter-citron, #e3e5a1);
+    background: var(--brand-red);
+    box-shadow: 0 0 0 8px var(--cream);
   }
   .brand-marquee-control > svg {
     display: block;
@@ -175,7 +173,7 @@
     fill: currentColor;
   }
   .brand-marquee-control:focus-visible {
-    outline: 2px solid var(--newsletter-green, #263d31);
+    outline: 2px solid var(--brand-red);
     outline-offset: 3px;
   }
   .newsletter-state-demo {

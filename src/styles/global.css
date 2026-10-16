@@ -56,6 +56,7 @@
 @layer base {
   :root {
     --cream: #f8f0dd;
+    --brand-red: #c63b16;
     --red: #e94317;
     --red-ink: #b33217;
     --red-surface: #c63b17;

@@ -1,7 +1,7 @@
 @layer components {
   .story-values {
     padding: 76px 5% 80px;
-    color: #c63b16;
+    color: var(--brand-red);
   }
   .story-values-grid {
     display: grid;
@@ -118,7 +118,7 @@
     margin: 0;
   }
   .story-explore {
-    color: #c63b16;
+    color: var(--brand-red);
   }
   .story-explore-heading {
     display: flex;
@@ -158,8 +158,11 @@
     outline-offset: -8px;
   }
   .story-explore-link--catering {
-    color: #263d31;
-    background: #e8e5c8;
+    color: var(--cream);
+    background: var(--brand-red);
+  }
+  .story-explore-link--catering .story-explore-plate {
+    color: var(--brand-red);
   }
   .story-explore-label {
     display: flex;
