@@ -34,11 +34,18 @@
     font: italic clamp(23px, 2.1vw, 32px) / 1.2 var(--serif);
   }
   .story-value-card {
+    --story-card-depth: 0px;
+    position: relative;
     display: flex;
     flex-direction: column;
     min-height: 330px;
     padding: 28px;
     border: 1px solid currentColor;
+    background: var(--cream);
+    box-shadow: calc(-1 * var(--story-card-depth)) var(--story-card-depth) 0 #f2d9ca;
+  }
+  .story-value-card:has(:focus-visible) {
+    --story-card-depth: 10px;
   }
   .story-value-card--roots {
     grid-column: 2;
@@ -297,8 +304,29 @@
     white-space: nowrap;
   }
 }
+@media (hover: hover) and (pointer: fine) {
+  @layer components {
+    .story-value-card:hover {
+      --story-card-depth: 10px;
+    }
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   @layer components {
+    .story-value-card[data-icon-motion='auto'] {
+      transform: translate(var(--story-card-depth), calc(-1 * var(--story-card-depth)));
+      transition:
+        transform 200ms ease,
+        box-shadow 200ms ease;
+    }
+    .story-value-card[data-icon-motion='auto']::before {
+      /* Keep the original hit area under the lifted surface. */
+      content: '';
+      position: absolute;
+      inset: -1px;
+      z-index: -1;
+      transform: translate(calc(-1 * var(--story-card-depth)), var(--story-card-depth));
+    }
     .story-explore[data-motion='auto'] .story-explore-track {
       animation: story-explore-roll 60s linear infinite;
     }
