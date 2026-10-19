@@ -1537,6 +1537,8 @@
       margin-top: 32px;
     }
     .footer-links nav {
+      /* Centers the Instagram link too; it is inline-flex, so text-align alone leaves it left. */
+      align-items: center;
       font-size: 35px;
       gap: 12px;
     }
