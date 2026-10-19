@@ -8,12 +8,14 @@ import { StoryVideoHero, type StoryMotion } from '../components/StoryVideoHero';
 import { StoryValues } from '../components/StoryValues';
 import { StoryExplore } from '../components/StoryExplore';
 import { StoryInvitation } from '../components/StoryInvitation';
+import { useDocumentTitle } from '../lib/client';
+import { pageMetadata } from '../data/pages';
 
 export function OurStoryPage({ motion = 'auto' }: { motion?: StoryMotion }) {
   const { t } = useLocale();
+  useDocumentTitle(pageMetadata.story.title);
   return (
     <>
-      <title>{t('Our story — Joy, Marcus & Leo · Rollin’ Asia')}</title>
       <SiteHeader page="story" motion={motion} />
       <main id="main-content" className="our-story-page">
         <StoryVideoHero motion={motion} />

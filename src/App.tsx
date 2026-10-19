@@ -5,8 +5,8 @@ import { NewsletterConnection } from './components/NewsletterBand';
 import { subscribeToNewsletter } from './lib/newsletter';
 import { AnalyticsConsentProvider } from './components/AnalyticsConsent';
 import { googleAnalyticsMeasurementId } from './data/analytics';
-export default function App() {
-  const path = window.location.pathname.replace(/\/$/, '');
+export default function App({ pathname = window.location.pathname }: { pathname?: string }) {
+  const path = pathname.replace(/\/$/, '');
   const page =
     path === '/catering' ? (
       <CateringPage />

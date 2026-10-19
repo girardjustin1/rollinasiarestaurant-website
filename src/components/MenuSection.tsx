@@ -23,7 +23,11 @@ export function MenuItemCard({
         <FoodImage
           image={item.image}
           alt={t('{name} in Rollin’ Asia takeout packaging', { name: t(item.name) })}
-          sizes={featured ? '(max-width: 700px) 100vw, 35vw' : '(max-width: 700px) 120px, 180px'}
+          sizes={
+            featured
+              ? '(max-width: 700px) calc(100vw - 48px), 35vw'
+              : '(max-width: 700px) 120px, 180px'
+          }
         />
         <span className="photo-open" aria-hidden="true">
           <BrandIcon name="arrow-up-right" className="ui-icon" />

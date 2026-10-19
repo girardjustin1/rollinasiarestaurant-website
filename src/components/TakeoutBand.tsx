@@ -2,6 +2,7 @@ import { useLocale } from '../i18n';
 import { FoodImage } from './FoodImage';
 import { OrderPartners } from './OrderPartners';
 import { DeliveryBadge } from './DeliveryBadge';
+import { GoogleReviewPrompt } from './GoogleReviewPrompt';
 import type { StoryMotion } from './StoryVideoHero';
 export function TakeoutBand({ motion = 'auto' }: { motion?: StoryMotion }) {
   const { t } = useLocale();
@@ -23,6 +24,7 @@ export function TakeoutBand({ motion = 'auto' }: { motion?: StoryMotion }) {
         <p className="takeout-note">
           {t('Ordering and payment are handled by our delivery partners.')}
         </p>
+        <GoogleReviewPrompt placement="takeout" />
       </div>
       <div className="takeout-band-image">
         <FoodImage

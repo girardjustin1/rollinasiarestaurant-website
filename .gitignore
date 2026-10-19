@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-ssr/
 storybook-static/
 .cache/
 .DS_Store

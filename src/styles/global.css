@@ -13,6 +13,7 @@
 @import './opening-announcement.css';
 @import './localization.css';
 @import './analytics-consent.css';
+@import './google-reviews.css';
 @import './controls.css';
 @layer reset {
   *,
@@ -1029,6 +1030,7 @@
   }
   .footer-seal img {
     width: 65%;
+    height: auto;
     max-height: 150px;
   }
   .footer-ribbon {

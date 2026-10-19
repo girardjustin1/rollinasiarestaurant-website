@@ -7,6 +7,8 @@ import { InstagramLink } from './InstagramLink';
 import { siteLinks } from '../data/navigation';
 import { NewsletterBand, type NewsletterSubscribe } from './NewsletterBand';
 import { AnalyticsPreferencesButton } from './AnalyticsConsent';
+import { useClientValue } from '../lib/client';
+import { GoogleReviewPrompt } from './GoogleReviewPrompt';
 export function SiteFooter({
   details = business,
   motion = 'auto',
@@ -17,8 +19,10 @@ export function SiteFooter({
   onNewsletterSubscribe?: NewsletterSubscribe;
 }) {
   const { t } = useLocale();
+  const year = useClientValue(() => new Date().getFullYear(), null);
   return (
     <>
+      <GoogleReviewPrompt placement="footer" />
       <NewsletterBand motion={motion} onSubscribe={onNewsletterSubscribe} />
       <footer className="site-footer" id="contact">
         <HoursCard details={details} />
@@ -68,7 +72,7 @@ export function SiteFooter({
           </div>
           <div className="footer-baseline">
             <span>
-              © {new Date().getFullYear()} {t(' Rollin’ Asia')}
+              © {year} {t(' Rollin’ Asia')}
             </span>
             <AnalyticsPreferencesButton />
             <a href="#main-content">
@@ -76,7 +80,14 @@ export function SiteFooter({
             </a>
           </div>
           <div className="footer-seal" aria-hidden="true">
-            <img src="/brand/logo-chinese.svg" alt="" />
+            <img
+              src="/brand/logo-chinese.svg"
+              alt=""
+              width="2356"
+              height="703"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
           <NoodleRibbon className="footer-ribbon" />
         </div>

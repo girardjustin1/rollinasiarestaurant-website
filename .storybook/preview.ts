@@ -27,6 +27,7 @@ const preview: Preview = {
           'Components',
           'Pages',
           ['Menu', 'Catering', 'Our story'],
+          'Concepts',
         ],
       },
     },

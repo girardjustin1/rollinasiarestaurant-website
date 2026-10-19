@@ -41,7 +41,9 @@ export function RotatingAnnouncement({
   const [message, setMessage] = useState(brandMessages[0]);
   const [fading, setFading] = useState(false);
   const [reduced, setReduced] = useState(
-    () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
+    () =>
+      typeof window !== 'undefined' &&
+      (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false),
   );
   useEffect(() => {
     const preference = window.matchMedia?.('(prefers-reduced-motion: reduce)');

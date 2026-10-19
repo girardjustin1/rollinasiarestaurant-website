@@ -8,10 +8,13 @@ export function LanguageSwitch() {
       <button
         className="language-toggle"
         type="button"
-        aria-label={t(toChinese ? 'Switch to Simplified Chinese' : 'Switch to English')}
         onClick={() => setLanguage(toChinese ? 'zh-CN' : 'en')}
       >
-        <span lang={toChinese ? 'zh-CN' : 'en'}>{toChinese ? '简体中文' : 'EN'}</span>
+        {/* The spoken name starts with the visible label, so voice control can find it. */}
+        <span lang={toChinese ? 'zh-CN' : 'en'}>{toChinese ? '简体中文' : 'EN'}</span>{' '}
+        <span className="sr-only">
+          {t(toChinese ? 'Switch to Simplified Chinese' : 'Switch to English')}
+        </span>
       </button>
     </div>
   );

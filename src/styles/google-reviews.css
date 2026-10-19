@@ -1,0 +1,116 @@
+@layer components {
+  .review-stars {
+    display: inline-flex;
+    gap: 4px;
+    color: var(--red);
+  }
+  .review-stars svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* 01 · Menu sign-off */
+  .review-card {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin: 0 6% 60px;
+    padding: 34px 38px;
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+  .review-card-mascot {
+    width: 150px;
+    height: 150px;
+    flex-shrink: 0;
+    object-fit: contain;
+  }
+  .review-card h2 {
+    margin: 10px 0 14px;
+    font-size: 36px;
+  }
+  .review-card p:not(.eyebrow) {
+    max-width: 460px;
+    font-size: 14px;
+  }
+  .review-card-action {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    margin-top: 22px;
+  }
+
+  /* 02 · After ordering, under the delivery partners */
+  /* Both red placements fill controls with oxblood, so hover and focus stay visible. */
+  :is(.review-nudge, .review-strip) {
+    --control-fill: var(--oxblood);
+    --control-outline: var(--cream);
+  }
+  .review-nudge {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    font-size: 14px;
+  }
+  .review-nudge > .ui-icon {
+    width: 18px;
+    height: 18px;
+  }
+  .review-nudge .text-link {
+    gap: 8px;
+    font-weight: 650;
+    border-bottom: 1px solid currentColor;
+  }
+  .review-nudge .text-link svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* 03 · Strip above the newsletter, on every page */
+  .review-strip {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 26px 6%;
+    color: var(--cream);
+    background: var(--red-ink);
+  }
+  .review-strip .review-stars {
+    color: var(--cream);
+  }
+  .review-strip h2 {
+    flex: 1;
+    font-size: clamp(26px, 2.6vw, 38px);
+  }
+}
+
+@layer responsive {
+  @media (max-width: 700px) {
+    .review-card {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 40px;
+      padding: 26px 22px;
+    }
+    .review-card-mascot {
+      width: 96px;
+      height: 96px;
+    }
+    .review-card h2 {
+      font-size: 30px;
+    }
+    .review-strip {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 28px 6%;
+    }
+    .review-strip .button {
+      width: 100%;
+    }
+  }
+}
