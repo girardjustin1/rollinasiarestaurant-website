@@ -1,35 +1,12 @@
 import type { Plugin } from 'vite';
+import { routes } from '../src/data/pages';
+import { restaurantStructuredData, siteUrl } from '../src/data/structured-data';
 
-const siteUrl = 'https://rollinasiarestaurant.com';
 const imageUrl = `${siteUrl}/images/social/rollinasia-good-food-good-mood-v1.jpg`;
 const imageAlt =
   'Rollin’ Asia — Good food. Good mood. Noodles, dumplings, and crispy chicken beside cream lettering on a red background.';
-const menu = {
-  canonical: '/',
-  title: 'Menu — Rollin’ Asia',
-  shareTitle: 'Rollin’ Asia — Good Food. Good Mood.',
-  description:
-    'Chinese comfort food. Made with Joy. Explore noodles, dumplings, and takeaway favorites from Rollin’ Asia in Woburn, MA.',
-};
-const pages = {
-  '/': menu,
-  '/menu': menu,
-  '/home': menu,
-  '/catering': {
-    canonical: '/catering',
-    title: 'Catering — Rollin’ Asia',
-    shareTitle: 'Catering — Rollin’ Asia',
-    description:
-      'Bring your people. Explore Rollin’ Asia’s catering menu, generous portions, and Chinese comfort food for your next gathering.',
-  },
-  '/our-story': {
-    canonical: '/our-story',
-    title: 'Our Story — Rollin’ Asia',
-    shareTitle: 'Our Story — Rollin’ Asia',
-    description:
-      'Meet Joy, Marcus, and Leo, the family behind Rollin’ Asia. From our family to your table: Chinese comfort food, made with Joy in Woburn, MA.',
-  },
-};
+// JSON inside <script> must not be able to close the tag early.
+const structuredData = JSON.stringify(restaurantStructuredData()).replace(/</g, '\\u003c');
 
 function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (character) => {
@@ -46,7 +23,7 @@ function escapeHtml(value: string) {
 
 function renderMetadata(html: string, pathname: string) {
   const path = pathname.split('?')[0].replace(/\/$/, '') || '/';
-  const page = pages[path as keyof typeof pages] ?? menu;
+  const page = routes[path] ?? routes['/'];
   const url = new URL(page.canonical, siteUrl).href;
   const meta = (attribute: 'name' | 'property', key: string, value: string) =>
     `<meta ${attribute}="${key}" content="${escapeHtml(value)}" />`;
@@ -71,6 +48,7 @@ function renderMetadata(html: string, pathname: string) {
     meta('name', 'twitter:description', page.description),
     meta('name', 'twitter:image', imageUrl),
     meta('name', 'twitter:image:alt', imageAlt),
+    `<script type="application/ld+json">${structuredData}</script>`,
   ];
   return html.replace(
     /<!-- sharing-metadata:start -->[\s\S]*?<!-- sharing-metadata:end -->/,
@@ -92,7 +70,7 @@ export function sharingMetadata(): Plugin {
         if (!index || index.type !== 'asset') return;
         const html = String(index.source);
         if (!html.includes('<!-- sharing-metadata:start -->')) return;
-        for (const path of Object.keys(pages).filter((path) => path !== '/')) {
+        for (const path of Object.keys(routes).filter((path) => path !== '/')) {
           this.emitFile({
             type: 'asset',
             fileName: `${path.slice(1)}/index.html`,

@@ -35,17 +35,19 @@ describe('English and Simplified Chinese', () => {
     expect(within(initialLanguage).getAllByRole('button')).toHaveLength(1);
     expect(initialLanguage).toHaveTextContent('简体中文');
     expect(within(initialLanguage).queryByText('EN')).not.toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Switch to Simplified Chinese' }));
+    await user.click(screen.getByRole('button', { name: '简体中文 Switch to Simplified Chinese' }));
     expect(document.documentElement.lang).toBe('zh-CN');
     expect(window.localStorage.getItem(languageStorageKey)).toBe('zh-CN');
     const languages = screen.getByRole('group', { name: '语言' });
     expect(within(languages).getAllByRole('button')).toHaveLength(1);
-    expect(within(languages).getByRole('button', { name: '切换为英文' })).toHaveTextContent('EN');
+    expect(within(languages).getByRole('button', { name: 'EN 切换为英文' })).toHaveTextContent(
+      'EN',
+    );
     expect(within(languages).queryByText('简体中文')).not.toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: '主导航' })).toHaveTextContent('菜单聚餐服务');
     expect(screen.getByRole('navigation', { name: '更多导航' })).toHaveTextContent('我们的故事');
     expect(screen.getByRole('link', { name: '我们的故事' })).toHaveAttribute('href', '/our-story');
-    await user.click(screen.getByRole('button', { name: '切换为英文' }));
+    await user.click(screen.getByRole('button', { name: 'EN 切换为英文' }));
     expect(document.documentElement.lang).toBe('en');
     expect(screen.getByRole('navigation', { name: 'Main navigation' })).toHaveTextContent(
       'The menu',
@@ -61,7 +63,7 @@ describe('English and Simplified Chinese', () => {
     expect(
       screen.queryByRole('heading', { name: 'Shaanxi mixed noodles' }),
     ).not.toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Switch to Simplified Chinese' }));
+    await user.click(screen.getByRole('button', { name: '简体中文 Switch to Simplified Chinese' }));
     expect(screen.getByRole('searchbox', { name: '搜索菜单' })).toHaveValue('饺子');
     expect(screen.getByRole('heading', { name: '猪肉饺子' })).toBeInTheDocument();
     expect(screen.getByText('找到5道与“饺子”相关的菜品')).toBeInTheDocument();
@@ -134,12 +136,14 @@ describe('English and Simplified Chinese', () => {
     act(() => window.dispatchEvent(new StorageEvent('storage', { key: languageStorageKey })));
     const languages = screen.getByRole('group', { name: '语言' });
     expect(within(languages).getAllByRole('button')).toHaveLength(1);
-    expect(within(languages).getByRole('button', { name: '切换为英文' })).toHaveTextContent('EN');
+    expect(within(languages).getByRole('button', { name: 'EN 切换为英文' })).toHaveTextContent(
+      'EN',
+    );
     expect(within(languages).queryByText('简体中文')).not.toBeInTheDocument();
     vi.spyOn(window.localStorage, 'setItem').mockImplementation(() => {
       throw new Error('Storage disabled');
     });
-    await user.click(screen.getByRole('button', { name: '切换为英文' }));
+    await user.click(screen.getByRole('button', { name: 'EN 切换为英文' }));
     expect(document.documentElement.lang).toBe('en');
   });
 

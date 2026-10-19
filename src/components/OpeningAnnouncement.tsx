@@ -33,7 +33,8 @@ export function OpeningAnnouncement({
   preview?: boolean;
 }) {
   const { t, language } = useLocale();
-  const [remaining, setRemaining] = useState(() => secondsUntilOpening(Date.now()));
+  // Unknown until the dialog opens, so the pre-rendered HTML does not carry a stale countdown.
+  const [remaining, setRemaining] = useState<number | null>(null);
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -112,11 +113,12 @@ export function OpeningAnnouncement({
     };
   }, [open]);
 
+  const seconds = remaining ?? 0;
   const units = [
-    { label: 'Days', value: Math.floor(remaining / 86400), spoken: 'day' },
-    { label: 'Hours', value: Math.floor((remaining % 86400) / 3600), spoken: 'hour' },
-    { label: 'Mins', value: Math.floor((remaining % 3600) / 60), spoken: 'minute' },
-    { label: 'Secs', value: remaining % 60, spoken: 'second' },
+    { label: 'Days', value: Math.floor(seconds / 86400), spoken: 'day' },
+    { label: 'Hours', value: Math.floor((seconds % 86400) / 3600), spoken: 'hour' },
+    { label: 'Mins', value: Math.floor((seconds % 3600) / 60), spoken: 'minute' },
+    { label: 'Secs', value: seconds % 60, spoken: 'second' },
   ];
   const spokenCountdown = units
     .map(
@@ -156,9 +158,11 @@ export function OpeningAnnouncement({
           name="mascot-takeout"
           alt=""
           loading="eager"
+          // Ready when the dialog opens, without competing with the page's first images.
+          fetchPriority="low"
         />
         <p className="eyebrow">
-          {remaining > 0 ? (
+          {remaining === null ? null : remaining > 0 ? (
             <>
               {t('FULL OPENING · ')}
               <time dateTime={fullOpening.dateTime}>{t(fullOpening.shortLabel)}</time>
@@ -169,13 +173,14 @@ export function OpeningAnnouncement({
         </p>
         <h2 id={`${id}-title`}>{t('Good things are rollin’.')}</h2>
         <p className="opening-dialog-description" id={`${id}-description`}>
-          {t(
-            remaining > 0
-              ? 'A little Joy is on the way. Join our newsletter for opening news, kitchen stories, and good things worth sharing.'
-              : 'Kitchen stories, fresh news, and good things worth sharing.',
-          )}
+          {remaining !== null &&
+            t(
+              remaining > 0
+                ? 'A little Joy is on the way. Join our newsletter for opening news, kitchen stories, and good things worth sharing.'
+                : 'Kitchen stories, fresh news, and good things worth sharing.',
+            )}
         </p>
-        {remaining > 0 && (
+        {remaining !== null && remaining > 0 && (
           <div
             className="opening-countdown"
             role="timer"

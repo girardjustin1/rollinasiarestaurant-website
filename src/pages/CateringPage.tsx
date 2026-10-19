@@ -9,6 +9,8 @@ import { SiteFooter } from '../components/SiteFooter';
 import { SiteHeader } from '../components/SiteHeader';
 import { CateringMenu } from '../components/CateringMenu';
 import { cateringContact, cateringEmailHref } from '../data/catering';
+import { useDocumentTitle } from '../lib/client';
+import { pageMetadata } from '../data/pages';
 
 const occasions: { title: string; copy: string; icon: IconName }[] = [
   {
@@ -68,10 +70,10 @@ export function CateringPage({
   motion?: 'auto' | 'off';
 }) {
   const { t } = useLocale();
+  useDocumentTitle(pageMetadata.catering.title);
   const celebration = concept === 'celebration';
   return (
     <>
-      <title>{t('Catering — Rollin’ Asia · Good food. Great company.')}</title>
       <SiteHeader page="catering" motion={motion} />
       <main id="main-content" className={`catering-page catering-page--${concept}`}>
         <section className="catering-hero" aria-labelledby="catering-title">

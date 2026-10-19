@@ -6,6 +6,8 @@ export type Business = {
   email?: string;
   doorDashUrl?: string;
   uberEatsUrl?: string;
+  googleReviewUrl?: string;
+  geo?: { latitude: number; longitude: number };
   hours: DailyHours[];
 };
 
@@ -15,6 +17,10 @@ export const business: Business = {
   directionsUrl: 'https://maps.app.goo.gl/chTCKRpHdRXErHri7',
   phone: '(857) 233-7099',
   email: 'hello@rollinasiarestaurant.com',
+  // Google Business Profile "Rollin Asia Restaurant" (place ID ChIJfyWc5ch144kRoYtMf_YJB7w).
+  googleReviewUrl:
+    'https://search.google.com/local/writereview?placeid=ChIJfyWc5ch144kRoYtMf_YJB7w',
+  geo: { latitude: 42.4820717, longitude: -71.1508162 },
   hours: [null, null, null, null, null, null, null],
 };
 export const easternTimeZone = 'America/New_York';

@@ -20,6 +20,9 @@ import { TakeoutBand } from '../components/TakeoutBand';
 import { SiteFooter } from '../components/SiteFooter';
 import { BrandIllustration } from '../components/BrandIllustration';
 import { DumplingMascot } from '../components/DumplingMascot';
+import { GoogleReviewPrompt } from '../components/GoogleReviewPrompt';
+import { useDocumentTitle } from '../lib/client';
+import { pageMetadata } from '../data/pages';
 
 export function MenuPage({
   includeConcepts = false,
@@ -29,6 +32,7 @@ export function MenuPage({
   initialQuery?: string;
 }) {
   const { t } = useLocale();
+  useDocumentTitle(pageMetadata.menu.title);
   const [query, setQuery] = useState(initialQuery);
   const [active, setActive] = useState<CategoryId>('noodles');
   const [selected, setSelected] = useState<MenuItem | null>(null);
@@ -73,7 +77,6 @@ export function MenuPage({
   }
   return (
     <>
-      <title>{t('Rollin’ Asia — The menu · Good food. Good mood.')}</title>
       <SiteHeader />
       <main id="main-content">
         <CategoryNav active={active} onSelect={goToCategory} />
@@ -227,6 +230,7 @@ export function MenuPage({
                 </a>
               </div>
             </div>
+            <GoogleReviewPrompt placement="menu" />
           </div>
         </div>
         <TakeoutBand />

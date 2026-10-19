@@ -31,6 +31,7 @@ export const iconNames = [
   'search',
   'close',
   'menu',
+  'star',
 ] as const;
 export type IconName = (typeof iconNames)[number];
 const paths: Record<IconName, React.ReactNode> = {
@@ -203,6 +204,7 @@ const paths: Record<IconName, React.ReactNode> = {
   ),
   close: <path d="m11 11 26 26m0-26L11 37" />,
   menu: <path d="M8 15h32M8 24h32M8 33h32" />,
+  star: <path d="M24 5l5 12.1 13.1 1-10 8.5 3.1 12.8L24 32.5l-11.2 6.9 3.1-12.8-10-8.5 13.1-1Z" />,
 };
 
 export function BrandIcon({

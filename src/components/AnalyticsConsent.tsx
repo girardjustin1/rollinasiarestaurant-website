@@ -34,15 +34,22 @@ export function AnalyticsConsentProvider({
   measurementId?: string;
 }) {
   const { t } = useLocale();
-  const [choice, setChoice] = useState(readChoice);
-  const [open, setOpen] = useState(choice === null);
+  // Stored choices are read after hydration; undefined means not read yet.
+  const [choice, setChoice] = useState<AnalyticsChoice | undefined>(undefined);
+  const [open, setOpen] = useState(false);
   const [saved, setSaved] = useState(false);
   const previousFocus = useRef<HTMLElement | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const id = useId();
 
   useEffect(() => {
-    applyAnalyticsConsent(measurementId, choice);
+    const stored = readChoice();
+    setChoice(stored);
+    setOpen(stored === null);
+  }, []);
+
+  useEffect(() => {
+    if (choice !== undefined) applyAnalyticsConsent(measurementId, choice);
   }, [measurementId, choice]);
 
   useEffect(() => {
@@ -112,7 +119,7 @@ export function AnalyticsConsentProvider({
               <span className="sr-only">{t(' (opens in a new tab)')}</span>
               <BrandIcon name="arrow-up-right" className="ui-icon" />
             </a>
-            {choice !== null && (
+            {choice != null && (
               <p className="analytics-consent-current">
                 {t(choice === 'accepted' ? 'Current choice: Accepted' : 'Current choice: Denied')}
               </p>
