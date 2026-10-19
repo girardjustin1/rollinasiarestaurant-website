@@ -1,6 +1,7 @@
 import { useLocale } from '../i18n';
 // Widths produced by scripts/prepare-assets.mjs and scripts/image-sizes.mjs.
 export const foodImageSizes = [
+  ['-tiny', 240],
   ['-thumb', 400],
   ['-small', 640],
   ['-medium', 960],

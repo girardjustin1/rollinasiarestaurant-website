@@ -8,6 +8,13 @@
     <!-- Generated in the server HTML by scripts/sharing-metadata.ts. -->
     <!-- sharing-metadata:end -->
     <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Hide the pre-rendered analytics banner before first paint for visitors who already chose.
+      try {
+        if (/^(accepted|denied)$/.test(localStorage.getItem('rollinasia-analytics-consent-v1')))
+          document.documentElement.setAttribute('data-analytics-choice-saved', '');
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -6,6 +6,9 @@ const dist = new URL('../dist/', import.meta.url);
 const server = new URL('../dist-ssr/', import.meta.url);
 const { render } = await import(new URL('entry-server.js', server));
 const emptyRoot = '<div id="root"></div>';
+// The stylesheet is small (about 20 KB compressed), so it ships inside each page instead of
+// as a separate render-blocking request. Its font URLs are absolute, so they still resolve.
+const stylesheet = /<link rel="stylesheet" crossorigin href="(\/assets\/[^"]+\.css)">/;
 
 const pages = [{ file: 'index.html', pathname: '/' }];
 for (const entry of await readdir(dist, { withFileTypes: true })) {
@@ -20,9 +23,15 @@ for (const entry of await readdir(dist, { withFileTypes: true })) {
 
 for (const { file, pathname } of pages) {
   const target = new URL(file, dist);
-  const html = await readFile(target, 'utf8');
+  let html = await readFile(target, 'utf8');
   if (!html.includes(emptyRoot)) throw new Error(`${file}: no empty root to fill`);
-  await writeFile(target, html.replace(emptyRoot, `<div id="root">${render(pathname)}</div>`));
+  html = html.replace(emptyRoot, `<div id="root">${render(pathname)}</div>`);
+  const link = html.match(stylesheet);
+  if (!link) throw new Error(`${file}: no stylesheet link to inline`);
+  const css = await readFile(new URL(`.${link[1]}`, dist), 'utf8');
+  if (css.includes('</style')) throw new Error(`${link[1]}: cannot be inlined safely`);
+  html = html.replace(link[0], () => `<style>${css}</style>`);
+  await writeFile(target, html);
   console.log(`Pre-rendered ${pathname} → dist/${file}`);
 }
 await rm(server, { recursive: true, force: true });
