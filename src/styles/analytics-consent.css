@@ -1,4 +1,8 @@
 @layer components {
+  /* Set before first paint by index.html; removed once React has read the saved choice. */
+  [data-analytics-choice-saved] .analytics-consent {
+    display: none;
+  }
   .analytics-consent {
     position: fixed;
     z-index: 40;

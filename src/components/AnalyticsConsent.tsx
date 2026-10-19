@@ -3,11 +3,12 @@ import {
   useContext,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type ReactNode,
 } from 'react';
-import { analyticsConsentStorageKey } from '../data/analytics';
+import { analyticsChoiceSavedAttribute, analyticsConsentStorageKey } from '../data/analytics';
 import { useLocale } from '../i18n';
 import {
   applyAnalyticsConsent,
@@ -34,18 +35,21 @@ export function AnalyticsConsentProvider({
   measurementId?: string;
 }) {
   const { t } = useLocale();
-  // Stored choices are read after hydration; undefined means not read yet.
+  // The pre-rendered page includes the banner so first-time visitors see it in the first frame;
+  // index.html hides it before paint when a choice is saved. undefined means not read yet.
   const [choice, setChoice] = useState<AnalyticsChoice | undefined>(undefined);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   const [saved, setSaved] = useState(false);
   const previousFocus = useRef<HTMLElement | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const id = useId();
 
-  useEffect(() => {
+  // Before paint, so returning visitors never see the banner flash after hydration.
+  useLayoutEffect(() => {
     const stored = readChoice();
     setChoice(stored);
     setOpen(stored === null);
+    document.documentElement.removeAttribute(analyticsChoiceSavedAttribute);
   }, []);
 
   useEffect(() => {

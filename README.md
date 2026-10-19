@@ -118,7 +118,9 @@ Tests cover the menu homepage and compatibility routes, catering concepts, retai
 
 All required images are committed. Normal development and builds do not contact the original image CDN. To regenerate the optimized generated assets from the recorded URLs, run `npm run assets:prepare`; existing assets are retained. The original logos and family portrait are already local assets and do not need that command.
 
-Each photo ships at four widths: `-thumb` (400px), `-small` (640px), `-medium` (960px), and the 1600px original, so phones and thumbnails download a file close to their displayed size. After adding a photo, run `npm run assets:sizes` to create the missing widths; a test fails if any photo lacks one.
+Each photo ships at five widths: `-tiny` (240px), `-thumb` (400px), `-small` (640px), `-medium` (960px), and the 1600px original, so phones and thumbnails download a file close to their displayed size. After adding a photo, run `npm run assets:sizes` to create the missing widths; a test fails if any photo lacks one. To rebuild one width for every photo, name it: `npm run assets:sizes -- medium`.
+
+Photos, illustrations, icons, and brand files are cached by browsers for 30 days (`vercel.json`). **When replacing an image, give it a new file name** (for example `food-01-v2`) and update the reference, or returning visitors may keep seeing the old one for up to a month.
 
 Standalone mascot artwork uses real transparent SVGs in `public/illustrations/`, with a single `#C63B16` fill. Use the typed `BrandIllustration` component to place an illustration by name. Storybook’s Brand → Asset library → Mascot shows all 11 on a transparency checkerboard, with additional cream and sage background stories and SVG download links. These SVGs contain paths, not embedded raster images.
 
