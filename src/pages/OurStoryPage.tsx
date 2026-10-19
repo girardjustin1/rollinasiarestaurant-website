@@ -70,7 +70,7 @@ export function OurStoryPage({ motion = 'auto' }: { motion?: StoryMotion }) {
               )}
             </p>
             <a className="text-link" href="/">
-              {t('Get to know our food ')}
+              {t('View our menu')}
               <span aria-hidden="true">
                 <BrandIcon name="arrow-up-right" className="ui-icon" />
               </span>

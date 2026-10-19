@@ -1,11 +1,16 @@
 import { business } from './business';
+import { cateringContact, cateringGroups } from './catering';
 import { categories, menuItems } from './menu';
 import { instagramUrl } from './navigation';
 
 export const siteUrl = 'https://rollinasiarestaurant.com';
 
-// schema.org Restaurant details for search engines, built only from confirmed business data.
-// Opening hours are left out until they are confirmed in business.ts.
+const telephone = (phone: string) =>
+  `+1-${phone.replace(/\D/g, '').replace(/^1?(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3')}`;
+
+// schema.org Restaurant details for search engines, built only from the confirmed business data
+// that the site also shows visitors. Opening hours and regular-menu prices are left out until
+// they are confirmed and displayed; catering prices are the restaurant-supplied menu.
 export function restaurantStructuredData() {
   const [street, city, regionAndPostcode] = (business.address ?? '').split(', ');
   const [region, postalCode] = (regionAndPostcode ?? '').split(' ');
@@ -17,17 +22,23 @@ export function restaurantStructuredData() {
     alternateName: 'Rollin Asia',
     slogan: 'Good Food. Good Mood.',
     description:
-      'Chinese comfort food, made with Joy. Noodles, dumplings, rice bowls, and crispy favorites for takeout and delivery in Woburn, MA.',
+      'Chinese comfort food, made with Joy: noodles, dumplings, rice bowls, and katsu in Woburn, MA, with catering for office lunches and gatherings.',
     url: `${siteUrl}/`,
     logo: `${siteUrl}/brand/logo-english.svg`,
     image: [
       `${siteUrl}/images/social/rollinasia-good-food-good-mood-v1.jpg`,
       `${siteUrl}/images/campaign-20.webp`,
     ],
-    telephone: business.phone
-      ? `+1-${business.phone.replace(/\D/g, '').replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3')}`
-      : undefined,
+    telephone: business.phone ? telephone(business.phone) : undefined,
     email: business.email,
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'catering',
+        email: cateringContact.email,
+        telephone: telephone(cateringContact.phone),
+      },
+    ],
     address: business.address
       ? {
           '@type': 'PostalAddress',
@@ -42,21 +53,49 @@ export function restaurantStructuredData() {
     geo: business.geo ? { '@type': 'GeoCoordinates', ...business.geo } : undefined,
     servesCuisine: ['Chinese', 'Noodles', 'Dumplings'],
     sameAs: [instagramUrl],
-    hasMenu: {
-      '@type': 'Menu',
-      url: `${siteUrl}/`,
-      hasMenuSection: categories.map((category) => ({
-        '@type': 'MenuSection',
-        name: category.name,
-        hasMenuItem: menuItems
-          .filter((item) => item.category === category.id)
-          .map((item) => ({
+    hasMenu: [
+      {
+        '@type': 'Menu',
+        '@id': `${siteUrl}/#menu`,
+        name: 'Rollin’ Asia menu',
+        url: `${siteUrl}/`,
+        hasMenuSection: categories.map((category) => ({
+          '@type': 'MenuSection',
+          name: category.name,
+          url: `${siteUrl}/#${category.id}`,
+          hasMenuItem: menuItems
+            .filter((item) => item.category === category.id)
+            .map((item) => ({
+              '@type': 'MenuItem',
+              name: item.name,
+              description: item.description,
+              url: `${siteUrl}/#${item.id}`,
+              image: `${siteUrl}/images/${item.image}.webp`,
+            })),
+        })),
+      },
+      {
+        '@type': 'Menu',
+        '@id': `${siteUrl}/catering#menu`,
+        name: 'Rollin’ Asia catering menu',
+        url: `${siteUrl}/catering`,
+        description: `Catering orders need at least ${cateringContact.advanceDays} days’ notice.`,
+        hasMenuSection: cateringGroups.map((group) => ({
+          '@type': 'MenuSection',
+          name: group.name,
+          hasMenuItem: group.dishes.map((dish) => ({
             '@type': 'MenuItem',
-            name: item.name,
-            description: item.description,
-            image: `${siteUrl}/images/${item.image}.webp`,
+            name: dish.name,
+            description: dish.description,
+            offers: dish.portions.map((portion) => ({
+              '@type': 'Offer',
+              name: portion.label,
+              price: portion.price.toFixed(2),
+              priceCurrency: 'USD',
+            })),
           })),
-      })),
-    },
+        })),
+      },
+    ],
   };
 }

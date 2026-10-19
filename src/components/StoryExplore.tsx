@@ -20,7 +20,7 @@ const destinations: {
     id: 'menu',
     title: 'The menu',
     href: '/',
-    label: 'Explore the menu',
+    label: 'View our menu',
     caption: 'FIND YOUR NEW FAVORITE',
     seal: 'Good noodles.\nGood mood.',
     image: 'campaign-20',

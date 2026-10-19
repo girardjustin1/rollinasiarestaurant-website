@@ -42,10 +42,7 @@ export function ScrollActionBar({ motion = 'auto' }: { motion?: 'auto' | 'off' }
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const phoneNumber = business.phone?.replace(/\D/g, '');
-  const phoneHref = phoneNumber
-    ? `tel:+${phoneNumber.length === 10 ? '1' : ''}${phoneNumber}`
-    : '#contact';
+  const phoneHref = business.phoneHref ?? '#contact';
   const directionsHref =
     business.directionsUrl ??
     (business.address

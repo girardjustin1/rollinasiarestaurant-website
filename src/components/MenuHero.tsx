@@ -88,7 +88,7 @@ export function MenuHero() {
           <em>{t('Good mood.')}</em>
         </h1>
         <p className="hero-description">
-          {t('Chinese comfort food, from our kitchen to wherever your day takes you.')}
+          {t('Chinese noodles, dumplings, rice bowls, and katsu in Woburn, MA.')}
         </p>
         <div className="hero-bottom">
           <span className="tiny-star" aria-hidden="true">

@@ -8,7 +8,7 @@ describe('The story’s menu and catering marquees', () => {
     render(<StoryExplore />);
     const navigation = screen.getByRole('navigation', { name: 'More from Rollin’ Asia' });
     expect(within(navigation).getAllByRole('link')).toHaveLength(2);
-    expect(within(navigation).getByRole('link', { name: 'Explore the menu' })).toHaveAttribute(
+    expect(within(navigation).getByRole('link', { name: 'View our menu' })).toHaveAttribute(
       'href',
       '/',
     );

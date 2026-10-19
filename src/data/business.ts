@@ -3,6 +3,7 @@ export type Business = {
   address?: string;
   directionsUrl?: string;
   phone?: string;
+  phoneHref?: string;
   email?: string;
   doorDashUrl?: string;
   uberEatsUrl?: string;
@@ -16,6 +17,7 @@ export const business: Business = {
   address: '486 Main St, Woburn, MA 01801',
   directionsUrl: 'https://maps.app.goo.gl/chTCKRpHdRXErHri7',
   phone: '(857) 233-7099',
+  phoneHref: 'tel:+18572337099',
   email: 'hello@rollinasiarestaurant.com',
   // Google Business Profile "Rollin Asia Restaurant" (place ID ChIJfyWc5ch144kRoYtMf_YJB7w).
   googleReviewUrl:

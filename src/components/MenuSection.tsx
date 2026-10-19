@@ -14,7 +14,7 @@ export function MenuItemCard({
 }) {
   const { t } = useLocale();
   return (
-    <article className={`menu-item ${featured ? 'menu-item--featured' : ''}`}>
+    <article id={item.id} className={`menu-item ${featured ? 'menu-item--featured' : ''}`}>
       <button
         className="menu-item-photo"
         onClick={() => onView(item)}

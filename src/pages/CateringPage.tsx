@@ -102,6 +102,11 @@ export function CateringPage({
                   'Chinese comfort food for the people you bring together. Noodles at the center. Dumplings to pass around. A little Joy for everyone.',
                 )}
               </p>
+              <p className="catering-location">
+                {t(
+                  'Office lunch and gathering catering in Woburn, MA, from fried chive dumplings and chicken wings to green curry and lemongrass chicken. Please order at least three days ahead.',
+                )}
+              </p>
               <a className="text-link" href="#catering-menu">
                 {t('Explore the catering menu ')}
                 <BrandIcon name="arrow" />
@@ -175,7 +180,7 @@ export function CateringPage({
               sizes="(max-width: 760px) 100vw, 50vw"
             />
             <div>
-              <p className="eyebrow">{t('01 / SOMETHING GOOD FOR THE TEAM')}</p>
+              <p className="eyebrow">{t('01 / OFFICE LUNCH CATERING')}</p>
               <h2>
                 {t('Lunch worth')}
                 <br />
@@ -188,7 +193,7 @@ export function CateringPage({
               </p>
               <p>{t('Tell us about your team, your timing, and what sounds good.')}</p>
               <a className="text-link" href="/">
-                {t('Find your favorites ')}
+                {t('View our menu')}
                 <BrandIcon name="arrow" />
               </a>
             </div>
@@ -213,7 +218,7 @@ export function CateringPage({
               </p>
               <p>{t('Because the best part of a good meal is who you share it with.')}</p>
               <a className="text-link" href="/our-story">
-                {t('Meet the heart of our kitchen ')}
+                {t('Meet our family')}
                 <BrandIcon name="arrow" />
               </a>
             </div>

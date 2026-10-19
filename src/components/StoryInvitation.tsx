@@ -6,10 +6,7 @@ import { business } from '../data/business';
 export function StoryInvitation() {
   const { t } = useLocale();
   const titleId = useId();
-  const phoneDigits = business.phone?.replace(/\D/g, '');
-  const phoneHref = phoneDigits
-    ? `tel:+${phoneDigits.length === 10 ? '1' : ''}${phoneDigits}`
-    : undefined;
+  const phoneHref = business.phoneHref;
 
   return (
     <section className="story-invitation" aria-labelledby={titleId}>
@@ -21,7 +18,7 @@ export function StoryInvitation() {
         </h2>
         <div className="story-invitation-actions">
           <a className="button" href="/">
-            {t('Explore the menu ')}
+            {t('View our menu')}
             <span aria-hidden="true">
               <BrandIcon name="arrow-up-right" className="ui-icon" />
             </span>
