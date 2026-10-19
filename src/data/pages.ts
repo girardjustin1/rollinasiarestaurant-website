@@ -5,28 +5,29 @@ export type PageMetadata = {
   description: string;
 };
 
-// Titles lead with what people search for: the food and the town.
+// Titles lead with what people search for: the food and the town. Descriptions double as the
+// Open Graph and Twitter descriptions; shareTitle is the social-sharing title.
 export const pageMetadata = {
   menu: {
     canonical: '/',
     title: 'Rollin’ Asia | Chinese Noodles & Dumplings in Woburn, MA',
-    shareTitle: 'Rollin’ Asia — Good Food. Good Mood.',
+    shareTitle: 'Chinese Noodles & Dumplings in Woburn | Rollin’ Asia',
     description:
-      'Chinese comfort food. Made with Joy. Explore noodles, dumplings, and takeaway favorites from Rollin’ Asia in Woburn, MA.',
+      'Explore Chinese noodles, pork and vegetable dumplings, rice bowls, and katsu at Rollin’ Asia, 486 Main Street in Woburn, MA. View our menu.',
   },
   catering: {
     canonical: '/catering',
     title: 'Chinese Catering in Woburn, MA | Rollin’ Asia',
-    shareTitle: 'Catering — Rollin’ Asia',
+    shareTitle: 'Chinese Catering in Woburn | Rollin’ Asia',
     description:
-      'Bring your people. Explore Rollin’ Asia’s catering menu, generous portions, and Chinese comfort food for your next gathering in Woburn, MA.',
+      'Explore Rollin’ Asia’s catering menu for office lunches and gatherings in Woburn, MA. View tray options, prices, and our three-day ordering notice.',
   },
   story: {
     canonical: '/our-story',
-    title: 'Our Story — Joy, Marcus & Leo | Rollin’ Asia, Woburn MA',
-    shareTitle: 'Our Story — Rollin’ Asia',
+    title: 'Our Story | Rollin’ Asia Chinese Restaurant in Woburn',
+    shareTitle: 'Meet the Family Behind Rollin’ Asia in Woburn',
     description:
-      'Meet Joy, Marcus, and Leo, the family behind Rollin’ Asia. From our family to your table: Chinese comfort food, made with Joy in Woburn, MA.',
+      'Meet Joy, Marcus, and Leo, the family behind Rollin’ Asia in Woburn, MA. Discover the story behind our Chinese comfort food, noodles, and dumplings.',
   },
 } satisfies Record<string, PageMetadata>;
 

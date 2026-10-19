@@ -44,7 +44,7 @@ export const categories: { id: CategoryId; name: string; shortName: string; intr
   },
   {
     id: 'frozen-packs',
-    name: 'Frozen packs',
+    name: 'Frozen dumpling packs',
     shortName: 'Frozen packs',
     intro: 'A little comfort for later. Keep your freezer in a good mood.',
   },

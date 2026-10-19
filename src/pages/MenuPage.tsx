@@ -21,6 +21,7 @@ import { SiteFooter } from '../components/SiteFooter';
 import { BrandIllustration } from '../components/BrandIllustration';
 import { DumplingMascot } from '../components/DumplingMascot';
 import { GoogleReviewPrompt } from '../components/GoogleReviewPrompt';
+import { business } from '../data/business';
 import { useDocumentTitle } from '../lib/client';
 import { pageMetadata } from '../data/pages';
 
@@ -129,6 +130,27 @@ export function MenuPage({
                 </select>
               </label>
             </div>
+            <div className="menu-intro">
+              <p>
+                {t(
+                  'Explore the Rollin’ Asia menu, from zha jiang mian and dumplings to lu rou fan with egg and chicken katsu. Find us at 486 Main Street in Woburn.',
+                )}
+              </p>
+              {business.directionsUrl && (
+                <a
+                  className="text-link"
+                  href={business.directionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t('Get directions')}
+                  <span aria-hidden="true">
+                    <BrandIcon name="arrow-up-right" className="ui-icon" />
+                  </span>
+                  <span className="sr-only">{t(' (opens in a new tab)')}</span>
+                </a>
+              )}
+            </div>
             <div className="menu-tools">
               <div>
                 <p className="eyebrow">{t('FIND YOUR NEXT FAVORITE')}</p>
@@ -194,7 +216,9 @@ export function MenuPage({
                       <figure className="menu-photo-break">
                         <FoodImage
                           image="campaign-10"
-                          alt={t('Hands sharing dumplings in a branded Rollin’ Asia takeout tray')}
+                          alt={t(
+                            'Chopsticks lifting a pan-fried dumpling from a Rollin’ Asia takeout box, with dipping sauce',
+                          )}
                         />
                         <figcaption>{t('A little bite. A lot of happy.')}</figcaption>
                       </figure>
@@ -224,10 +248,16 @@ export function MenuPage({
                   <br />
                   <em>{t('A little feeling of home.')}</em>
                 </h2>
-                <a className="text-link" href="/our-story">
-                  {t('Meet the heart of our kitchen ')}
-                  <BrandIcon name="arrow" />
-                </a>
+                <div className="menu-closing-links">
+                  <a className="text-link" href="/our-story">
+                    {t('Meet our family')}
+                    <BrandIcon name="arrow" />
+                  </a>
+                  <a className="text-link" href="/catering">
+                    {t('Explore catering')}
+                    <BrandIcon name="arrow" />
+                  </a>
+                </div>
               </div>
             </div>
             <GoogleReviewPrompt placement="menu" />

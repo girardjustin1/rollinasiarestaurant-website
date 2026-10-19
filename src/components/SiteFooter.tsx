@@ -30,13 +30,22 @@ export function SiteFooter({
           <div className="footer-contacts">
             <div>
               <p className="eyebrow">{t('FIND US')}</p>
-              <p>{t(details.address ?? 'Location details coming soon')}</p>
+              <p>
+                {details.address && details.directionsUrl ? (
+                  <a href={details.directionsUrl} target="_blank" rel="noopener noreferrer">
+                    {t(details.address)}
+                    <span className="sr-only">{t(' (opens in a new tab)')}</span>
+                  </a>
+                ) : (
+                  t(details.address ?? 'Location details coming soon')
+                )}
+              </p>
             </div>
             <div>
               <p className="eyebrow">{t('SAY HELLO')}</p>
               <p>
-                {details.phone ? (
-                  <a href={`tel:${details.phone.replace(/[^+\d]/g, '')}`}>{t(details.phone)}</a>
+                {details.phone && details.phoneHref ? (
+                  <a href={details.phoneHref}>{t(details.phone)}</a>
                 ) : (
                   t('Phone details coming soon')
                 )}
