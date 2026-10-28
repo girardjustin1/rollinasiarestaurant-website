@@ -11,8 +11,8 @@ export type CateringDish = {
 // Tray capacities and guest yields are not specified; do not infer servings.
 export const cateringContact = {
   email: 'catering@rollinasiarestaurant.com',
-  phone: '(857) 233-7099',
-  phoneHref: 'tel:+18572337099',
+  phone: '(585) 406-9138',
+  phoneHref: 'tel:+15854069138',
   advanceDays: 3,
 };
 
