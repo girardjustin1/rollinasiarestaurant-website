@@ -100,9 +100,9 @@ describe('The supplied catering menu', () => {
       cateringEmailHref,
     );
     const inquiry = screen.getByRole('region', { name: /Got a reason/ });
-    expect(within(inquiry).getByRole('link', { name: '(857) 233-7099' })).toHaveAttribute(
+    expect(within(inquiry).getByRole('link', { name: '(585) 406-9138' })).toHaveAttribute(
       'href',
-      'tel:+18572337099',
+      'tel:+15854069138',
     );
     expect(
       within(inquiry).getByRole('link', { name: 'catering@rollinasiarestaurant.com' }),

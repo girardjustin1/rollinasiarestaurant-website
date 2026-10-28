@@ -42,9 +42,9 @@ describe('The scroll-up quick links', () => {
       const bar = screen.getByRole('navigation', { name: 'Quick links' });
       expect(within(bar).getAllByRole('link')).toHaveLength(4);
       expect(within(bar).getByRole('link', { name: 'The menu' })).toHaveAttribute('href', '/');
-      expect(within(bar).getByRole('link', { name: '(857) 233-7099' })).toHaveAttribute(
+      expect(within(bar).getByRole('link', { name: '(585) 406-9138' })).toHaveAttribute(
         'href',
-        'tel:+18572337099',
+        'tel:+15854069138',
       );
       const directions = within(bar).getByRole('link', { name: /Get directions/ });
       expect(directions).toHaveAttribute('href', 'https://maps.app.goo.gl/chTCKRpHdRXErHri7');

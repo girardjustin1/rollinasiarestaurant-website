@@ -36,7 +36,7 @@ describe('Restaurant structured data', () => {
 
   it('keeps the restaurant identity and confirmed contact details', () => {
     expect(data['@id']).toBe('https://rollinasiarestaurant.com/#restaurant');
-    expect(data.telephone).toBe('+1-857-233-7099');
+    expect(data.telephone).toBe('+1-585-406-9138');
     expect(data.address?.streetAddress).toBe('486 Main St');
     expect(data.contactPoint[0].email).toBe('catering@rollinasiarestaurant.com');
   });
@@ -78,9 +78,9 @@ describe('visible local content', () => {
     );
     expect(screen.getByRole('heading', { name: 'Frozen dumpling packs', level: 2 })).toBeVisible();
     const footer = screen.getByRole('contentinfo');
-    expect(within(footer).getByRole('link', { name: '(857) 233-7099' })).toHaveAttribute(
+    expect(within(footer).getByRole('link', { name: '(585) 406-9138' })).toHaveAttribute(
       'href',
-      'tel:+18572337099',
+      'tel:+15854069138',
     );
   });
 
