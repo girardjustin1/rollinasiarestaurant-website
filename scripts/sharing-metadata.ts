@@ -1,12 +1,12 @@
 import type { Plugin } from 'vite';
 import { routes } from '../src/data/pages';
-import { restaurantStructuredData, siteUrl } from '../src/data/structured-data';
+import { siteName, siteStructuredData, siteUrl } from '../src/data/structured-data';
 
 const imageUrl = `${siteUrl}/images/social/rollinasia-good-food-good-mood-v1.jpg`;
 const imageAlt =
   'Rollin’ Asia — Good food. Good mood. Noodles, dumplings, and crispy chicken beside cream lettering on a red background.';
 // JSON inside <script> must not be able to close the tag early.
-const structuredData = JSON.stringify(restaurantStructuredData()).replace(/</g, '\\u003c');
+const structuredData = JSON.stringify(siteStructuredData()).replace(/</g, '\\u003c');
 
 function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (character) => {
@@ -32,7 +32,7 @@ function renderMetadata(html: string, pathname: string) {
     meta('name', 'description', page.description),
     `<link rel="canonical" href="${url}" />`,
     meta('property', 'og:type', 'website'),
-    meta('property', 'og:site_name', 'Rollin’ Asia'),
+    meta('property', 'og:site_name', siteName),
     meta('property', 'og:locale', 'en_US'),
     meta('property', 'og:title', page.shareTitle),
     meta('property', 'og:description', page.description),

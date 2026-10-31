@@ -4,6 +4,9 @@ import { categories, menuItems } from './menu';
 import { instagramUrl } from './navigation';
 
 export const siteUrl = 'https://rollinasiarestaurant.com';
+// The name Google shows above search results; the alternates help it connect other spellings.
+export const siteName = 'Rollin’ Asia Restaurant';
+const alternateNames = ['Rollin’ Asia', 'Rollin Asia', 'Rollin Asia Restaurant'];
 
 const telephone = (phone: string) =>
   `+1-${phone.replace(/\D/g, '').replace(/^1?(\d{3})(\d{3})(\d{4})$/, '$1-$2-$3')}`;
@@ -19,7 +22,7 @@ export function restaurantStructuredData() {
     '@type': 'Restaurant',
     '@id': `${siteUrl}/#restaurant`,
     name: 'Rollin’ Asia',
-    alternateName: 'Rollin Asia',
+    alternateName: alternateNames,
     slogan: 'Good Food. Good Mood.',
     description:
       'Chinese comfort food, made with Joy: noodles, dumplings, rice bowls, and katsu in Woburn, MA, with catering for office lunches and gatherings.',
@@ -95,6 +98,26 @@ export function restaurantStructuredData() {
             })),
           })),
         })),
+      },
+    ],
+  };
+}
+
+// One structured-data block per page: the Restaurant plus the WebSite that names the site.
+export function siteStructuredData() {
+  const { '@context': context, ...restaurant } = restaurantStructuredData();
+  return {
+    '@context': context,
+    '@graph': [
+      restaurant,
+      {
+        '@type': 'WebSite',
+        '@id': `${siteUrl}/#website`,
+        name: siteName,
+        alternateName: alternateNames,
+        url: `${siteUrl}/`,
+        inLanguage: ['en-US', 'zh-CN'],
+        publisher: { '@id': restaurant['@id'] },
       },
     ],
   };

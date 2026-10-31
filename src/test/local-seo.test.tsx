@@ -4,7 +4,7 @@ import { MenuPage } from '../pages/MenuPage';
 import { CateringPage } from '../pages/CateringPage';
 import { OurStoryPage } from '../pages/OurStoryPage';
 import { pageMetadata, routes } from '../data/pages';
-import { restaurantStructuredData } from '../data/structured-data';
+import { restaurantStructuredData, siteStructuredData } from '../data/structured-data';
 import { menuItems, noodleConcepts } from '../data/menu';
 import { cateringGroups } from '../data/catering';
 
@@ -93,5 +93,19 @@ describe('visible local content', () => {
   it('links the story page back to the menu', () => {
     render(<OurStoryPage />);
     expect(screen.getAllByRole('link', { name: 'View our menu' })[0]).toHaveAttribute('href', '/');
+  });
+});
+
+describe('site name', () => {
+  it('names the site for Google and links it to the restaurant', () => {
+    const graph = siteStructuredData()['@graph'];
+    const site = graph.find((node) => node['@type'] === 'WebSite');
+    expect(site).toMatchObject({
+      name: 'Rollin’ Asia Restaurant',
+      url: 'https://rollinasiarestaurant.com/',
+      publisher: { '@id': 'https://rollinasiarestaurant.com/#restaurant' },
+    });
+    expect(site?.alternateName).toContain('Rollin’ Asia');
+    expect(graph.find((node) => node['@type'] === 'Restaurant')).not.toHaveProperty('@context');
   });
 });
