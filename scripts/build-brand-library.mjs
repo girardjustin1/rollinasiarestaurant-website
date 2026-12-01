@@ -234,6 +234,34 @@ const collections = [
       })),
   },
   {
+    id: 'tall-screen-on-wall',
+    title: 'Tall screen storyboards, on the wall',
+    made: '2026-12-01',
+    items: async () =>
+      (await gallery('portrait-screen')).map((item) => ({
+        name: item.name,
+        title: `${item.category} · ${item.title}`,
+        note: item.description,
+        group: item.category,
+        source: `portrait-screen/on-wall/${item.name}.jpg`,
+        jobId: item.job_id,
+      })),
+  },
+  {
+    id: 'tall-screen-frames',
+    title: 'Tall screen storyboards, the frames',
+    made: '2026-12-01',
+    items: async () =>
+      (await gallery('portrait-screen')).map((item) => ({
+        name: item.name,
+        title: `${item.category} · ${item.title}`,
+        note: item.description,
+        group: item.category,
+        source: `portrait-screen/frames/${item.name}.png`,
+        jobId: item.job_id,
+      })),
+  },
+  {
     id: 'printed-menu',
     title: 'Fold-out printed menu',
     made: '2026-10-19',

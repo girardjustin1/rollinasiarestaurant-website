@@ -55,6 +55,7 @@ const preview: Preview = {
             'Overview',
             'TV menu boards',
             'TV menu concepts',
+            'Tall screen storyboards',
             'TV signage prototype',
             'Printed menu',
           ],

@@ -25,39 +25,42 @@ This page is a directory. It says what is in the repository and where to find it
 
 `brand-library/manifest.json` lists every image with its title, note and size. Each image is saved as `<name>.webp` (long edge up to 2000 px) and `<name>-thumb.webp` (640 px).
 
-| Collection                         | Folder                              | Items |
-| ---------------------------------- | ----------------------------------- | ----- |
-| Mascot scenes                      | `brand-library/mascot-scenes/`      | 10    |
-| Icon directions                    | `brand-library/icon-directions/`    | 3     |
-| Rounded icon set                   | `brand-library/icons/`              | 36    |
-| Menu food photography              | `brand-library/food/`               | 16    |
-| Made for good company (campaign)   | `brand-library/campaign/`           | 20    |
-| Brand scenes                       | `brand-library/brand-scenes/`       | 4     |
-| Takeaway packaging, with food      | `brand-library/packaging/`          | 8     |
-| Packaging system, empty containers | `brand-library/packaging-system/`   | 10    |
-| TV menu boards                     | `brand-library/tv-menu-boards/`     | 5     |
-| TV menu boards on the wall         | `brand-library/tv-in-place/`        | 2     |
-| TV menu concepts, livelier         | `brand-library/tv-menu-concepts/`   | 5     |
-| Fold-out printed menu              | `brand-library/printed-menu/`       | 6     |
-| Google review print pieces         | `brand-library/review-cards/`       | 5     |
-| Link-sharing banners               | `brand-library/sharing-banners/`    | 3     |
-| Instagram · Good mood              | `brand-library/instagram/`          | 5     |
-| Google Business Profile            | `brand-library/google-profile/`     | 6     |
-| Early website directions           | `brand-library/website-directions/` | 8     |
+| Collection                           | Folder                               | Items |
+| ------------------------------------ | ------------------------------------ | ----- |
+| Mascot scenes                        | `brand-library/mascot-scenes/`       | 10    |
+| Icon directions                      | `brand-library/icon-directions/`     | 3     |
+| Rounded icon set                     | `brand-library/icons/`               | 36    |
+| Menu food photography                | `brand-library/food/`                | 16    |
+| Made for good company (campaign)     | `brand-library/campaign/`            | 20    |
+| Brand scenes                         | `brand-library/brand-scenes/`        | 4     |
+| Takeaway packaging, with food        | `brand-library/packaging/`           | 8     |
+| Packaging system, empty containers   | `brand-library/packaging-system/`    | 10    |
+| TV menu boards                       | `brand-library/tv-menu-boards/`      | 5     |
+| TV menu boards on the wall           | `brand-library/tv-in-place/`         | 2     |
+| TV menu concepts, livelier           | `brand-library/tv-menu-concepts/`    | 5     |
+| Tall screen storyboards, on the wall | `brand-library/tall-screen-on-wall/` | 20    |
+| Tall screen storyboards, the frames  | `brand-library/tall-screen-frames/`  | 20    |
+| Fold-out printed menu                | `brand-library/printed-menu/`        | 6     |
+| Google review print pieces           | `brand-library/review-cards/`        | 5     |
+| Link-sharing banners                 | `brand-library/sharing-banners/`     | 3     |
+| Instagram · Good mood                | `brand-library/instagram/`           | 5     |
+| Google Business Profile              | `brand-library/google-profile/`      | 6     |
+| Early website directions             | `brand-library/website-directions/`  | 8     |
 
 Almost every food and packaging image is a generated mockup, not a photograph of the real dish or container. Storybook marks each one.
 
 ### Menus and signage
 
-| What                                                   | Where                             | In Storybook                           |
-| ------------------------------------------------------ | --------------------------------- | -------------------------------------- |
-| The dish list (one source for the website and the TVs) | `src/data/menu.ts`                | Menus & signage → Overview             |
-| TV menu boards, drawn in code                          | `src/signage/`                    | Menus & signage → TV menu boards       |
-| TV screens as 1920 × 1080 pictures                     | `tv-menu-boards/`                 | Menus & signage → TV menu boards       |
-| Five livelier two-screen concepts (generated)          | `brand-library/tv-menu-concepts/` | Menus & signage → TV menu concepts     |
-| The moving sign: scenes, transitions, what-if cases    | `prototypes/tv-signage/`          | Menus & signage → TV signage prototype |
-| Fold-out printed menu concepts                         | `brand-library/printed-menu/`     | Menus & signage → Printed menu         |
-| Catering dishes, portions and prices                   | `src/data/catering.ts`            | Components → Catering menu             |
+| What                                                   | Where                                | In Storybook                              |
+| ------------------------------------------------------ | ------------------------------------ | ----------------------------------------- |
+| The dish list (one source for the website and the TVs) | `src/data/menu.ts`                   | Menus & signage → Overview                |
+| TV menu boards, drawn in code                          | `src/signage/`                       | Menus & signage → TV menu boards          |
+| TV screens as 1920 × 1080 pictures                     | `tv-menu-boards/`                    | Menus & signage → TV menu boards          |
+| Five livelier two-screen concepts (generated)          | `brand-library/tv-menu-concepts/`    | Menus & signage → TV menu concepts        |
+| Storyboards for the upright screen (generated)         | `brand-library/tall-screen-on-wall/` | Menus & signage → Tall screen storyboards |
+| The moving sign: scenes, transitions, what-if cases    | `prototypes/tv-signage/`             | Menus & signage → TV signage prototype    |
+| Fold-out printed menu concepts                         | `brand-library/printed-menu/`        | Menus & signage → Printed menu            |
+| Catering dishes, portions and prices                   | `src/data/catering.ts`               | Components → Catering menu                |
 
 ### The website
 
@@ -114,20 +117,21 @@ npm run storybook        # Storybook at http://127.0.0.1:6006
 
 ## Commands
 
-| Command                           | What it does                                                                                                                              |
-| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run dev`                     | The website, with live reload                                                                                                             |
-| `npm run storybook`               | Storybook                                                                                                                                 |
-| `npm run build`                   | Type-check, build the website into `dist/`, and pre-render each page’s HTML                                                               |
-| `npm run build-storybook`         | A static Storybook in `storybook-static/`                                                                                                 |
-| `npm test`                        | The test suite                                                                                                                            |
-| `npm run typecheck`               | TypeScript only                                                                                                                           |
-| `npm run format` / `format:check` | Prettier                                                                                                                                  |
-| `npm run library:build`           | Rebuild `brand-library/` from the studio folders (add `-- --force` to redo every image)                                                   |
-| `npm run tv:export`               | Save each TV menu screen as a 1920 × 1080 PNG in `tv-menu-boards/` (Storybook must be running; add `-- --prices` to draw the price slots) |
-| `npm run assets:sizes`            | Make the missing widths for photos in `public/images/`                                                                                    |
-| `npm run assets:prepare`          | Re-download the website’s generated photos from their recorded sources                                                                    |
-| `npm run assets:vectorize`        | Re-trace the mascot illustrations into SVG                                                                                                |
+| Command                                  | What it does                                                                                                                              |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`                            | The website, with live reload                                                                                                             |
+| `npm run storybook`                      | Storybook                                                                                                                                 |
+| `npm run build`                          | Type-check, build the website into `dist/`, and pre-render each page’s HTML                                                               |
+| `npm run build-storybook`                | A static Storybook in `storybook-static/`                                                                                                 |
+| `npm test`                               | The test suite                                                                                                                            |
+| `npm run typecheck`                      | TypeScript only                                                                                                                           |
+| `npm run format` / `format:check`        | Prettier                                                                                                                                  |
+| `npm run library:build`                  | Rebuild `brand-library/` from the studio folders (add `-- --force` to redo every image)                                                   |
+| `npm run tv:export`                      | Save each TV menu screen as a 1920 × 1080 PNG in `tv-menu-boards/` (Storybook must be running; add `-- --prices` to draw the price slots) |
+| `node scripts/place-portrait-frames.mjs` | Place tall-screen artwork on the photo of the upright TV in the shop (reads the studio folder `portrait-screen/`)                         |
+| `npm run assets:sizes`                   | Make the missing widths for photos in `public/images/`                                                                                    |
+| `npm run assets:prepare`                 | Re-download the website’s generated photos from their recorded sources                                                                    |
+| `npm run assets:vectorize`               | Re-trace the mascot illustrations into SVG                                                                                                |
 
 `library:build` reads working folders that sit beside this repository on the studio computer, so it only runs there. Its output is committed.
 
