@@ -786,6 +786,7 @@
     padding: 34px 24px;
   }
   .ra-hero-art {
+    aspect-ratio: 4 / 3;
     min-height: 260px;
   }
   .ra-milestone {

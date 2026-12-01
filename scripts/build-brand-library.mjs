@@ -206,6 +206,20 @@ const collections = [
       })),
   },
   {
+    id: 'brand-scenes',
+    title: 'Brand scenes',
+    made: '2026-12-01',
+    items: async () =>
+      (await gallery('storybook-hero')).map((item) => ({
+        name: `${pad(item.index)}-${slug(item.title)}`,
+        title: item.title,
+        note: item.description,
+        group: item.category,
+        source: `storybook-hero/${item.file}`,
+        jobId: item.job_id,
+      })),
+  },
+  {
     id: 'tv-menu-concepts',
     title: 'TV menu concepts, livelier',
     made: '2026-12-01',

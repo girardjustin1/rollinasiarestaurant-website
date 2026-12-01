@@ -32,6 +32,7 @@ This page is a directory. It says what is in the repository and where to find it
 | Rounded icon set                   | `brand-library/icons/`              | 36    |
 | Menu food photography              | `brand-library/food/`               | 16    |
 | Made for good company (campaign)   | `brand-library/campaign/`           | 20    |
+| Brand scenes                       | `brand-library/brand-scenes/`       | 4     |
 | Takeaway packaging, with food      | `brand-library/packaging/`          | 8     |
 | Packaging system, empty containers | `brand-library/packaging-system/`   | 10    |
 | TV menu boards                     | `brand-library/tv-menu-boards/`     | 5     |

@@ -832,6 +832,49 @@
     ]
   },
   {
+    "id": "brand-scenes",
+    "title": "Brand scenes",
+    "made": "2026-12-01",
+    "items": [
+      {
+        "name": "01-the-whole-brand-on-one-table",
+        "title": "The whole brand on one table",
+        "note": "Noodle bowls, a dumpling box, a katsu tray, the carrier bag, napkins, stickers and chopsticks, with hands reaching in.",
+        "group": "Brand scenes",
+        "jobId": "11ae0959-6b06-4990-b30a-b4e23ed47646",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "02-across-the-counter",
+        "title": "Across the counter",
+        "note": "A carrier bag and a noodle bowl passed over a red-tiled counter, with stacked bowls and the mascot sign behind.",
+        "group": "Brand scenes",
+        "jobId": "2aad0c28-3748-4604-ad24-f00c4588d75d",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "03-the-brand-kitchen-flat-lay",
+        "title": "The brand kitchen flat lay",
+        "note": "The bag, stickers, colour swatches, a mascot stamp, a brush stroke, a bowl of noodles and a dumpling box, laid out from above.",
+        "group": "Brand scenes",
+        "jobId": "b9c9e309-2032-466a-bc1b-7e313645977b",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "04-the-mascot-hosts-the-table",
+        "title": "The mascot hosts the table",
+        "note": "A wall painting of the mascot with his arms wide, presenting a noodle bowl, a dumpling box and a katsu tray.",
+        "group": "Brand scenes",
+        "jobId": "891d3bf0-ad5d-435c-adb5-d7d09ea78cf3",
+        "width": 2000,
+        "height": 2000
+      }
+    ]
+  },
+  {
     "id": "tv-menu-concepts",
     "title": "TV menu concepts, livelier",
     "made": "2026-12-01",
