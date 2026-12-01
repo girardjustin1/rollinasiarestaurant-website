@@ -1,0 +1,36 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Gallery, Lead, Page, PageHeader, Table } from '../components/Doc';
+import { collection } from '../library';
+
+<Meta title="Marketing/Instagram" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Marketing"
+  title={<>Slurp into <em>a good mood.</em></>}
+  lead="Five portrait posts that pair the mascot with a food picture and the tagline."
+  chips={['5 posts', '3 : 4 portrait', '@rolling_asia_woburn']}
+/>
+
+<Lead>
+  Each post has one job: a noodle moment, a dumpling moment, a crispy moment. The mascot reacts to the food, and the
+  headline is a short pair of lines.
+</Lead>
+
+<Gallery id="instagram" min={240} ratio="3 / 4" />
+
+## Captions
+
+<Table
+  head={['Post', 'Caption']}
+  rows={collection('instagram').items.map((item) => [item.title, item.detail])}
+  caption="Draft captions from the October round."
+/>
+
+<Callout tone="caution" title="Before posting">
+  The food in these posts is generated. Post them as announcements or mood pieces, or swap in real photographs first, so
+  nobody is shown a dish that looks different at the counter.
+</Callout>
+
+</Page>

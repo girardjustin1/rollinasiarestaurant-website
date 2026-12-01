@@ -1,0 +1,56 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Gallery, Lead, Page, PageHeader, Points, Table } from '../components/Doc';
+
+<Meta title="Marketing/Google Business Profile" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Marketing"
+  title={<>How Rollin’ Asia looks <em>on Google.</em></>}
+  lead="The round logo and the wide cover picture that appear in Google Search and Google Maps."
+  chips={['3 logos, 3 covers', 'Signature pair chosen']}
+/>
+
+<Lead>
+  For “Chinese food near me”, most people see the Google listing before the website. The chosen pair is L1, the signature
+  wordmark on red, with C1, the noodle bowl.
+</Lead>
+
+## Logos
+
+Shown in a small circle, so the simplest one reads best.
+
+<Gallery id="google-profile" groups={['Logo']} min={220} ratio="1 / 1" />
+
+## Covers
+
+<Gallery id="google-profile" groups={['Cover']} min={320} ratio="16 / 9" />
+
+## Still to do on the listing
+
+<Table
+  head={['Item', 'Now', 'Should be']}
+  rows={[
+    ['Phone', 'Missing when last checked', '(585) 406-9138'],
+    ['Hours', 'Missing', 'The real opening hours'],
+    ['Category', 'Asian restaurant', 'Chinese restaurant, with Noodle shop and Dumpling restaurant as extras'],
+    ['Name', 'Rollin Asia Restaurant', 'Match the sign'],
+    ['Photos', 'A few', 'Real photos of the food, the counter and the shopfront'],
+  ]}
+  caption="The listing was last checked on October 19, 2026. Changes are made by the owner in the Google Maps app."
+/>
+
+<Points
+  items={[
+    ['Keep the name, address and phone identical', 'on Google, the website, Instagram and anywhere else the restaurant is listed.'],
+    ['Reply to reviews,', 'good and bad. Short and warm, in the brand’s voice.'],
+  ]}
+/>
+
+<Callout tone="caution" title="Google wants real photos">
+  Google’s guidance says business photos should show the real place and food. The generated covers set a direction; use a
+  real photograph in the same composition for the listing.
+</Callout>
+
+</Page>

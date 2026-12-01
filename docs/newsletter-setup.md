@@ -1,5 +1,11 @@
 # Newsletter and deployment setup
 
+What the newsletter signup on the [live website](https://rollinasiarestaurant.com) needs in order to work.
+
+[← Back to the README](../README.md)
+
+**In short:** one secret key in Vercel, four DNS records for Resend, and the domain pointed at Vercel. Visitors are only subscribed after they confirm by email.
+
 Vercel project: [rollinasiarestaurant-website](https://vercel.com/girardjustin1s-projects/rollinasiarestaurant-website)
 
 Resend segment: **Rollin’ Asia Newsletter**. Both website forms use this segment; Storybook remains a simulation and never calls Resend.

@@ -1,0 +1,105 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as MenuBoardStories from '../../signage/MenuBoard.stories';
+import { MenuBoardWall } from '../../signage/MenuBoard';
+import { Callout, Cta, CtaRow, Gallery, Lead, Page, PageHeader, Points, Sample, Table } from '../components/Doc';
+
+<Meta of={MenuBoardStories} name="Docs" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Menus & signage"
+  title={<>The menu, <em>above the counter.</em></>}
+  lead="Menu boards for the TVs in the shop. Two layouts are ready: one for two screens and one for three."
+  chips={['1920 × 1080 per screen', 'Landscape', 'English with Simplified Chinese names']}
+/>
+
+<Lead>
+  Each screen is drawn in code from the same dish list as the website, then saved as a picture for the TV. When a dish or
+  a price changes, the screens are saved again and loaded onto the TVs. Nothing is retyped.
+</Lead>
+
+## Two screens
+
+Noodles lead on the left with a large photo and rice bowls underneath. Everything else is on the right in three columns.
+
+<Sample live tone="oxblood" style={{ padding: 0, border: 0 }}>
+  <MenuBoardWall set="two" />
+</Sample>
+
+## Three screens
+
+Noodles get a whole screen. Dumplings and rice bowls share the middle. Crispy favorites and frozen packs close on the right. The type is larger, so it reads from further away.
+
+<Sample live tone="oxblood" style={{ padding: 0, border: 0 }}>
+  <MenuBoardWall set="three" />
+</Sample>
+
+## On the wall
+
+The real screens placed on a generated picture of a shop wall, to judge size and balance. The room is made up; the screens are the actual files.
+
+<Gallery id="tv-in-place" min={420} fit="contain" />
+
+## Which to pick
+
+<Table
+  head={['', 'Two screens', 'Three screens']}
+  rows={[
+    ['Smallest dish name', '40 px', '50 px'],
+    ['Smallest description', '26 px', '30 px'],
+    ['Photos', 'One large, eight small', 'Two large, eight small'],
+    ['Room for more dishes', 'Tight. The right screen is full.', 'Comfortable. Each section has spare rows.'],
+    ['Room for prices', 'Yes', 'Yes'],
+    ['Best when', 'The wall is narrow or the budget is two TVs.', 'People order from a queue and read from a distance.'],
+  ]}
+  caption="Sizes are on a 1920 × 1080 screen."
+/>
+
+## Prices
+
+Prices are not confirmed, so none are shown. The space for them is already in the layout.
+
+<CtaRow>
+  <Cta href="?path=/story/menus-signage-tv-menu-boards--two-screens-price-slots">Two screens with price slots</Cta>
+  <Cta href="?path=/story/menus-signage-tv-menu-boards--three-screens-price-slots">Three screens with price slots</Cta>
+</CtaRow>
+
+## The files
+
+One picture per screen, 1920 × 1080 pixels, in the <code>tv-menu-boards</code> folder. Most TVs and signage players show a picture from a USB stick or a shared folder.
+
+<Gallery id="tv-menu-boards" min={300} generated={false} />
+
+## Putting them on the TVs
+
+<Points
+  items={[
+    ['Screens:', 'any landscape TV at 1920 × 1080 or 4K. All screens in a set should be the same size and model.'],
+    ['Order:', 'screen 1 is on the left as the customer faces the counter.'],
+    ['Picture mode:', 'turn off motion smoothing and “vivid” colour, or the red shifts towards orange.'],
+    ['Overscan:', 'set the TV to “just scan” or “fit to screen”, so the edges are not cropped.'],
+    ['Updating:', 'run npm run tv:export with Storybook open, then copy the new pictures to the TVs.'],
+  ]}
+/>
+
+## Louder, and moving
+
+A second round goes bolder, with more of the mascot, and a prototype shows the wall as a moving sign with happy hour, a new dish, a sale and sold-out dishes.
+
+<CtaRow>
+  <Cta href="?path=/docs/menus-signage-tv-menu-concepts--docs" kind="primary">Five livelier concepts</Cta>
+  <Cta href="?path=/docs/menus-signage-tv-signage-prototype--docs" kind="primary">The moving prototype</Cta>
+</CtaRow>
+
+<Callout tone="owner" title="What we need from Joy">
+  A choice between two screens and three, the prices, and the size of the wall above the counter. With the wall size we
+  can recommend a TV size and check the smallest text from the back of the queue.
+</Callout>
+
+<Callout tone="caution" title="The food photos are generated">
+  The dish photos on the boards are the same generated stand-ins as the website. Swap them for real photographs before
+  the screens go up for good.
+</Callout>
+
+</Page>

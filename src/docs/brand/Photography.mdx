@@ -1,0 +1,83 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Gallery, Lead, Page, PageHeader, Points } from '../components/Doc';
+
+<Meta title="Brand/Photography" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Brand"
+  title={<>Good food, <em>in good company.</em></>}
+  lead="Warm light, close crops, real hands, and the food always in its takeaway container."
+  chips={['16 dish pictures', '20 campaign pictures', 'All generated']}
+/>
+
+<Callout tone="caution" title="These are stand-ins, not photographs">
+  Every picture on this page was made with an image generator. The recipes, garnishes and portions are guesses. They are
+  good enough to design with and to show a direction to a photographer. They should be replaced with photographs of the
+  real food before they are treated as a promise of what a customer will get.
+</Callout>
+
+## The look
+
+<Points
+  items={[
+    ['Light:', 'warm and directional, like a window to one side. Soft shadows.'],
+    ['Crop:', 'close. The food fills the frame; the container edge is usually visible.'],
+    ['Surface:', 'cream, warm wood, or a red block. Nothing busy.'],
+    ['Hands:', 'welcome. Lifting noodles, passing a box, opening a lid.'],
+    ['Packaging:', 'always the Rollin’ Asia containers, so every picture also shows the brand.'],
+    ['Props:', 'few. Chopsticks, a sauce pot, a napkin.'],
+  ]}
+/>
+
+## The menu, dish by dish
+
+One picture for each of the eleven dishes on the menu.
+
+<Gallery id="food" groups={['Noodles', 'Dumplings', 'Rice bowls', 'Crispy favorites', 'Frozen packs']} min={220} ratio="1 / 1" />
+
+## Five noodle ideas
+
+Extra noodle dishes that were pictured as ideas. They are not on the menu and must not be shown to customers as if they were.
+
+<Gallery id="food" groups={['Noodle concepts']} min={220} ratio="1 / 1" />
+
+## Made for good company
+
+Twenty campaign pictures with hands, lifts, counter moments and shared tables. Six of them are on the website today.
+
+### Hands and lifts
+
+<Gallery id="campaign" groups={['Hands & lifts']} min={220} ratio="4 / 5" />
+
+### Counter moments
+
+<Gallery id="campaign" groups={['Counter moments']} min={220} ratio="4 / 5" />
+
+### Tabletop and sharing
+
+<Gallery id="campaign" groups={['Tabletop & sharing']} min={260} ratio="3 / 2" />
+
+### Detail crops
+
+<Gallery id="campaign" groups={['Detail crops']} min={220} ratio="1 / 1" />
+
+## Brand scenes
+
+Four pictures that show the whole brand at once: the packaging, the food and the mascot together. The last one opens this Storybook.
+
+<Gallery id="brand-scenes" min={260} ratio="1 / 1" />
+
+## When the real photos are taken
+
+<Points
+  items={[
+    ['Shoot each dish alone', 'in its real container, from the same three-quarter angle as the pictures above.'],
+    ['Then shoot it with hands', 'for the campaign and Instagram.'],
+    ['Give new files new names,', 'for example food-01-v2, because browsers keep the old ones for 30 days.'],
+    ['Keep the cream and red.', 'A cream surface or a red block keeps a photo on brand without any editing.'],
+  ]}
+/>
+
+</Page>

@@ -1,0 +1,69 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Lead, Page, PageHeader, Points, Sample, Table } from '../components/Doc';
+
+<Meta title="Foundations/Typography" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Foundations"
+  title={<>Love, passed down. <em>Noodles, passed around.</em></>}
+  lead="Three typefaces, all stored inside the project so nothing is fetched from another company’s server."
+/>
+
+<Lead>
+  DM Serif Display gives headings their warmth. DM Sans keeps menus and body text easy to read. Anton is saved for the
+  big scrolling slogan and nowhere else.
+</Lead>
+
+## The typefaces
+
+<Sample tone="white">
+  <div style={{ fontFamily: 'var(--serif)', fontSize: 64, lineHeight: 1.02, letterSpacing: '-0.03em', color: '#B33217' }}>
+    Good noodles.<br /><em>Good mood.</em>
+  </div>
+  <p style={{ margin: '14px 0 0', fontSize: 13 }}>DM Serif Display · Regular and Italic · headings</p>
+</Sample>
+
+<Sample tone="white">
+  <div style={{ fontFamily: 'var(--sans)', fontSize: 20, lineHeight: 1.5, maxWidth: 620 }}>
+    Chinese comfort food, from our kitchen to wherever your day takes you. A generous bowl of Chinese mixed noodles.
+    Comfort, all tangled up.
+  </div>
+  <p style={{ margin: '14px 0 0', fontSize: 13 }}>DM Sans · variable weight · body text, menus, buttons</p>
+</Sample>
+
+<Sample tone="red">
+  <div style={{ fontFamily: "'Anton', Impact, sans-serif", fontSize: 84, lineHeight: 1, textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
+    Good food · Good mood
+  </div>
+  <p style={{ margin: '14px 0 0', fontSize: 13 }}>Anton · the rolling slogan strip only</p>
+</Sample>
+
+## Sizes on the website
+
+<Table
+  head={['Style', 'Typeface', 'Size', 'Where']}
+  rows={[
+    ['Page heading', 'DM Serif Display', '60 to 112 px, scaling with the screen', 'One per page'],
+    ['Section heading', 'DM Serif Display', '42 to 72 px', 'Menu sections, bands'],
+    ['Dish name', 'DM Sans, semibold', '17 to 24 px', 'Menu rows'],
+    ['Body', 'DM Sans', '14 to 16 px', 'Descriptions, notes'],
+    ['Eyebrow', 'DM Sans, semibold, capitals', '11 px with wide spacing', 'The small label above a heading'],
+  ]}
+/>
+
+## Rules
+
+<Points
+  items={[
+    ['Sentence case.', 'Headings are written like sentences, with a full stop. No Title Case.'],
+    ['Two lines, one voice.', 'Headings often come in pairs: a plain first line and an italic second line.'],
+    ['Capitals are for labels.', 'Only the small eyebrow labels and the slogan strip are set in capitals.'],
+    ['Reading text is 14 px or larger.', 'Small notes and labels can go down to 11 px, and no smaller.'],
+    ['On a TV, nothing smaller than 26 px', 'on a 1920 by 1080 screen. It is read from across the counter.'],
+    ['Chinese text', 'uses the device’s own Chinese typeface. Check line breaks whenever a line is added.'],
+  ]}
+/>
+
+</Page>

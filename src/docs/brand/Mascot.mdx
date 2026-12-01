@@ -1,0 +1,70 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Card, CardGrid, Gallery, Lead, Page, PageHeader, Points, Sample } from '../components/Doc';
+import { illustrations } from '../../data/illustrations';
+
+<Meta title="Brand/Mascot" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Brand"
+  title={<>A little character. <em>A lot of noodles.</em></>}
+  lead="The boy in the sunglasses. He welcomes people, hugs dumplings, rides the delivery scooter and says thank you."
+  chips={['11 SVG illustrations', '10 colour scenes', 'One red: #C63B16']}
+/>
+
+<Lead>
+  The mascot is drawn flat, in one red, with rounded outlines. He shows up where the brand needs warmth: the menu
+  sidebar, the catering page, the bag, the review card. One at a time, never as wallpaper.
+</Lead>
+
+## The illustration set
+
+Eleven drawings, saved as SVG with a transparent background, so they stay sharp at any size and sit on any brand colour.
+
+<Sample tone="check">
+  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 18 }}>
+    {illustrations.map((illustration) => (
+      <a key={illustration.id} href={`.${illustration.file}`} target="_blank" rel="noreferrer" style={{ textAlign: 'center', textDecoration: 'none', color: '#772622' }}>
+        <img src={`.${illustration.file}`} alt="" style={{ width: '100%', aspectRatio: '1', objectFit: 'contain' }} />
+        <div style={{ fontWeight: 650, fontSize: 13 }}>{illustration.title}</div>
+        <code style={{ fontSize: 10.5, background: 'none', border: 0, padding: 0 }}>{illustration.id}.svg</code>
+      </a>
+    ))}
+  </div>
+</Sample>
+
+<CardGrid>
+  <Card title="On different backgrounds" href="?path=/story/brand-asset-library--mascot" cta="Transparent" links={[['On cream', '?path=/story/brand-asset-library--mascot-on-cream'], ['On sage', '?path=/story/brand-asset-library--mascot-on-sage']]}>
+    The same set on a checkerboard, on cream and on sage.
+  </Card>
+  <Card title="In motion" href="?path=/story/brand-dumpling-mascot-motion--happy-hug" cta="Dumpling hug" links={[['Scooter ride', '?path=/story/brand-delivery-mascot-motion--scooter-ride'], ['Delivery badge', '?path=/story/brand-delivery-badge--scooter-seal']]}>
+    Two of the drawings move when tapped.
+  </Card>
+</CardGrid>
+
+## Keeping him the same
+
+<Points
+  items={[
+    ['Hair:', 'tousled, with two tufts on top.'],
+    ['Sunglasses:', 'rounded, with a cream glint in each lens. He never takes them off.'],
+    ['Face:', 'rounded ears, a small nose, a friendly curved mouth.'],
+    ['Build:', 'a large head, a hoodie, chunky hands.'],
+    ['Line:', 'flat shapes and rounded outlines. No shading, no gradients.'],
+    ['Colour:', 'brand red #C63B16 on the website; bright red #E94317 with cream on packaging.'],
+  ]}
+/>
+
+## The ten scenes
+
+The first mascot round, made on October 15, 2026. Each scene was drawn for a part of the menu or the website. These are the colour originals that the SVG set was traced from.
+
+<Gallery id="mascot-scenes" min={200} ratio="1 / 1" fit="contain" surface="white" />
+
+<Callout>
+  Use the SVG files on anything new. The scene images are pictures, not vectors: they cannot be recoloured and they
+  blur when enlarged.
+</Callout>
+
+</Page>

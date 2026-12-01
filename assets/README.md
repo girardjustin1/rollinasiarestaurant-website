@@ -1,17 +1,65 @@
-# Asset provenance
+# Where the pictures came from
 
-The source manifest records the approved Rollin’ Asia concept imagery generated in the earlier Higgsfield exploration. Optimized WebP copies are committed under public/images; the app never requires the source CDN. These are illustrative mockups, not photographs of the final dishes.
+A record of the source of every logo, drawing, photo and video on the [live website](https://rollinasiarestaurant.com).
 
-English and Chinese SVG logos preserve the supplied outlines, recolored to #C63B16. The current family portrait is the supplied `IMG_5738.HEIC`, showing Joy, her husband Marcus, and their son Leo sharing a meal at home. The web copies (`joy-marcus-leo.webp` and `joy-marcus-leo-small.webp`) are proportionally resized and encoded with source metadata removed; there is no generative editing or retouching. `family-photo.json` records provenance and output sizes. The earlier Joy-and-son portrait remains preserved as an unused asset. The functional SVG icon family in src/components/BrandIcon.tsx is drawn for this website, following the rounded line style of the earlier icon sheets.
+[← Back to the README](../README.md)
 
-The ten supplied brand illustrations and the existing noodle mascot are traced to single-color #C63B16 vector paths under public/illustrations. Their backgrounds and internal negative spaces are transparent; no bitmap data, cream fill, or blend effect is used. The original PNGs and earlier raster assets are preserved. Illustration sources are mapped in illustration-sources.json; illustrations.json records file dimensions, SHA-256 source hashes, SVG sizes, silhouette overlap, and transparent coverage. Standalone copies are also exported into the supplied brand-illustrations/svg folder.
+**Jump to:** [Logos](#logos) · [Family photo](#family-photo) · [Mascot drawings](#mascot-drawings) · [Icons](#icons) · [Food and catering photos](#food-and-catering-photos) · [Our story video](#our-story-video) · [The record files](#the-record-files)
 
-`mascot-dumplings.svg` retains the traced contours, with its detached heart and steam placed in named groups for a short hover/focus animation. Two smaller copies of the original heart appear only during the gesture. The standalone SVG embeds CSS and a playful caption; the website’s `DumplingMascot` component reuses these vector groups and adds keyboard/tap replay and Escape dismissal. Reduced motion keeps the drawing still. `scripts/dumpling-motion.mjs` is applied by the vector exporter so regenerating the artwork preserves the motion. No image or video generation is used for this animation.
+## Logos
 
-`mascot-delivery.svg` comes from `Create-ONE-new-standalone-brand-illustra (4).png`. Its 45 traced contours are retained, separating only the two detached speed lines and rear hub from the even-odd body. Brief wheel-detail marks appear only during a 1.8-second scooter ride. The resting binary silhouette is unchanged, and all original transparent cutouts remain empty. The standalone file embeds hover/focus animation with reduced-motion support; `DeliveryMascot` reuses the SVG fragments for keyboard/tap replay in the story seal and asset library. `scripts/delivery-motion.mjs` is included in future vector exports. The source PNG is unchanged; no image or video generation is used.
+- English and Chinese SVG logos keep the outlines that were supplied, recoloured to `#C63B16`.
+- Files: [`public/brand/`](../public/brand).
 
-Catering photography consists of four Higgsfield-generated tray compositions: the shared spread, noodles, appetizers, and entrées. `catering-generations.json` records the prompts, reference generation IDs, and result URLs. Optimized 1600px and 640px WebP versions are in `public/images`; `npm run assets:prepare` can restore them from `sources.json`. These are packaging and presentation concepts, not exact portion or recipe photographs.
+## Family photo
 
-The catering serving-tray and chili SVGs in `public/icons/rounded` are true vector copies of the supplied Rounded Originals sheet, extracted into the neighboring `brand-illustrations/rounded-originals` folder. Red is #C63B16 and all negative spaces are transparent. Catering dish names, prices, size labels, spice markers, contacts, and the three-day notice are transcribed from the restaurant-supplied catering menu. “Chiken Lab” is edited to “Chicken larb” to match its described dish. Guest yields and noodle tray pricing remain unspecified.
+- The portrait of Joy, her husband Marcus and their son Leo sharing a meal at home is the family’s own photo.
+- The web copies are resized and saved without the camera’s hidden details. Nothing was retouched or generated.
+- An earlier portrait is kept as an unused file.
+- Record: [`family-photo.json`](family-photo.json).
 
-The about-page background video is a silent 18-second selection from the supplied `video-about.mp4`, encoded as H.264 with fast-start metadata at `public/videos/about-kitchen-loop.mp4`. The original file is unchanged. A 720 × 900 crop frames the kitchen footage for the responsive hero and excludes the source captions in the selected shots. `assets/about-video.json` records source hash, timestamps, output size, poster, and design references. The still poster is `public/images/about-kitchen-poster.webp`. No generated or synthesized video is used.
+## Mascot drawings
+
+- **Eleven drawings**, traced from the supplied artwork into single-colour `#C63B16` SVG paths. Backgrounds and inner gaps are transparent.
+- Files: [`public/illustrations/`](../public/illustrations). The original PNGs are kept outside the repository.
+- **Dumpling mascot:** the traced drawing, with its heart and steam grouped for a short hover animation. Added by [`scripts/dumpling-motion.mjs`](../scripts/dumpling-motion.mjs).
+- **Delivery mascot:** the traced drawing, with its speed lines and wheel grouped for a short scooter ride. Added by [`scripts/delivery-motion.mjs`](../scripts/delivery-motion.mjs).
+- Neither animation uses generated images or video.
+- To trace the drawings again: `npm run assets:vectorize`.
+- Records: [`illustration-sources.json`](illustration-sources.json) and [`illustrations.json`](illustrations.json).
+
+## Icons
+
+- The working icons in [`BrandIcon.tsx`](../src/components/BrandIcon.tsx) were drawn for this website, in the rounded line style of the brand’s icon sheets.
+- The catering tray and chili icons in [`public/icons/rounded/`](../public/icons/rounded) are true vector copies from the supplied sheet.
+- Chili icons and their animation groups: [`heat-icons.json`](heat-icons.json).
+
+## Food and catering photos
+
+- **Generated, not photographed.** The food pictures are concept images made with Higgsfield. They are mockups, not photos of the final dishes or portions.
+- The web copies are saved in [`public/images/`](../public/images), so the site never depends on the original download links.
+- **Catering:** four generated tray pictures: the shared spread, noodles, appetizers and entrées.
+- To download the generated photos again: `npm run assets:prepare`.
+- Records: [`sources.json`](sources.json) and [`catering-generations.json`](catering-generations.json).
+
+The catering dish names, prices, portion labels, spice marks, contacts and the three-day notice are copied from the restaurant’s own catering menu. One spelling was corrected: “Chiken Lab” became “Chicken larb”, to match the dish it describes.
+
+## Our story video
+
+- An 18-second silent loop cut from the family’s own film. No generated footage.
+- A 720 × 900 crop frames the kitchen and leaves out the captions in the original.
+- File: `public/videos/about-kitchen-loop.mp4`. Still picture: `public/images/about-kitchen-poster.webp`.
+- The original film is unchanged and kept outside the repository.
+- Record: [`about-video.json`](about-video.json).
+
+## The record files
+
+| File                                                     | What it records                                   |
+| -------------------------------------------------------- | ------------------------------------------------- |
+| [`sources.json`](sources.json)                           | Each generated photo and where it was made        |
+| [`catering-generations.json`](catering-generations.json) | The four catering pictures and how they were made |
+| [`family-photo.json`](family-photo.json)                 | The family photo and its web sizes                |
+| [`illustration-sources.json`](illustration-sources.json) | Which drawing each mascot SVG was traced from     |
+| [`illustrations.json`](illustrations.json)               | Sizes and checks for each mascot SVG              |
+| [`heat-icons.json`](heat-icons.json)                     | The chili icons and their animation parts         |
+| [`about-video.json`](about-video.json)                   | The video cut: timings, size and still picture    |

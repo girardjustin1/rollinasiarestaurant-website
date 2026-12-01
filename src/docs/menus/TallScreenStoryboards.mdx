@@ -1,0 +1,199 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, Lead, Page, PageHeader, Points, Table } from '../components/Doc';
+import { libraryUrl } from '../library';
+
+export const frameTitles = ['Hello', 'Noodles and rice bowls', 'Dumplings', 'Crispy favorites and frozen packs'];
+
+export const Storyboard = ({ id, name, frames }) => (
+  <div
+    className="sb-unstyled"
+    style={{
+      display: 'grid',
+      gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+      gap: 16,
+      margin: '20px 0 12px',
+    }}
+  >
+    {frames.map(([onScreen, then], index) => {
+      const file = `${id}-f${index + 1}`;
+      return (
+        <figure key={file} style={{ margin: 0 }}>
+          <a
+            href={libraryUrl('tall-screen-frames', file)}
+            target="_blank"
+            rel="noreferrer"
+            style={{ display: 'block', border: '1px solid #d9b6a0' }}
+          >
+            <img
+              src={libraryUrl('tall-screen-on-wall', file)}
+              alt={`${name}, frame ${index + 1}: ${frameTitles[index]}, shown on the tall screen in the shop`}
+              loading="lazy"
+              style={{ display: 'block', width: '100%', height: 'auto' }}
+            />
+          </a>
+          <figcaption style={{ padding: '10px 2px 0', fontSize: 14, lineHeight: 1.45, color: '#772622' }}>
+            <div
+              style={{
+                fontSize: 11,
+                fontWeight: 650,
+                letterSpacing: '0.09em',
+                textTransform: 'uppercase',
+                color: '#b33217',
+              }}
+            >
+              Frame {index + 1} · {frameTitles[index]}
+            </div>
+            <div style={{ marginTop: 4 }}>{onScreen}</div>
+            <div style={{ marginTop: 6 }}>
+              <strong>{index === frames.length - 1 ? 'Then, back to the start: ' : 'Then: '}</strong>
+              {then}
+            </div>
+          </figcaption>
+        </figure>
+      );
+    })}
+  </div>
+);
+
+<Meta title="Menus & signage/Tall screen storyboards" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Menus & signage"
+  title={<>One tall screen, <em>five ways to fill it.</em></>}
+  lead="The framed TV on the shop wall stands upright. Each of the five livelier concepts is redrawn for that shape, as a short story in four frames."
+  chips={['One upright screen, 1080 × 1920', 'Four frames each', 'Generated sketches', '1 December 2026']}
+/>
+
+<Lead>
+  A tall screen is narrow, so the whole menu does not fit at a readable size in one go. Instead the screen takes turns:
+  a hello, then one part of the menu at a time. Every storyboard below uses the same four frames, so the five styles can
+  be compared like for like. The pictures are placed on the photo of the real wall. Select a frame to open it on its own.
+</Lead>
+
+## 1. Colour-block party
+
+<Storyboard
+  id="c1"
+  name="Colour-block party"
+  frames={[
+    ['The name, the mascot waving, and one steaming bowl.', 'the bands slide apart, left and right, and the noodle band slides in.'],
+    ['Noodles on top, the rice bowl underneath. A price badge on each.', 'the food drops out of frame and the dumpling band rises from the bottom.'],
+    ['The four dumplings in a grid, with the mascot hugging one.', 'the mascot ducks out and the next two bands slide in from opposite sides.'],
+    ['Three crispy dishes, then the frozen packs.', 'every band folds up into the red hello band.'],
+  ]}
+/>
+
+**How it moves:** bands slide in from the sides, food lands with a small bounce, price badges pop last.
+
+## 2. Comic strip
+
+<Storyboard
+  id="c2"
+  name="Comic strip"
+  frames={[
+    ['A comic cover: the name as the title and the mascot bursting out.', 'the page turns.'],
+    ['Two panels: noodles, then the rice bowl. The mascot reacts in speech bubbles.', 'the page turns. Each bubble pops a beat after its food appears.'],
+    ['The dumpling page.', 'the page turns.'],
+    ['Crispy favorites and the frozen packs, with a loud burst bubble.', 'the comic closes on its cover.'],
+  ]}
+/>
+
+**How it moves:** like turning the pages of a comic. Panels appear one at a time, then the speech bubbles pop.
+
+## 3. The noodle road
+
+<Storyboard
+  id="c3"
+  name="The noodle road"
+  frames={[
+    ['The whole route as a map: the mascot sets off on his scooter, with every stop signposted.', 'the screen follows him down the road to the first stop.'],
+    ['First stops: the noodles signpost, then rice bowls.', 'he rides on, and the screen keeps scrolling down.'],
+    ['The dumplings stop.', 'the road carries on downhill.'],
+    ['Last stops, and the end of the road: crispy favorites and frozen packs.', 'he rides off the bottom and comes back in at the top.'],
+  ]}
+/>
+
+**How it moves:** it is one long road. The screen scrolls down it without a cut, so each frame is the next stretch.
+
+## 4. Sticker sheet
+
+<Storyboard
+  id="c4"
+  name="Sticker sheet"
+  frames={[
+    ['The name, a big waving mascot sticker, and a few small ones.', 'the stickers peel off, one by one.'],
+    ['Noodle and rice bowl stickers, with starburst prices.', 'they peel away and the next set slaps on.'],
+    ['The four dumpling stickers.', 'peel, then slap.'],
+    ['Crispy favorites and the frozen packs.', 'the sheet clears and the big mascot sticker comes back.'],
+  ]}
+/>
+
+**How it moves:** stickers slap on one at a time with a little wobble, and peel off to leave.
+
+## 5. The wok star
+
+<Storyboard
+  id="c5"
+  name="The wok star"
+  frames={[
+    ['The chef mascot and a flaming wok, with the name above.', 'he tosses the wok and the food flies up the screen.'],
+    ['Noodles and the rice bowl land in cards above him.', 'another toss. The flames flare and the cards swap.'],
+    ['The dumplings fly up.', 'another toss.'],
+    ['Crispy favorites and the frozen packs.', 'the flames die down to the opening picture.'],
+  ]}
+/>
+
+**How it moves:** the chef stays at the bottom of the screen the whole time. Each toss of the wok sends the next dishes up.
+
+## Side by side on a tall screen
+
+<Table
+  head={['', 'Fits the tall shape', 'Reads from far', 'Mascot', 'Work to build']}
+  rows={[
+    ['1. Colour-block party', 'Very well. Bands stack naturally.', 'Best', 'Pops in at the edges', 'Least'],
+    ['2. Comic strip', 'Well. A comic page is tall already.', 'Good', 'In every panel, with speech', 'Medium'],
+    ['3. The noodle road', 'Very well. A road wants to be long.', 'Good', 'Rides through the whole story', 'Medium'],
+    ['4. Sticker sheet', 'Well', 'Good', 'Many poses', 'Least'],
+    ['5. The wok star', 'Well. The chef anchors the bottom.', 'Fair. The menu gets the least room.', 'The star of every frame', 'Most'],
+  ]}
+  caption="My reading of the sketches. Nothing here was measured on the real screen."
+/>
+
+## Timing
+
+<Points
+  items={[
+    ['Hello:', 'about 4 seconds.'],
+    ['Each menu frame:', 'about 10 seconds, long enough to read four dishes twice.'],
+    ['Whole loop:', 'about 35 seconds, so nobody waits long for the part they want.'],
+  ]}
+/>
+
+<Callout tone="caution" title="What is not real in these pictures">
+  The frames were made with an image generator, so each one is a sketch. Every price reads $00 because no price is
+  confirmed. The dish names were checked and are right on all twenty frames. The pictures leave out the Chinese names;
+  the built version takes them from the dish list. The yellow is not a brand colour yet. The mascot and the food vary a
+  little from frame to frame, which a built version would not do. Three slips to ignore: the sticker sheet’s dumpling
+  frame drops the apostrophe from the name, two hello frames show a price badge, and the noodle road’s hello frame
+  leaves frozen packs off its map.
+</Callout>
+
+<Callout title="How the pictures were placed">
+  The wall is your photo of the shop. Each frame is fitted to the four corners of the screen in that photo, so it sits at
+  the photo’s angle. The screen is a normal TV turned on its side: 1080 pixels wide and 1920 tall.
+</Callout>
+
+<Callout tone="owner" title="What we need from Joy">
+  A favourite, or two to combine. Also: is this tall screen the only one, or will there be wide screens above the
+  counter as well? One upright screen suits a hello and a rotating menu. The full menu at a glance still needs the wide
+  screens.
+</Callout>
+
+<CtaRow>
+  <Cta href="?path=/docs/menus-signage-tv-menu-concepts--docs">The five concepts on two wide screens</Cta>
+  <Cta href="?path=/docs/menus-signage-tv-signage-prototype--docs">The moving prototype</Cta>
+</CtaRow>
+
+</Page>

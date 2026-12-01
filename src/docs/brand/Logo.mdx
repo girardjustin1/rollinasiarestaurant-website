@@ -1,0 +1,78 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, DoDont, Lead, Page, PageHeader, Points, Sample, Table } from '../components/Doc';
+
+<Meta title="Brand/Logo" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Brand"
+  title={<>Two brush-lettered marks, <em>one name.</em></>}
+  lead="The English wordmark leads. The Chinese mark sits beside it on packaging and closes the website."
+  chips={['SVG', 'Supplied originals']}
+/>
+
+<Lead>
+  Both marks were supplied as finished artwork and are used exactly as drawn. They are never retyped in another font,
+  redrawn or stretched.
+</Lead>
+
+## English wordmark
+
+<Sample tone="cream" center style={{ padding: 56 }}>
+  <img src="./brand/logo-english.svg" alt="Rollin’ Asia English wordmark in red" style={{ width: 'min(520px, 100%)' }} />
+</Sample>
+
+<Sample tone="red" center style={{ padding: 56 }}>
+  <img src="./brand/logo-english-cream.svg" alt="Rollin’ Asia English wordmark in cream" style={{ width: 'min(520px, 100%)' }} />
+</Sample>
+
+## Chinese mark
+
+<Sample tone="cream" center style={{ padding: 56 }} caption="Used large and quiet, as a seal: at the foot of the website and on packaging. It never replaces the English wordmark where a customer needs to read the name.">
+  <img src="./brand/logo-chinese.svg" alt="Rollin’ Asia Chinese brush mark" style={{ width: 'min(520px, 100%)' }} />
+</Sample>
+
+## Files
+
+<Table
+  head={['File', 'Colour', 'Use it on']}
+  rows={[
+    [<code>public/brand/logo-english.svg</code>, 'Red', 'Cream and white backgrounds'],
+    [<code>public/brand/logo-english-cream.svg</code>, 'Cream', 'Red and oxblood backgrounds, and photos'],
+    [<code>public/brand/logo-chinese.svg</code>, 'Red', 'Cream backgrounds, as a seal'],
+    [<code>public/brand/favicon.svg</code>, 'Red on cream', 'The browser tab'],
+  ]}
+/>
+
+<CtaRow>
+  <Cta href="./brand/logo-english.svg">English, red</Cta>
+  <Cta href="./brand/logo-english-cream.svg">English, cream</Cta>
+  <Cta href="./brand/logo-chinese.svg">Chinese</Cta>
+</CtaRow>
+
+## Rules
+
+<Points
+  items={[
+    ['Two colours only.', 'Red on cream, or cream on red or oxblood.'],
+    ['Give it room.', 'Keep clear space around the mark at least as tall as the letter R.'],
+    ['Keep it readable.', 'On the website header the wordmark is 165 to 200 pixels wide. Do not use it narrower than 150.'],
+    ['One mark per view.', 'The English wordmark appears once at the top. Do not repeat it as decoration.'],
+  ]}
+/>
+
+<DoDont
+  rule="Backgrounds"
+  doSample={<div style={{ padding: 22, background: '#C63B16' }}><img src="./brand/logo-english-cream.svg" alt="" style={{ width: 200 }} /></div>}
+  doNote="Cream wordmark on a flat red field."
+  dontSample={<div style={{ padding: 22, background: '#828849' }}><img src="./brand/logo-english.svg" alt="" style={{ width: 200 }} /></div>}
+  dontNote="Red on olive, or on any colour outside the palette. It vibrates and loses contrast."
+/>
+
+<Callout tone="caution" title="Generated pictures draw the logo by eye">
+  In the generated photos and mockups, the wordmark and the Chinese mark were redrawn by the image model. They are close,
+  not exact, and small Chinese characters can be wrong. Real packaging and print must be set from the SVG files above.
+</Callout>
+
+</Page>

@@ -1,0 +1,82 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, DoDont, Lead, Page, PageHeader, Sample, Swatch, SwatchGrid, Table } from '../components/Doc';
+
+<Meta title="Foundations/Colour" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Foundations"
+  title={<>Cream, red <em>and a little oxblood.</em></>}
+  lead="Two colours do most of the work: a warm cream and a strong red. Oxblood carries the small print. Everything else is a supporting player."
+/>
+
+## The palette
+
+<SwatchGrid>
+  <Swatch name="Cream" hex="#F8F0DD" token="--cream" role="The paper. Page backgrounds, and text on red." light />
+  <Swatch name="Brand red" hex="#C63B16" token="--brand-red" role="Large red areas, and the mascot’s single ink." />
+  <Swatch name="Bright red" hex="#E94317" token="--red" role="The original logo red. Packaging, print and fine rules." />
+  <Swatch name="Red ink" hex="#B33217" token="--red-ink" role="Headings, links and buttons on cream." />
+  <Swatch name="Oxblood" hex="#772622" token="--oxblood" role="Body text, and the darkest bands." />
+  <Swatch name="Warm white" hex="#FFFDF7" token="--white" role="Cards and tables that sit on cream." light />
+  <Swatch name="Line" hex="#D9B6A0" token="--line" role="Thin dividing rules and borders." light />
+  <Swatch name="Olive" hex="#828849" token="--olive" role="A small accent. Never text." />
+</SwatchGrid>
+
+## Three reds, three jobs
+
+There are three reds, and each has one job. Brand red fills large areas and draws the mascot. Bright red is the original logo colour and belongs on packaging and print. Red ink is a darker red for text and buttons on cream, because the brighter reds are too faint for small type.
+
+Body text is oxblood on cream, never black. Cream text sits on brand red or oxblood. Olive is an accent for a small detail and is never used for text.
+
+<Sample tone="cream">
+  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16 }}>
+    <div style={{ padding: 24, background: '#C63B16', color: '#F8F0DD' }}>
+      <div style={{ fontFamily: 'var(--serif)', fontSize: 30, lineHeight: 1.1 }}>Bring a little Joy home.</div>
+      <div style={{ marginTop: 8, fontSize: 14 }}>Cream on brand red</div>
+    </div>
+    <div style={{ padding: 24, background: '#F8F0DD', color: '#B33217', border: '1px solid #D9B6A0' }}>
+      <div style={{ fontFamily: 'var(--serif)', fontSize: 30, lineHeight: 1.1 }}>Good noodles. Good mood.</div>
+      <div style={{ marginTop: 8, fontSize: 14, color: '#772622' }}>Red ink heading, oxblood text</div>
+    </div>
+    <div style={{ padding: 24, background: '#772622', color: '#F8F0DD' }}>
+      <div style={{ fontFamily: 'var(--serif)', fontSize: 30, lineHeight: 1.1 }}>Good things are rollin’.</div>
+      <div style={{ marginTop: 8, fontSize: 14 }}>Cream on oxblood</div>
+    </div>
+  </div>
+</Sample>
+
+## How readable each pairing is
+
+Contrast is measured as a ratio. Small text needs 4.5 to 1 or more. Large headings need 3 to 1.
+
+<Table
+  head={['Text', 'Background', 'Contrast', 'Use it for']}
+  rows={[
+    ['Oxblood #772622', 'Cream', '8.9 : 1', 'All body text'],
+    ['Red ink #B33217', 'Cream', '5.5 : 1', 'Headings, links, buttons, small labels'],
+    ['Brand red #C63B16', 'Cream', '4.6 : 1', 'Headings and illustration. Just passes for small text; prefer red ink'],
+    ['Bright red #E94317', 'Cream', '3.5 : 1', 'Large type, logos and rules only'],
+    ['Cream #F8F0DD', 'Brand red', '4.6 : 1', 'Headings and short lines on red'],
+    ['Cream #F8F0DD', 'Oxblood', '8.9 : 1', 'Any text on oxblood'],
+    ['Cream #F8F0DD', 'Bright red', '3.5 : 1', 'Large type only'],
+    ['Olive #828849', 'Cream', '3.3 : 1', 'Decoration only'],
+  ]}
+  caption="Calculated from the hex values with the standard contrast formula."
+/>
+
+<DoDont
+  rule="Small red text"
+  doSample={<span style={{ color: '#B33217', fontWeight: 650 }}>Take a closer look →</span>}
+  doNote="Red ink for links and labels on cream."
+  dontSample={<span style={{ color: '#E94317', fontWeight: 650 }}>Take a closer look →</span>}
+  dontNote="Bright red is too faint at this size."
+/>
+
+<Callout>
+  The values live in <code>src/styles/global.css</code>. Storybook’s own frame repeats them in{' '}
+  <code>.storybook/theme.ts</code>, so change both together.
+</Callout>
+
+</Page>

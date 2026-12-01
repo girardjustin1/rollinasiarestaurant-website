@@ -1,0 +1,54 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Card, CardGrid, Lead, Page, PageHeader, Points, Sample } from '../components/Doc';
+
+<Meta title="Foundations/Shape & motion" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Foundations"
+  title={<>Square corners. <em>Small moves.</em></>}
+  lead="The look is flat and hard-edged. The movement is small and friendly."
+/>
+
+## Shape
+
+<Lead>
+  Buttons, cards and photos have square corners. Only the mascot seals and a few badges are round. Thin lines in a soft
+  tan divide sections, and the flowing noodle lines add movement where a page needs it.
+</Lead>
+
+<Sample live tone="cream">
+  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 28, alignItems: 'center' }}>
+    <a className="button" href="#shape" target="_self">View the menu</a>
+    <a className="button button--outline" href="#shape" target="_self" style={{ color: '#B33217' }}>Explore catering</a>
+    <img src="./illustrations/mascot-noodles.svg" alt="" style={{ width: 96, height: 96, padding: 10, borderRadius: '50%', background: '#fffdf7', border: '1px solid #D9B6A0' }} />
+    <svg viewBox="0 0 400 90" width="260" height="60" fill="none" aria-hidden="true">
+      <path d="M0 30C60 80 120-10 200 30S340 80 400 30" stroke="#C63B16" strokeWidth="14" />
+      <path d="M0 62C60 112 120 22 200 62S340 112 400 62" stroke="#C63B16" strokeWidth="5" />
+    </svg>
+  </div>
+</Sample>
+
+<Points
+  items={[
+    ['Square corners', 'on buttons, inputs, cards and photos.'],
+    ['Round', 'only for mascot seals, the delivery badge and the dot in the category bar.'],
+    ['One-pixel rules', 'in tan to divide rows and sections. A two-pixel red rule sits under a section heading.'],
+    ['Noodle lines', 'in three weights, flowing between the photo and the text of a hero.'],
+    ['No shadows', 'and no gradients. Depth comes from colour blocks and photography.'],
+  ]}
+/>
+
+## Motion
+
+Movement is small and friendly. A button fills with colour from the bottom when you point at it. The mascots wiggle, hug a dumpling or ride a scooter when tapped. The slogan strip rolls slowly. Anyone who has asked their device for less motion sees all of it stand still, and nothing on a page depends on movement to be understood.
+
+<CardGrid>
+  <Card title="The dumpling hug" href="?path=/story/brand-dumpling-mascot-motion--happy-hug" cta="Play it">A bounce, a squeeze and a small heart.</Card>
+  <Card title="The scooter ride" href="?path=/story/brand-delivery-mascot-motion--scooter-ride" cta="Play it">The delivery mascot rides off and comes back.</Card>
+  <Card title="Chili heat" href="?path=/docs/components-chili-animations--docs" cta="See the peppers">Peppers dance to show how spicy a dish is.</Card>
+  <Card title="Buttons and links" href="?path=/story/components-menu-system--header" cta="Try the header">The red fill that rises on hover and on keyboard focus.</Card>
+</CardGrid>
+
+</Page>

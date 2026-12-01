@@ -1,0 +1,84 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Gallery, Lead, Page, PageHeader, Points, Sample, Table } from '../components/Doc';
+
+<Meta title="Packaging/Takeaway packaging" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Packaging"
+  title={<>A little Joy, <em>packed to go.</em></>}
+  lead="The bins, bowls, boxes, trays and bags the food leaves in."
+  chips={['10 container mockups', '8 photographs with food', 'Concepts, not print-ready']}
+/>
+
+<Lead>
+  Rollin’ Asia is takeout first, so the packaging is the brand most people hold. One system runs across every piece: the
+  red brush wordmark, the Chinese mark, a round mascot seal and the flowing noodle lines, in red and cream.
+</Lead>
+
+<Sample tone="white" style={{ padding: 0 }}>
+  <img src="./library/packaging-system/08-the-whole-family.webp" alt="The whole Rollin’ Asia packaging family in a row" style={{ display: 'block', width: '100%' }} />
+</Sample>
+
+## What goes on every piece
+
+<Points
+  items={[
+    ['The wordmark,', 'in red on cream or cream on red. It is the largest thing on the pack.'],
+    ['The Chinese mark,', 'small, beside or under the wordmark.'],
+    ['One mascot seal,', 'round, usually on the lid or the sticker that closes the bag.'],
+    ['Noodle lines,', 'three flowing lines near the base or along a sleeve.'],
+    ['Two colours:', 'bright red #E94317 and cream #F8F0DD. Oxblood #772622 only for small print.'],
+    ['Nothing else.', 'No dish names, no dietary claims and no extra Chinese text printed on the pack.'],
+  ]}
+/>
+
+## The containers
+
+Ten mockups of the empty containers, made on December 1, 2026. Each shows a container closed and open, so the print area is clear.
+
+<Gallery id="packaging-system" min={320} ratio="3 / 2" />
+
+## Which container for which dish
+
+<Table
+  head={['Container', 'Used for', 'Brand goes on']}
+  rows={[
+    ['Round noodle bowl, three sizes', 'Shaanxi mixed noodles, Zha jiang mian', 'Lid seal, band around the bowl'],
+    ['Rectangular meal bin', 'Lu rou fan with egg, chicken katsu', 'Printed sleeve, lid seal'],
+    ['Folding dumpling box', 'Pork, beef, vegetable and bok choy dumplings', 'Lid and both long sides'],
+    ['Foil tray with paper lid', 'Pork tonkatsu', 'The paper lid'],
+    ['Vented carton', 'Fried chicken', 'All four sides'],
+    ['Frozen pouch with window', 'Frozen dumpling packs', 'Front panel'],
+    ['Foil catering trays, half and full', 'Catering orders', 'Paper lid and belly band'],
+    ['Carrier bags, small and large', 'Every order', 'Front panel and sticker seal'],
+    ['Sauce pots, chopstick sleeve, napkin, cup', 'Extras', 'A seal or the wordmark, one each'],
+  ]}
+  caption="A proposal that follows the generated pictures. The real pairing depends on what the supplier stocks."
+/>
+
+## With food
+
+The eight packaging photographs from October 15, 2026, with the dishes inside.
+
+<Gallery id="packaging" min={320} ratio="3 / 2" />
+
+## From mockup to real packaging
+
+<Points
+  items={[
+    ['Choose the stock containers', 'with the supplier and get their exact sizes and print areas.'],
+    ['Start with stickers and sleeves.', 'A round seal sticker, a belly band and a stamped bag brand plain stock containers at low cost.'],
+    ['Draw the artwork from the SVG logos,', 'never from these pictures.'],
+    ['Ask for a printed proof', 'and check the red against #E94317 before a full run.'],
+    ['Check food-contact rules', 'for inks and liners with the supplier.'],
+  ]}
+/>
+
+<Callout tone="caution" title="Generated mockups">
+  The container shapes are invented by the image model and may not match anything a supplier sells. Small Chinese
+  characters in the pictures can be wrong. Treat these as a brief for a packaging supplier, not as artwork.
+</Callout>
+
+</Page>

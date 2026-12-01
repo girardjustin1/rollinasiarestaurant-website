@@ -1,0 +1,68 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Card, CardGrid, Gallery, Lead, Page, PageHeader, Points, Table } from '../components/Doc';
+
+<Meta title="Packaging/Review cards" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Packaging"
+  title={<>A little review. <em>A lot of Joy.</em></>}
+  lead="Five small print pieces that go in or on the bag and ask for a Google review."
+  chips={['5 concepts', 'QR squares are placeholders']}
+/>
+
+<Lead>
+  A new restaurant needs reviews, and the moment after a good meal is the best time to ask. Each piece carries a short
+  thank-you, the mascot and a QR code that opens the Google review form.
+</Lead>
+
+<Gallery id="review-cards" min={320} fit="contain" surface="white" />
+
+## The five formats
+
+<Table
+  head={['Piece', 'Size', 'Headline', 'Good for']}
+  rows={[
+    ['Receipt footer', '80 mm wide, one colour', 'Thanks for rolling with us.', 'The simplest start, if the till printer can print a picture'],
+    ['Bag sticker', '3 × 3 inches', 'A little review. A lot of Joy.', 'The most visible on a plain paper bag'],
+    ['Bag hangtag', '2.5 × 4.5 inches', 'How did we roll?', 'A playful touch; needs tags and time to attach'],
+    ['Two-sided insert', '4 × 6 inches', 'Made with Joy. / Tell us how it was.', 'First orders and catering'],
+    ['Bilingual mini card', '3.5 × 2 inches', 'Your thoughts mean a lot.', 'English and Simplified Chinese in one card'],
+  ]}
+/>
+
+Our starting suggestion is the sticker with the receipt footer: the sticker for the look, the receipt as an everyday reminder. That is a design opinion, not something we have measured.
+
+## Rules for asking
+
+<Points
+  items={[
+    ['Ask everyone the same way.', 'Google does not allow asking only happy customers.'],
+    ['Offer nothing in return.', 'No discount, free item or prize for a review.'],
+    ['Honest thoughts welcome.', 'The wording invites a review, not a five-star review.'],
+  ]}
+/>
+
+## Before printing
+
+<Points
+  items={[
+    ['Make a real QR code', 'from the review link in src/data/business.ts. The squares in these pictures do not work.'],
+    ['Scan the printed proof', 'on an iPhone and an Android phone.'],
+    ['Keep the code dark on a light background,', 'with clear space around it, away from folds and staples.'],
+    ['Redraw the artwork', 'from the SVG logos and typed text.'],
+  ]}
+/>
+
+<CardGrid>
+  <Card title="The same ask on the website" status="hold" href="?path=/story/concepts-google-reviews--menu-sign-off" cta="See the three placements">
+    Three places on the website can show a review prompt. They are built and switched off.
+  </Card>
+</CardGrid>
+
+<Callout tone="caution" title="Concepts, not print-ready">
+  Sizes are proposals and must be checked against the printer and the till.
+</Callout>
+
+</Page>

@@ -74,6 +74,8 @@ describe('English and Simplified Chinese', () => {
   });
 
   it('translates the open signup and feedback without losing an email draft', async () => {
+    // The countdown only shows before the November 3, 2026 opening.
+    vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-10-16T12:00:00-04:00'));
     const user = userEvent.setup();
     render(
       <>

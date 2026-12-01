@@ -1,0 +1,44 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Card, CardGrid, Lead, Page, PageHeader, Table } from '../components/Doc';
+
+<Meta title="Marketing/Overview" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Marketing"
+  title={<>Out in <em>the world.</em></>}
+  lead="The pictures people see before they ever reach the counter: a shared link, an Instagram post, the Google listing."
+/>
+
+<Lead>
+  Everything here is built from the same parts as the rest of the brand: the red and cream, the brush wordmark, the mascot
+  and the food pictures.
+</Lead>
+
+<CardGrid min={300}>
+  <Card tone="paper" eyebrow="When a link is shared" title="Link banners" status="done" statusLabel="In use" image="./library/sharing-banners/01-good-food-good-mood-thumb.webp" imageAlt="The Good food. Good mood. link banner" imageRatio="1200 / 633" href="?path=/docs/marketing-link-banners--docs" cta="See the banners">
+    The picture that appears when the website is shared in a message or on social media.
+  </Card>
+  <Card tone="paper" eyebrow="Social" title="Instagram" status="draft" image="./library/instagram/01-slurp-into-a-good-mood-thumb.webp" imageAlt="An Instagram post concept with the mascot and a noodle bowl" imageRatio="1200 / 633" href="?path=/docs/marketing-instagram--docs" cta="See the posts">
+    Five portrait posts with captions.
+  </Card>
+  <Card tone="paper" eyebrow="Google" title="Business Profile" status="owner" image="./library/google-profile/cover-01-noodles-thumb.webp" imageAlt="The Google Business Profile cover picture" imageRatio="1200 / 633" href="?path=/docs/marketing-google-business-profile--docs" cta="See the pictures">
+    The logo and cover for Google Search and Maps.
+  </Card>
+</CardGrid>
+
+## Where each piece is used
+
+<Table
+  head={['Piece', 'Size', 'Where it shows', 'Status']}
+  rows={[
+    ['Link banner', '1200 × 633', 'Messages, Facebook, X, Slack and other link previews', 'Live on every page'],
+    ['Instagram post', '3 : 4 portrait', '@rolling_asia_woburn', 'Concepts'],
+    ['Google logo', '720 × 720', 'Google Search and Maps', 'Chosen; upload from the Business Profile'],
+    ['Google cover', '1600 × 900', 'Google Search and Maps', 'Chosen; upload from the Business Profile'],
+    ['Review cards', 'Five sizes', 'In or on the takeaway bag', 'Concepts, under Packaging'],
+  ]}
+/>
+
+</Page>
