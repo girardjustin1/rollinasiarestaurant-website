@@ -832,6 +832,58 @@
     ]
   },
   {
+    "id": "tv-menu-concepts",
+    "title": "TV menu concepts, livelier",
+    "made": "2026-12-01",
+    "items": [
+      {
+        "name": "01-colour-block-party",
+        "title": "Colour-block party",
+        "note": "Bold bands of red, yellow and cream, one food group per band, big tubs of food and a round price badge on every dish. The mascot slurps, hugs a dumpling and gives a thumbs-up.",
+        "group": "Two screens",
+        "jobId": "3b9e69fe-d7c0-4292-8303-44447781cf3f",
+        "width": 2000,
+        "height": 858
+      },
+      {
+        "name": "02-comic-strip",
+        "title": "Comic strip",
+        "note": "Each food group is a comic panel with halftone dots. The mascot reacts in a speech bubble: Slurp, Yum, So good, Crunch.",
+        "group": "Two screens",
+        "jobId": "dc7731cd-ba3e-4c48-8f48-31ab1277cabf",
+        "width": 2000,
+        "height": 858
+      },
+      {
+        "name": "03-the-noodle-road",
+        "title": "The noodle road",
+        "note": "One noodle runs across both screens like a road. The mascot rides it on a scooter, and each food group is a signpost stop along the way.",
+        "group": "Two screens",
+        "jobId": "dd8aa859-cc6f-430f-8a9a-8fdb0db1294c",
+        "width": 2000,
+        "height": 858
+      },
+      {
+        "name": "04-sticker-sheet",
+        "title": "Sticker sheet",
+        "note": "Everything is a sticker on a cream sheet: dishes, ribbon headings, starburst prices and six mascot poses. The lightest and friendliest of the five.",
+        "group": "Two screens",
+        "jobId": "089a8031-98b2-4605-885d-64bc7ddd719d",
+        "width": 2000,
+        "height": 858
+      },
+      {
+        "name": "05-the-wok-star",
+        "title": "The wok star",
+        "note": "A giant chef mascot tosses noodles and dumplings out of a flaming wok across the join between the two screens. The menu sits in cream cards at the two ends.",
+        "group": "Two screens",
+        "jobId": "6ff2393f-1f12-42d3-b0fe-12155c08992f",
+        "width": 2000,
+        "height": 858
+      }
+    ]
+  },
+  {
     "id": "printed-menu",
     "title": "Fold-out printed menu",
     "made": "2026-10-19",

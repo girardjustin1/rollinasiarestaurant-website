@@ -1,0 +1,1868 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Rollin’ Asia · TV signage prototype</title>
+    <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml" />
+    <!--
+      A standalone prototype of the in-store TV signage: a small playlist engine, several
+      layouts, animated transitions and the "what if" cases (happy hour, a new dish, a sale,
+      a sold-out dish, orders ready, closing time). Open this file in a browser; nothing is
+      fetched from the internet. Offers, hours and prices here are SAMPLES, not real ones.
+    -->
+    <style>
+      @font-face {
+        font-family: 'DM Sans';
+        src: url('assets/fonts/dm-sans-latin-wght-normal.woff2') format('woff2');
+        font-weight: 100 1000;
+      }
+      @font-face {
+        font-family: 'DM Serif Display';
+        src: url('assets/fonts/dm-serif-display-latin-400-normal.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'DM Serif Display';
+        font-style: italic;
+        src: url('assets/fonts/dm-serif-display-latin-400-italic.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Anton';
+        src: url('assets/fonts/anton-latin-400-normal.woff2') format('woff2');
+      }
+      :root {
+        --cream: #f8f0dd;
+        --red: #e94317;
+        --brand-red: #c63b16;
+        --red-ink: #b33217;
+        --oxblood: #772622;
+        --yolk: #f5b82e;
+        --line: #d9b6a0;
+        --white: #fffdf7;
+        --serif: 'DM Serif Display', Georgia, serif;
+        --sans: 'DM Sans', Arial, sans-serif;
+        --poster: 'Anton', Impact, sans-serif;
+        --speed: 1;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--oxblood);
+        background: #1f1917;
+        font-family: var(--sans);
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+      }
+
+      /* ------------------------------------------------------------ The wall */
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      .bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 6px 24px;
+        padding: 14px 24px 12px;
+        color: var(--cream);
+      }
+      .bar h1 {
+        margin: 0;
+        font: 400 22px var(--serif);
+      }
+      .bar p {
+        margin: 0;
+        font-size: 13px;
+        opacity: 0.85;
+      }
+      .wall {
+        display: grid;
+        grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+        gap: 1.2%;
+        padding: 26px 24px 18px;
+        background: linear-gradient(#3a302c, #2b2320);
+      }
+      .tv {
+        container-type: inline-size;
+        padding: 0.9%;
+        border-radius: 6px;
+        background: #0c0a09;
+        box-shadow: 0 18px 40px rgb(0 0 0 / 50%);
+      }
+      .screen {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        background: var(--cream);
+        font-size: calc(100cqw / 192); /* 1em = 10px on a 1920px TV */
+        line-height: 1.2;
+      }
+      .screen :where(p, h2, ul, figure) {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .screen b {
+        font-weight: inherit;
+      }
+      .screen img {
+        display: block;
+      }
+      .layer {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: var(--cream);
+      }
+      /* A takeover: one picture that runs across every screen. Each screen shows its own slice. */
+      .span {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: calc(var(--n) * 100cqw);
+        height: 100%;
+        transform: translateX(calc(var(--i) * -100cqw));
+      }
+      .scene,
+      .bg {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      /* The background runs across the wall; the words and pictures stay inside one screen each,
+         so nothing important is cut by the gap between two TVs. */
+      .cells {
+        position: absolute;
+        inset: 0 0 6em;
+        display: grid;
+        grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+      }
+      .cells.full {
+        inset: 0;
+      }
+      .cell {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        min-width: 0;
+        padding: 6em 9em;
+        overflow: hidden;
+      }
+      .cell.center {
+        align-items: center;
+        text-align: center;
+      }
+      .cell.row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 6em;
+      }
+      .cell.photo {
+        padding: 0;
+      }
+      .cell.photo img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        animation: kenburns calc(12s / var(--speed)) ease-out both;
+      }
+      .cell.red {
+        color: var(--cream);
+        background: var(--brand-red);
+      }
+      .cell.cream {
+        color: var(--oxblood);
+        background: var(--cream);
+      }
+      .cell.yolk {
+        color: var(--oxblood);
+        background: var(--yolk);
+      }
+      .zh {
+        font-family: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+      }
+      .sample {
+        position: absolute;
+        top: 2em;
+        right: 2em;
+        z-index: 5;
+        padding: 0.45em 0.9em;
+        color: var(--cream);
+        background: rgb(0 0 0 / 60%);
+        font-size: 2.2em;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      body.no-sample .sample {
+        display: none;
+      }
+
+      /* ---------------------------------------------------- Shared pieces */
+      .eyebrow {
+        font-size: 3.6em;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        animation: rise calc(0.6s / var(--speed)) ease both;
+      }
+      .h-serif {
+        margin-top: 0.08em;
+        font: 400 19em/0.98 var(--serif);
+        letter-spacing: -0.03em;
+        animation: rise calc(0.7s / var(--speed)) ease 0.1s both;
+      }
+      .h-serif .alt {
+        display: block;
+        margin-top: 0.45em;
+        font-size: 0.3em;
+        letter-spacing: 0;
+      }
+      .h-poster {
+        font: 400 13em/0.92 var(--poster);
+        text-transform: uppercase;
+      }
+      .line {
+        max-width: 26em;
+        margin-top: 0.8em;
+        font-size: 5.4em;
+        line-height: 1.25;
+        animation: rise calc(0.7s / var(--speed)) ease 0.22s both;
+      }
+      .line.big {
+        max-width: 15em;
+        margin-top: 0.5em;
+        font: 400 10.5em/1.08 var(--serif);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6em;
+        margin-top: 1.1em;
+        font-size: 3.6em;
+        font-weight: 700;
+      }
+      .chips span {
+        padding: 0.4em 0.8em;
+        border: 0.08em solid currentColor;
+      }
+      .price {
+        display: inline-grid;
+        place-items: center;
+        flex: none;
+        min-width: 3.1em;
+        padding: 0.18em 0.5em;
+        border-radius: 0.5em;
+        color: var(--oxblood);
+        background: var(--yolk);
+        font: 400 1em var(--poster);
+        letter-spacing: 0.02em;
+        transform-origin: 50% 80%;
+        animation: pop calc(0.55s / var(--speed)) cubic-bezier(0.3, 1.6, 0.5, 1) 0.3s both;
+      }
+      .price.dark {
+        color: var(--cream);
+        background: var(--oxblood);
+      }
+      .price.lg {
+        margin-top: 0.5em;
+        font-size: 10em;
+      }
+      .stamp {
+        display: none;
+        flex: none;
+        padding: 0.2em 0.6em;
+        border: 0.14em solid currentColor;
+        color: var(--red-ink);
+        font: 400 1em/1.05 var(--poster);
+        letter-spacing: 0.08em;
+        text-align: center;
+        text-transform: uppercase;
+        transform: rotate(-7deg);
+        animation: slam calc(0.5s / var(--speed)) cubic-bezier(0.2, 1.8, 0.4, 1) both;
+      }
+      .soldout .price {
+        display: none;
+      }
+      .soldout .stamp {
+        display: inline-block;
+      }
+      .soldout .ph,
+      .soldout .dname {
+        opacity: 0.4;
+        filter: grayscale(0.8);
+      }
+      /* The mascot is one-colour line art. On a coloured ground it sits on a round "sticker". */
+      .sticker {
+        flex: none;
+        width: var(--w, 30em);
+        height: var(--w, 30em);
+        padding: calc(var(--w, 30em) * 0.1);
+        border-radius: 50%;
+        background: var(--cream);
+        box-shadow: 0 1.2em 0 rgb(0 0 0 / 16%);
+        object-fit: contain;
+        animation: bob calc(3s / var(--speed)) ease-in-out infinite;
+      }
+      .sticker.yolk {
+        background: var(--yolk);
+      }
+      .sticker.corner {
+        position: absolute;
+        right: 5em;
+        bottom: 5em;
+      }
+      .sticker.hop {
+        animation: hop calc(1.4s / var(--speed)) ease-in-out infinite;
+      }
+      .inv {
+        filter: brightness(0) invert(1) sepia(0.3);
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: scale(0.2) rotate(-18deg);
+        }
+      }
+      @keyframes slam {
+        from {
+          opacity: 0;
+          transform: scale(2.6) rotate(-18deg);
+        }
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(2.4em);
+        }
+      }
+      @keyframes bob {
+        50% {
+          transform: translateY(-1.2em) rotate(-3deg);
+        }
+      }
+      @keyframes hop {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-4deg);
+        }
+        50% {
+          transform: translateY(-3em) rotate(5deg);
+        }
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes kenburns {
+        from {
+          transform: scale(1.02) translateX(-1%);
+        }
+        to {
+          transform: scale(1.14) translateX(1.5%);
+        }
+      }
+
+      /* ---------------------------------------------- Scene: classic menu */
+      .classic {
+        position: absolute;
+        inset: 0 0 6em;
+        display: grid;
+        grid-template-rows: 9em minmax(0, 1fr);
+      }
+      .classic .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 4.5em;
+        color: var(--cream);
+        background: var(--brand-red);
+      }
+      .classic .top img {
+        height: 4.8em;
+      }
+      .classic .top p {
+        font-size: 2.6em;
+        font-weight: 650;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .classic .cols {
+        display: grid;
+        grid-auto-columns: minmax(0, 1fr);
+        grid-auto-flow: column;
+        min-height: 0;
+      }
+      .classic section {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 0;
+        padding: 3em 4.5em 2.5em;
+        border-right: 0.1em solid var(--line);
+      }
+      .classic section:last-child {
+        border-right: 0;
+      }
+      .classic h2 {
+        padding-bottom: 0.18em;
+        border-bottom: 0.03em solid var(--red-ink);
+        color: var(--red-ink);
+        font: 400 8em/1 var(--serif);
+        letter-spacing: -0.03em;
+      }
+      .classic h2 .alt {
+        margin-left: 0.5em;
+        color: var(--oxblood);
+        font-size: 0.38em;
+        letter-spacing: 0;
+      }
+      .classic ul {
+        display: grid;
+        flex: 1;
+        grid-auto-rows: minmax(0, 1fr);
+        min-height: 0;
+      }
+      .classic li {
+        display: grid;
+        grid-template-columns: var(--img) minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 2.5em;
+        min-height: 0;
+        border-bottom: 0.1em solid var(--line);
+        animation: rise calc(0.6s / var(--speed)) ease both;
+        animation-delay: calc(var(--k) * 0.09s / var(--speed));
+      }
+      .classic li:last-child {
+        border-bottom: 0;
+      }
+      .classic .ph {
+        width: var(--img);
+        height: var(--img);
+        overflow: hidden;
+      }
+      .classic .ph img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .classic .dname {
+        font: 400 5em/1.08 var(--serif);
+      }
+      .classic .dname .alt {
+        display: block;
+        margin-top: 0.25em;
+        font-size: 0.5em;
+      }
+      .classic .note {
+        margin-top: 0.35em;
+        font-size: 2.7em;
+      }
+      .classic .price {
+        font-size: 4.6em;
+      }
+      .classic .stamp {
+        font-size: 2.6em;
+      }
+      /* A group with one dish gets one big picture. */
+      .classic .solo li {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: minmax(0, 1fr) auto;
+        gap: 2em 2.5em;
+        padding-top: 2.5em;
+      }
+      .classic .solo .ph {
+        position: relative;
+        grid-column: 1 / -1;
+        width: 100%;
+        height: 100%;
+      }
+      .classic .solo .ph img {
+        position: absolute;
+        inset: 0;
+      }
+      .cols-1 section {
+        padding: 4em 7em 3em;
+      }
+      .cols-1 h2 {
+        font-size: 10em;
+      }
+      .cols-1 li {
+        gap: 5em;
+      }
+      .cols-1 .dname {
+        font-size: 7.4em;
+      }
+      .cols-1 .note {
+        font-size: 3.8em;
+      }
+      .cols-1 .price {
+        font-size: 6.4em;
+      }
+      .cols-3 section {
+        padding: 3em 3.5em 2.5em;
+      }
+      .cols-3 h2 {
+        font-size: 6.2em;
+      }
+      .cols-3 h2 .alt {
+        display: block;
+        margin: 0.3em 0 0;
+      }
+      .cols-3 li {
+        gap: 2em;
+      }
+      .cols-3 .dname {
+        font-size: 3.7em;
+      }
+      .cols-3 .note {
+        display: none;
+      }
+      .cols-3 .price {
+        font-size: 3.4em;
+      }
+      .cols-3 .stamp {
+        font-size: 2em;
+      }
+
+      /* ------------------------------------------- Scene: colour-block party */
+      .party {
+        position: absolute;
+        inset: 0 0 6em;
+        display: grid;
+        grid-auto-rows: minmax(0, 1fr);
+      }
+      .band {
+        position: relative;
+        display: grid;
+        grid-template-columns: var(--hc) minmax(0, 1fr);
+        align-items: center;
+        padding: 0 4em;
+        overflow: hidden;
+      }
+      .band.r {
+        color: var(--cream);
+        background: var(--brand-red);
+      }
+      .band.y {
+        color: var(--oxblood);
+        background: var(--yolk);
+      }
+      .band.c {
+        color: var(--oxblood);
+        background: var(--cream);
+      }
+      .party h2 {
+        align-self: start;
+        padding-top: 0.35em;
+        font: 400 var(--h) / 0.92 var(--poster);
+        text-transform: uppercase;
+      }
+      .party h2 .alt {
+        display: block;
+        margin-top: 0.5em;
+        font-size: 0.36em;
+        font-weight: 600;
+      }
+      .party ul {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        gap: 2em;
+      }
+      .party li {
+        position: relative;
+        text-align: center;
+        animation: rise calc(0.7s / var(--speed)) cubic-bezier(0.2, 1.4, 0.4, 1) both;
+        animation-delay: calc(var(--k) * 0.1s / var(--speed));
+      }
+      .party .ph {
+        width: var(--d);
+        height: var(--d);
+        margin: 0 auto;
+        overflow: hidden;
+        border: calc(var(--d) * 0.035) solid var(--cream);
+        border-radius: 50%;
+        box-shadow: 0 1em 0 rgb(0 0 0 / 14%);
+        animation: bob calc(4s / var(--speed)) ease-in-out infinite;
+        animation-delay: calc(var(--k) * -0.7s);
+      }
+      .band.c .ph {
+        border-color: var(--yolk);
+      }
+      .party .ph img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .party .dname {
+        margin-top: 0.6em;
+        font: 400 3.4em/1.05 var(--poster);
+        text-transform: uppercase;
+      }
+      .party .dname .alt {
+        display: block;
+        margin-top: 0.2em;
+        font-size: 0.72em;
+        font-weight: 600;
+      }
+      .party .price {
+        position: absolute;
+        top: 0;
+        right: -0.3em;
+        font-size: 4.4em;
+      }
+      .party .stamp {
+        position: absolute;
+        top: 1.6em;
+        left: 50%;
+        margin-left: -3.2em;
+        width: 6.4em;
+        background: var(--cream);
+        font-size: 2.8em;
+      }
+      .band.y .price {
+        color: var(--cream);
+        background: var(--oxblood);
+      }
+      .party .peek {
+        position: absolute;
+        left: 3em;
+        bottom: -2.5em;
+        width: var(--peek);
+        animation: bob calc(3s / var(--speed)) ease-in-out infinite;
+      }
+
+      /* ------------------------------------------------- Scene: new product */
+      .newp {
+        color: var(--oxblood);
+        background: var(--yolk);
+      }
+      .newp .burst {
+        position: absolute;
+        top: 50%;
+        width: 260em;
+        height: 260em;
+        margin: -130em;
+        background: repeating-conic-gradient(var(--yolk) 0 12deg, #f9cf62 12deg 24deg);
+        animation: spin calc(40s / var(--speed)) linear infinite;
+      }
+      .newp .tag {
+        display: inline-block;
+        padding: 0.06em 0.4em;
+        color: var(--cream);
+        background: var(--red);
+        font: 400 20em/1 var(--poster);
+        transform: rotate(-5deg);
+        animation: slam calc(0.6s / var(--speed)) cubic-bezier(0.2, 1.8, 0.4, 1) both;
+      }
+      .newp .h-serif {
+        margin-top: 0.35em;
+      }
+      .newp .plate-wrap {
+        position: relative;
+        animation: pop calc(0.9s / var(--speed)) cubic-bezier(0.2, 1.5, 0.4, 1) 0.2s both;
+      }
+      .newp .plate {
+        width: 84em;
+        height: 84em;
+        border: 2em solid var(--cream);
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 2.4em 0 rgb(0 0 0 / 14%);
+      }
+      .newp .price {
+        position: absolute;
+        top: 0.2em;
+        right: -1.2em;
+        font-size: 13em;
+        animation-delay: calc(0.9s / var(--speed));
+      }
+
+      /* --------------------------------------------------- Scene: happy hour */
+      .happy {
+        color: var(--cream);
+        background: var(--oxblood);
+      }
+      .happy .sun {
+        position: absolute;
+        top: 50%;
+        width: 170em;
+        height: 170em;
+        margin: -85em;
+        border-radius: 50%;
+        background: repeating-conic-gradient(var(--red) 0 10deg, var(--brand-red) 10deg 20deg);
+        animation: spin calc(60s / var(--speed)) linear infinite;
+      }
+      .happy .h-poster {
+        color: var(--yolk);
+        font-size: 30em;
+        line-height: 0.88;
+      }
+      .happy .h-poster span {
+        display: inline-block;
+        animation: rise calc(0.6s / var(--speed)) cubic-bezier(0.2, 1.6, 0.4, 1) both;
+        animation-delay: calc(var(--k) * 0.05s / var(--speed));
+      }
+      .happy .when {
+        margin-top: 0.3em;
+        font: 400 8em/1 var(--serif);
+      }
+      .happy .offer {
+        display: flex;
+        align-items: center;
+        gap: 0.6em;
+        margin-top: 0.7em;
+        font-size: 4.6em;
+      }
+      .happy .offer .price {
+        font-size: 1.6em;
+      }
+      .happy .offer.big {
+        display: block;
+        margin-top: 0.1em;
+        font: 400 11em/1 var(--serif);
+        letter-spacing: -0.02em;
+      }
+      .happy .offer.big .price {
+        display: grid;
+        width: max-content;
+        margin-top: 0.3em;
+        font-size: 1.5em;
+      }
+      .happy .meter {
+        width: 60em;
+        height: 2em;
+        margin-top: 3em;
+        background: rgb(255 255 255 / 18%);
+      }
+      .happy .meter i {
+        display: block;
+        height: 100%;
+        background: var(--yolk);
+        transition: width 0.4s;
+      }
+      .happy .left {
+        margin-top: 0.5em;
+        font-size: 3em;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .happy .plates {
+        position: relative;
+        width: 92em;
+        height: 88em;
+      }
+      .happy .plates .ph {
+        position: absolute;
+        width: 50em;
+        height: 50em;
+        overflow: hidden;
+        border: 1.4em solid var(--cream);
+        border-radius: 50%;
+        animation: bob calc(4s / var(--speed)) ease-in-out infinite;
+      }
+      .happy .plates .ph img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .happy .plates .ph:nth-child(1) {
+        top: 0;
+        left: 0;
+      }
+      .happy .plates .ph:nth-child(2) {
+        right: 0;
+        bottom: 0;
+        animation-delay: -2s;
+      }
+      .happy .plates .sticker {
+        position: absolute;
+        top: 27em;
+        left: 29em;
+      }
+
+      /* -------------------------------------------------- Scene: lunch combo */
+      .combo {
+        color: var(--cream);
+        background: var(--red);
+      }
+      .combo .h-poster em {
+        color: var(--yolk);
+        font-style: normal;
+      }
+      .combo .sum {
+        display: flex;
+        align-items: center;
+        gap: 5em;
+        margin-top: 4em;
+      }
+      .combo figure {
+        text-align: center;
+        animation: pop calc(0.8s / var(--speed)) cubic-bezier(0.2, 1.5, 0.4, 1) both;
+        animation-delay: calc(var(--k) * 0.35s / var(--speed));
+      }
+      .combo figure img {
+        width: var(--d, 54em);
+        height: var(--d, 54em);
+        border: 1.4em solid var(--cream);
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      .combo figcaption {
+        margin-top: 0.4em;
+        font: 400 5.4em var(--poster);
+        text-transform: uppercase;
+      }
+      .combo .op {
+        color: var(--yolk);
+        font: 400 24em/1 var(--poster);
+        animation: pop calc(0.6s / var(--speed)) both;
+        animation-delay: calc(var(--k) * 0.35s / var(--speed));
+      }
+      .combo .deal {
+        text-align: center;
+        animation: slam calc(0.6s / var(--speed)) cubic-bezier(0.2, 1.8, 0.4, 1) both;
+        animation-delay: calc(1.5s / var(--speed));
+      }
+      .combo .was {
+        position: relative;
+        display: inline-block;
+        font: 400 10em/1 var(--poster);
+        opacity: 0.85;
+      }
+      .combo .was::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: -8%;
+        width: 0;
+        height: 0.12em;
+        background: var(--oxblood);
+        animation: strike calc(0.4s / var(--speed)) ease forwards;
+        animation-delay: calc(2.1s / var(--speed));
+      }
+      @keyframes strike {
+        to {
+          width: 116%;
+        }
+      }
+      .combo .deal .price {
+        display: grid;
+        margin-top: 0.05em;
+        font-size: 30em;
+        animation: none;
+      }
+      .combo .until {
+        margin-top: 0.5em;
+        font-size: 4em;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      /* ------------------------- Scenes: catering, frozen packs, review, last call */
+      .cell.cream .eyebrow,
+      .cell.cream .h-serif {
+        color: var(--red-ink);
+      }
+      .poster-line {
+        margin-top: 0.5em;
+        font: 400 10em/0.95 var(--poster);
+        text-transform: uppercase;
+      }
+      .review {
+        color: var(--cream);
+        background: var(--brand-red);
+      }
+      .qr {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: var(--w, 46em);
+        height: var(--w, 46em);
+        border: 1em solid var(--oxblood);
+        color: var(--oxblood);
+        background: var(--cream);
+        text-align: center;
+      }
+      .qr span {
+        font: 700 4em var(--sans);
+        letter-spacing: 0.1em;
+      }
+      .qr small {
+        display: block;
+        font-size: 0.6em;
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+      .lastcall {
+        color: var(--cream);
+        background: var(--oxblood);
+      }
+      .lastcall .h-poster {
+        color: var(--yolk);
+        font-size: 36em;
+        animation: slam calc(0.6s / var(--speed)) cubic-bezier(0.2, 1.8, 0.4, 1) both;
+      }
+
+      /* ---------------------------------------------- Scene: closed / idle */
+      .idle {
+        color: var(--cream);
+        background: var(--brand-red);
+      }
+      .idle svg {
+        position: absolute;
+        overflow: visible;
+        bottom: 4%;
+        left: 0;
+        width: 100%;
+        height: 40%;
+      }
+      .idle .rider {
+        position: absolute;
+        bottom: 21%;
+        left: 0;
+        width: 38em;
+        animation: ride calc(16s / var(--speed)) linear infinite;
+      }
+      @keyframes ride {
+        from {
+          transform: translateX(-42em);
+        }
+        to {
+          transform: translateX(calc(var(--n) * 100cqw + 4em));
+        }
+      }
+      .idle .cell {
+        justify-content: flex-start;
+        padding-top: 10em;
+      }
+      .idle .logo {
+        width: 80em;
+        margin-top: 4em;
+      }
+
+      /* ------------------------------------------------------------ Overlays */
+      .ticker {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 20;
+        height: 6em;
+        overflow: hidden;
+        color: var(--cream);
+        background: var(--oxblood);
+      }
+      .ticker[hidden] {
+        display: none;
+      }
+      .ticker .run {
+        display: flex;
+        align-items: center;
+        gap: 6em;
+        width: max-content;
+        height: 100%;
+        white-space: nowrap;
+        font: 400 3em var(--poster);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        animation: marquee calc(60s / var(--speed)) linear infinite;
+      }
+      .ticker .run b {
+        color: var(--yolk);
+      }
+      @keyframes marquee {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      /* Alerts live in the ticker bar, so they never cover the menu. */
+      .alerts {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        z-index: 2;
+        display: flex;
+      }
+      .alerts.l {
+        left: 0;
+      }
+      .alerts.r {
+        right: 0;
+      }
+      .alert {
+        display: flex;
+        align-items: center;
+        gap: 0.5em;
+        padding: 0 1em;
+        color: var(--oxblood);
+        background: var(--yolk);
+        font: 400 3.2em var(--poster);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        animation: pop calc(0.5s / var(--speed)) cubic-bezier(0.2, 1.6, 0.4, 1) both;
+      }
+      .alert.cream {
+        background: var(--cream);
+      }
+      .alert span {
+        padding: 0.02em 0.4em;
+        color: var(--cream);
+        background: var(--oxblood);
+      }
+      /* A new order number gets a few seconds of its own. */
+      .toast {
+        position: absolute;
+        right: 3em;
+        bottom: 9em;
+        z-index: 25;
+        display: flex;
+        align-items: center;
+        gap: 3em;
+        padding: 2.4em 4em 2.4em 2.4em;
+        color: var(--oxblood);
+        background: var(--yolk);
+        box-shadow: 0 1.2em 0 rgb(0 0 0 / 22%);
+        animation: toast calc(4.2s / var(--speed)) cubic-bezier(0.2, 1.3, 0.4, 1) both;
+      }
+      .toast p {
+        font: 400 5em/1 var(--poster);
+        text-transform: uppercase;
+      }
+      .toast p b {
+        display: block;
+        font-size: 3em;
+      }
+      @keyframes toast {
+        0% {
+          opacity: 0;
+          transform: translateY(8em) scale(0.8);
+        }
+        10%,
+        88% {
+          opacity: 1;
+          transform: none;
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(8em);
+        }
+      }
+
+      /* --------------------------------------------------------- Transitions */
+      .in-fade {
+        animation: tFade calc(0.7s / var(--speed)) ease both;
+      }
+      .in-push {
+        animation: tPushIn calc(0.8s / var(--speed)) cubic-bezier(0.7, 0, 0.2, 1) both;
+      }
+      .out-push {
+        animation: tPushOut calc(0.8s / var(--speed)) cubic-bezier(0.7, 0, 0.2, 1) both;
+      }
+      .in-wipe {
+        animation: tWipe calc(0.9s / var(--speed)) cubic-bezier(0.7, 0, 0.2, 1) both;
+      }
+      .in-zoom {
+        animation: tZoomIn calc(0.8s / var(--speed)) ease both;
+      }
+      .out-zoom {
+        animation: tZoomOut calc(0.8s / var(--speed)) ease both;
+      }
+      .in-drop {
+        animation: tDrop calc(0.9s / var(--speed)) cubic-bezier(0.3, 1.35, 0.5, 1) both;
+      }
+      @keyframes tFade {
+        from {
+          opacity: 0;
+        }
+      }
+      @keyframes tPushIn {
+        from {
+          transform: translateX(100%);
+        }
+      }
+      @keyframes tPushOut {
+        to {
+          transform: translateX(-100%);
+        }
+      }
+      @keyframes tWipe {
+        from {
+          clip-path: circle(0% at 50% 50%);
+        }
+        to {
+          clip-path: circle(120% at 50% 50%);
+        }
+      }
+      @keyframes tZoomIn {
+        from {
+          opacity: 0;
+          transform: scale(0.86);
+        }
+      }
+      @keyframes tZoomOut {
+        to {
+          opacity: 0;
+          transform: scale(1.2);
+        }
+      }
+      @keyframes tDrop {
+        from {
+          transform: translateY(-105%);
+        }
+      }
+      /* Scooter sweep: one red sheet crosses the whole wall; the scene changes behind it. */
+      .sweep {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 30;
+        width: calc(var(--n) * 150cqw);
+        height: 100%;
+        background: var(--red);
+        animation: tSweep calc(1.6s / var(--speed)) cubic-bezier(0.65, 0, 0.35, 1) both;
+      }
+      .sweep::after {
+        content: '';
+        position: absolute;
+        top: -10%;
+        right: -14em;
+        width: 28em;
+        height: 120%;
+        border-radius: 50%;
+        background: var(--red);
+      }
+      .sweep img {
+        position: absolute;
+        right: -6em;
+        bottom: 14%;
+        z-index: 1;
+        width: 52em;
+      }
+      @keyframes tSweep {
+        from {
+          transform: translateX(calc(var(--i) * -100cqw - 100% - 30em));
+        }
+        to {
+          transform: translateX(calc(var(--i) * -100cqw + var(--n) * 100cqw + 30em));
+        }
+      }
+      /* Noodle stripes: bars drop in one after another, hold, then drop away. */
+      .stripes {
+        position: absolute;
+        inset: 0;
+        z-index: 30;
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+      }
+      .stripes i {
+        background: var(--brand-red);
+        animation: tStripe calc(1.6s / var(--speed)) cubic-bezier(0.6, 0, 0.3, 1) both;
+        animation-delay: calc(var(--k) * 0.045s / var(--speed));
+      }
+      .stripes i:nth-child(3n + 2) {
+        background: var(--yolk);
+      }
+      .stripes i:nth-child(3n) {
+        background: var(--red);
+      }
+      @keyframes tStripe {
+        0% {
+          transform: translateY(-101%);
+        }
+        35%,
+        65% {
+          transform: none;
+        }
+        100% {
+          transform: translateY(101%);
+        }
+      }
+      body.reduce .screen *,
+      body.reduce .screen *::after {
+        animation-duration: 0.01s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+      }
+
+      /* ------------------------------------------------------------ Controls */
+      .queue {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        padding: 0 24px 16px;
+        color: var(--cream);
+        background: #2b2320;
+        font-size: 12.5px;
+      }
+      .queue > span {
+        margin-right: 6px;
+        opacity: 0.75;
+      }
+      .queue button {
+        position: relative;
+        padding: 7px 12px;
+        overflow: hidden;
+        border: 1px solid #6b5a52;
+        color: var(--cream);
+        background: transparent;
+        font-size: 12.5px;
+        cursor: pointer;
+      }
+      .queue button.promo {
+        border-color: var(--yolk);
+      }
+      .queue button.on {
+        border-color: var(--cream);
+        color: var(--oxblood);
+        background: var(--cream);
+      }
+      .queue button i {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 3px;
+        background: var(--red);
+      }
+      .panel {
+        display: grid;
+        flex: 1;
+        grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+        align-content: start;
+        gap: 14px;
+        padding: 18px 24px 40px;
+        background: var(--cream);
+      }
+      .card {
+        padding: 16px 18px;
+        border: 1px solid var(--line);
+        background: var(--white);
+      }
+      .card h2 {
+        margin: 0 0 10px;
+        color: var(--red-ink);
+        font: 650 11px/1.4 var(--sans);
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+      .card p {
+        margin: 8px 0 0;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .card button,
+      .card select {
+        min-height: 36px;
+        padding: 6px 12px;
+        border: 1px solid var(--red-ink);
+        border-radius: 0;
+        color: var(--red-ink);
+        background: var(--white);
+        font-size: 13px;
+        font-weight: 650;
+        cursor: pointer;
+      }
+      .card button[aria-pressed='true'],
+      .card button.primary {
+        color: var(--cream);
+        background: var(--red-ink);
+      }
+      .card label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13.5px;
+      }
+      .card input[type='range'] {
+        width: 100%;
+        accent-color: var(--red-ink);
+      }
+      .card ol {
+        margin: 6px 0 0;
+        padding-left: 18px;
+        font-size: 13px;
+        line-height: 1.55;
+      }
+      .card ul.log {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: 12.5px;
+        line-height: 1.5;
+      }
+      .card ul.log li {
+        padding: 5px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .card ul.log time {
+        margin-right: 6px;
+        color: var(--red-ink);
+        font-weight: 650;
+      }
+      .why {
+        font-weight: 650;
+      }
+      .wall:fullscreen {
+        align-content: center;
+        height: 100vh;
+        padding: 0 1%;
+        background: #000;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--oxblood);
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="bar">
+      <h1>Rollin’ Asia · TV signage prototype</h1>
+      <p>Every price reads $00 on purpose, and every offer and hour is a sample. <span id="status" role="status"></span></p>
+    </header>
+
+    <div class="wall" id="wall" aria-label="The TV screens above the counter"></div>
+    <div class="queue" aria-label="Playlist. Choose a scene to jump to it."><span>Playlist</span><span id="queue" style="display: contents"></span></div>
+
+    <section class="panel" aria-label="Controls">
+      <div class="card">
+        <h2>Playback</h2>
+        <div class="row">
+          <button id="prev" aria-label="Previous scene">◀</button>
+          <button id="play" class="primary">Pause</button>
+          <button id="next" aria-label="Next scene">▶</button>
+          <button id="full">Full screen</button>
+        </div>
+        <div class="row">
+          <label>Screens
+            <select id="screens"><option value="2">Two</option><option value="3">Three</option></select>
+          </label>
+          <label>Speed
+            <select id="speed"><option value="0.5">Slow</option><option value="1" selected>Normal</option><option value="2">Fast</option></select>
+          </label>
+        </div>
+        <div class="row">
+          <label>Transition
+            <select id="transition">
+              <option value="mix">Mix them</option>
+              <option value="sweep">Scooter sweep</option>
+              <option value="stripes">Noodle stripes</option>
+              <option value="push">Push</option>
+              <option value="wipe">Circle wipe</option>
+              <option value="drop">Drop</option>
+              <option value="zoom">Zoom</option>
+              <option value="fade">Fade</option>
+            </select>
+          </label>
+        </div>
+        <p>Keys: space plays or pauses, ← and → change scene, F is full screen.</p>
+      </div>
+
+      <div class="card">
+        <h2>Time of day (sample hours)</h2>
+        <input id="clock" type="range" min="600" max="1320" step="5" value="720" aria-label="Time of day" />
+        <p class="why" id="daypart"></p>
+        <div class="row">
+          <button data-time="720">Lunch</button>
+          <button data-time="930">Happy hour</button>
+          <button data-time="1110">Dinner</button>
+          <button data-time="1245">Last call</button>
+          <button data-time="1300">Closed</button>
+        </div>
+        <div class="row">
+          <button id="runDay" aria-pressed="false">Play the whole day</button>
+        </div>
+        <p>The clock decides what joins the playlist. Hours and offers are samples until the real ones are confirmed.</p>
+      </div>
+
+      <div class="card">
+        <h2>What if…</h2>
+        <div class="row">
+          <button id="tNew" aria-pressed="false">A new dish launches</button>
+          <button id="tSale" aria-pressed="false">A combo is on sale</button>
+        </div>
+        <div class="row">
+          <label>Sold out today
+            <select id="sold"><option value="">Nothing</option></select>
+          </label>
+        </div>
+        <div class="row">
+          <button id="callOrder">Call next order</button>
+          <button id="clearOrders">Clear orders</button>
+          <button id="tBusy" aria-pressed="false">Kitchen is busy</button>
+        </div>
+        <div class="row">
+          <button id="tZh" aria-pressed="false">Chinese names first</button>
+          <button id="tReduce" aria-pressed="false">Less motion</button>
+          <button id="tSample" aria-pressed="true">Sample tags</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>How the engine decides</h2>
+        <p class="why" id="why"></p>
+        <ol>
+          <li><b>Closed</b> beats everything: one quiet idle screen.</li>
+          <li><b>Alerts</b> sit in the bottom bar without stopping the menu: orders ready, sold out, busy kitchen.</li>
+          <li><b>Timed offers</b> (lunch combo, happy hour, last call) join only inside their hours.</li>
+          <li><b>Pushes</b> (new dish, sale) take over once when they start, then take turns.</li>
+          <li><b>The menu</b> always comes back. Never more than one promo between two menu scenes.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>What just happened</h2>
+        <ul class="log" id="log" aria-live="polite"></ul>
+      </div>
+    </section>
+
+    <script>
+      /* ------------------------------------------------------------- Data */
+      const MENU = {
+        noodles: { name: 'Noodles', zh: '面食', tone: 'r', mascot: 'mascot-noodles', items: [
+          { id: 'shaanxi', name: 'Shaanxi mixed noodles', zh: '陕西拌面', img: 'food-01', note: 'A generous bowl of Chinese mixed noodles.' },
+          { id: 'zjm', name: 'Zha jiang mian', zh: '炸酱面', img: 'food-10', note: 'Noodles with a rich, savory sauce.' },
+        ] },
+        dumplings: { name: 'Dumplings', zh: '饺子', tone: 'c', mascot: 'mascot-dumplings', items: [
+          { id: 'pork', name: 'Pork dumplings', zh: '猪肉饺子', img: 'food-03', note: 'A little bite of home.' },
+          { id: 'beef', name: 'Beef dumplings', zh: '牛肉饺子', img: 'food-04', note: 'Ready for the middle of the table.' },
+          { id: 'veg', name: 'Vegetable dumplings', zh: '蔬菜饺子', img: 'food-05', note: 'A comfort-food favorite.' },
+          { id: 'bok', name: 'Bok choy dumplings', zh: '小白菜饺子', img: 'food-06', note: 'Green goodness, wrapped up.' },
+        ] },
+        rice: { name: 'Rice bowls', zh: '盖饭', tone: 'y', mascot: 'mascot-feast', items: [
+          { id: 'lurou', name: 'Lu rou fan with egg', zh: '卤肉饭配鸡蛋', img: 'food-09', note: 'A comforting pork rice bowl with an egg.' },
+        ] },
+        crispy: { name: 'Crispy favorites', zh: '香脆人气菜', tone: 'r', mascot: 'mascot-spicy', items: [
+          { id: 'tonkatsu', name: 'Pork tonkatsu', zh: '日式炸猪排', img: 'food-07', note: 'All about that crunch.' },
+          { id: 'katsu', name: 'Chicken katsu', zh: '日式炸鸡排', img: 'food-08', note: 'A crispy kind of comfort.' },
+          { id: 'fried', name: 'Fried chicken', zh: '炸鸡', img: 'food-11', note: 'For sharing. Or not.' },
+        ] },
+        frozen: { name: 'Frozen packs', zh: '冷冻饺子包', tone: 'y', mascot: 'mascot-takeout', items: [
+          { id: 'frozen', name: 'Frozen dumpling packs', zh: '冷冻饺子包', img: 'food-02', note: 'Your next cozy meal, for later.' },
+        ] },
+      };
+      // Which food groups share a screen, for two screens and for three.
+      const SPLIT = { 2: [['noodles', 'rice'], ['dumplings', 'crispy', 'frozen']], 3: [['noodles'], ['dumplings', 'rice'], ['crispy', 'frozen']] };
+      const ALL = Object.values(MENU).flatMap((group) => group.items);
+      const SPOTLIGHTS = [
+        { item: 'zjm', photo: 'noodle-lift', line: 'Toss, twirl, enjoy.', mascot: 'mascot-noodles' },
+        { item: 'pork', photo: 'dumpling-lift', line: 'A little bite of home.', mascot: 'mascot-dumplings' },
+        { item: 'fried', photo: 'food-11', line: 'Hear the crunch.', mascot: 'mascot-spicy' },
+      ];
+      const PRICE = '$00'; // Prices are not confirmed. Every badge is a placeholder.
+      const HAPPY = [900, 1020]; // Sample happy hour, 3 to 5 PM, in minutes after midnight.
+
+      /* ------------------------------------------------------------ State */
+      const state = { n: 2, time: 720, playing: true, speed: 1, transition: 'mix', newDish: false, sale: false, busy: false, sold: '', zhFirst: false, orders: [], spot: 0, index: 0 };
+      const $ = (id) => document.getElementById(id);
+      const food = (name) => `assets/food/${name}.webp`;
+      const mascot = (name) => `assets/mascot/${name}.svg`;
+
+      function daypart(t = state.time) {
+        if (t < 660 || t >= 1260) return 'closed';
+        if (t < 840) return 'lunch';
+        if (t >= HAPPY[0] && t < HAPPY[1]) return 'happy';
+        if (t >= 1230) return 'last';
+        return t < HAPPY[0] ? 'afternoon' : 'dinner';
+      }
+      const PART = { closed: 'Closed', lunch: 'Lunch rush', afternoon: 'Afternoon', happy: 'Happy hour', dinner: 'Dinner', last: 'Last call' };
+      const clockText = (t) => { const h = Math.floor(t / 60); const m = String(t % 60).padStart(2, '0'); return `${((h + 11) % 12) + 1}:${m} ${h < 12 ? 'AM' : 'PM'}`; };
+      const minutesLeft = () => Math.max(0, HAPPY[1] - state.time);
+
+      /* ---------------------------------------------------- Scene pieces */
+      // A name in two languages. The second one is smaller; the toggle swaps which comes first.
+      const label = (en, zh) => (state.zhFirst ? `<b class="zh">${zh}</b><span class="alt">${en}</span>` : `<b>${en}</b><span class="alt zh">${zh}</span>`);
+      const soldClass = (item) => (state.sold === item.id ? 'soldout' : '');
+      const price = (cls = '') => `<span class="price ${cls}">${PRICE}</span>`;
+      const badge = `${price()}<span class="stamp">Sold out<br />today</span>`;
+      const sample = (text) => `<span class="sample">${text}</span>`;
+      const sticker = (name, cls = '', w = 30) => `<img class="sticker ${cls}" style="--w:${w}em" src="${mascot(name)}" alt="" />`;
+      const photo = (name, at = '50% 50%') => `<div class="cell photo"><img src="${food(name)}" style="object-position:${at}" alt="" /></div>`;
+      const cells = (list, cls = '') => `<div class="cells ${cls}">${list.join('')}</div>`;
+
+      const SCENES = {
+        /* Two menu layouts. Each screen draws its own food groups. */
+        'menu-classic': { title: 'Menu · classic', seconds: 12, render: (i, n) => {
+          const groups = SPLIT[n][i];
+          const cap = { 1: 34, 2: 26, 3: 16 }[groups.length];
+          const room = groups.length === 3 ? 69 : 76;
+          return `<div class="classic cols-${groups.length}">
+            <div class="top"><img src="assets/brand/logo-english-cream.svg" alt="Rollin’ Asia" /><p>Good food. Good mood.</p></div>
+            <div class="cols">${groups.map((key) => {
+              const group = MENU[key];
+              const size = Math.min(cap, room / group.items.length - 3).toFixed(1);
+              return `<section class="${group.items.length === 1 ? 'solo' : ''}" style="--img:${size}em"><h2>${label(group.name, group.zh)}</h2>
+                <ul>${group.items.map((item, k) => `
+                  <li class="${soldClass(item)}" style="--k:${k}"><div class="ph"><img src="${food(item.img)}" alt="" /></div>
+                    <div><p class="dname">${label(item.name, item.zh)}</p><p class="note">${item.note}</p></div>${badge}</li>`).join('')}
+                </ul></section>`;
+            }).join('')}</div></div>`;
+        } },
+        'menu-party': { title: 'Menu · colour blocks', seconds: 12, render: (i, n) => {
+          const groups = SPLIT[n][i];
+          const size = { 1: [58, 36, 13, 52], 2: [35, 24, 10, 42], 3: [21, 15, 7.6, 38] }[groups.length];
+          const sizes = `--d:${size[0]}em;--peek:${size[1]}em;--h:${size[2]}em;--hc:${size[3]}em`;
+          return `<div class="party">${groups.map((key) => {
+            const group = MENU[key];
+            return `<div class="band ${group.tone}" style="${sizes}"><h2>${label(group.name, group.zh)}</h2>
+              <ul>${group.items.map((item, k) => `
+                <li class="${soldClass(item)}" style="--k:${k}"><div class="ph"><img src="${food(item.img)}" alt="" /></div>${badge}<p class="dname">${label(item.name, item.zh)}</p></li>`).join('')}
+              </ul><img class="peek ${group.tone === 'r' ? 'inv' : ''}" src="${mascot(group.mascot)}" alt="" /></div>`;
+          }).join('')}</div>`;
+        } },
+
+        /* Takeovers. One background across the wall, one block of content per screen. */
+        spotlight: { title: 'Dish spotlight', seconds: 9, span: true, render: (n) => {
+          const pick = SPOTLIGHTS[state.spot % SPOTLIGHTS.length];
+          const item = ALL.find((entry) => entry.id === pick.item);
+          const copy = `<div class="cell red"><p class="eyebrow">Today’s favorite</p><h2 class="h-serif">${label(item.name, item.zh)}</h2>
+            ${n === 2 ? `<p class="line">${pick.line}</p>${price('lg')}${sticker(pick.mascot, 'corner', 30)}` : ''}</div>`;
+          const extra = `<div class="cell cream center">${sticker(pick.mascot, 'yolk hop', 44)}<p class="line big">${pick.line}</p>${price('lg dark')}</div>`;
+          return `<div class="scene">${cells(n === 2 ? [copy, photo(pick.photo)] : [copy, photo(pick.photo), extra])}</div>`;
+        } },
+        'new-dish': { title: 'New dish launch', seconds: 9, span: true, promo: true, render: (n) => {
+          const copy = `<div class="cell"><span class="tag">NEW</span><h2 class="h-serif">Chili-oil broad noodles</h2>
+            ${n === 2 ? `<p class="line">Broad noodles. Big moves. Here this week.</p>${sticker('mascot-spicy', 'corner hop', 30)}` : ''}</div>`;
+          const plate = `<div class="cell center"><div class="plate-wrap"><img class="plate" src="${food('new-noodle')}" alt="" />${price('dark')}</div></div>`;
+          const extra = `<div class="cell center">${sticker('mascot-spicy', 'hop', 56)}<p class="line big">Broad noodles. Big moves.</p><div class="chips"><span>Here this week</span></div></div>`;
+          return `<div class="scene newp"><div class="bg"><div class="burst" style="left:${n === 2 ? 75 : 50}%"></div></div>${sample('Sample dish')}
+            ${cells(n === 2 ? [copy, plate] : [copy, plate, extra])}</div>`;
+        } },
+        'happy-hour': { title: 'Happy hour', seconds: 9, span: true, promo: true, render: (n) => {
+          const letters = (word, from) => [...word].map((c, k) => `<span style="--k:${k + from}">${c}</span>`).join('');
+          const meter = `<div class="meter"><i class="hh-meter" style="width:${Math.min(100, (minutesLeft() / 120) * 100)}%"></i></div><p class="left hh-left">${minutesLeft()} minutes left</p>`;
+          const copy = `<div class="cell"><h2 class="h-poster">${letters('HAPPY', 0)}<br />${letters('HOUR', 5)}</h2><p class="when">3 to 5 PM, every day</p>
+            ${n === 2 ? `<p class="offer">Dumplings and a drink ${price()}</p>${meter}` : ''}</div>`;
+          const plates = `<div class="cell center"><div class="plates"><div class="ph"><img src="${food('food-03')}" alt="" /></div><div class="ph"><img src="${food('food-06')}" alt="" /></div>${sticker('mascot-feast', 'yolk hop', 34)}</div></div>`;
+          const extra = `<div class="cell"><p class="eyebrow">Today’s happy hour deal</p><p class="offer big">Dumplings and a drink ${price()}</p>${meter}</div>`;
+          return `<div class="scene happy"><div class="bg"><div class="sun" style="left:${n === 2 ? 75 : 50}%"></div></div>${sample('Sample offer')}
+            ${cells(n === 2 ? [copy, plates] : [copy, plates, extra])}</div>`;
+        } },
+        combo: { title: 'Lunch combo sale', seconds: 9, span: true, promo: true, render: (n) => {
+          const head = (two) => `<h2 class="h-poster">Lunch combo.${two ? '<br />' : ' '}<em>Good deal.</em></h2>`;
+          const bowl = (k) => `<figure style="--k:${k}"><img src="${food('food-10')}" alt="" /><figcaption>Any noodle bowl</figcaption></figure>`;
+          const dumplings = (k) => `<figure style="--k:${k}"><img src="${food('food-03')}" alt="" /><figcaption>Four dumplings</figcaption></figure>`;
+          const op = (sign, k) => `<span class="op" style="--k:${k}">${sign}</span>`;
+          const deal = `<div class="deal"><span class="was">${PRICE}</span>${price()}<p class="until">Until 2 PM</p></div>`;
+          const list = n === 2
+            ? [`<div class="cell">${head(false)}<div class="sum">${bowl(0)}${op('+', 1)}${dumplings(2)}</div></div>`,
+               `<div class="cell row">${op('=', 3)}${deal}${sticker('mascot-feast', 'hop', 36)}</div>`]
+            : [`<div class="cell row" style="--d:58em">${head(true)}${bowl(0)}</div>`,
+               `<div class="cell row" style="--d:62em">${op('+', 1)}${dumplings(2)}</div>`,
+               `<div class="cell row">${op('=', 3)}${deal}${sticker('mascot-feast', 'corner hop', 28)}</div>`];
+          return `<div class="scene combo">${sample('Sample offer')}${cells(list)}</div>`;
+        } },
+        catering: { title: 'Catering', seconds: 8, span: true, render: (n) => {
+          const copy = `<div class="cell cream"><p class="eyebrow">Rollin’ Asia catering</p><h2 class="h-serif">Feeding a crowd?</h2>
+            <p class="line">Trays for office lunches and gatherings. Please order three days ahead.</p>
+            <div class="chips"><span>catering@rollinasiarestaurant.com</span><span>(585) 406-9138</span></div>${n === 2 ? sticker('mascot-feast', 'yolk corner', 26) : ''}</div>`;
+          const extra = `<div class="cell red center">${sticker('mascot-feast', 'hop', 52)}<p class="poster-line">Order three days ahead</p></div>`;
+          return `<div class="scene">${cells(n === 2 ? [photo('catering'), copy] : [photo('catering'), copy, extra])}</div>`;
+        } },
+        frozen: { title: 'Frozen packs', seconds: 8, span: true, render: (n) => {
+          const copy = `<div class="cell yolk"><p class="eyebrow">Take some home</p><h2 class="h-serif">${label('Frozen dumpling packs', '冷冻饺子包')}</h2>
+            <p class="line">Your next cozy meal, for later.</p><div class="chips"><span>Ask at the counter</span></div>${n === 2 ? sticker('mascot-takeout', 'corner', 28) : ''}</div>`;
+          const extra = `<div class="cell red center">${sticker('mascot-takeout', 'hop', 54)}<p class="poster-line">Ask at the counter</p></div>`;
+          return `<div class="scene">${cells(n === 2 ? [photo('food-02', '50% 25%'), copy] : [photo('food-02', '50% 25%'), copy, extra])}</div>`;
+        } },
+        review: { title: 'Review ask', seconds: 7, span: true, render: (n) => {
+          const copy = `<div class="cell"><p class="eyebrow">Thanks for rolling with us</p><h2 class="h-serif">How did we roll?</h2>
+            <p class="line">A quick Google review helps your neighbors find a good bowl. Honest thoughts welcome.</p></div>`;
+          const qr = (w) => `<div class="qr" style="--w:${w}em"><span>QR CODE<small>placeholder</small></span></div>`;
+          const list = n === 2
+            ? [copy, `<div class="cell row">${qr(60)}${sticker('mascot-thank-you', 'hop', 60)}</div>`]
+            : [copy, `<div class="cell center">${qr(60)}<p class="line">Point your phone camera here.</p></div>`, `<div class="cell center">${sticker('mascot-thank-you', 'hop', 60)}<p class="line big">Thank you!</p></div>`];
+          return `<div class="scene review">${cells(list)}</div>`;
+        } },
+        last: { title: 'Last call', seconds: 7, span: true, promo: true, render: (n) => {
+          const head = '<div class="cell center"><h2 class="h-poster">Last call</h2></div>';
+          const words = (withMascot) => `<div class="cell"><p class="line big">The kitchen closes at 9.</p><p class="line">Order now, slurp later.</p>${withMascot ? sticker('mascot-noodles', 'corner hop', 34) : ''}</div>`;
+          const list = n === 2 ? [head, words(true)] : [head, `<div class="cell center">${sticker('mascot-noodles', 'hop', 64)}</div>`, words(false)];
+          return `<div class="scene lastcall">${sample('Sample hours')}${cells(list)}</div>`;
+        } },
+        closed: { title: 'Closed · idle', seconds: 16, span: true, render: (n) => {
+          const head = '<div class="cell"><h2 class="h-serif">Good things are rollin’.</h2></div>';
+          const words = (withLogo) => `<div class="cell"><p class="line big">We’re resting.<br />See you at 11.</p>${withLogo ? '<img class="logo" src="assets/brand/logo-english-cream.svg" alt="Rollin’ Asia" />' : ''}</div>`;
+          const logo = '<div class="cell"><img class="logo" src="assets/brand/logo-english-cream.svg" alt="Rollin’ Asia" /></div>';
+          return `<div class="scene idle">${sample('Sample hours')}
+            <svg viewBox="0 0 1200 200" preserveAspectRatio="none" fill="none" aria-hidden="true">
+              <path d="M0 110C150 30 300 190 450 110S750 30 900 110s150 80 300 0" stroke="#F8F0DD" stroke-width="26" />
+              <path d="M0 160C150 80 300 240 450 160S750 80 900 160s150 80 300 0" stroke="#F8F0DD" stroke-width="8" /></svg>
+            <img class="rider inv" src="${mascot('mascot-delivery')}" alt="" />
+            ${cells(n === 2 ? [head, words(true)] : [head, words(false), logo], 'full')}</div>`;
+        } },
+      };
+
+      /* ------------------------------------------------------ The playlist */
+      function buildQueue() {
+        const part = daypart();
+        if (part === 'closed') return ['closed'];
+        const base = ['menu-classic', 'spotlight', 'menu-party', 'catering', 'menu-classic', 'frozen', 'menu-party', 'review'];
+        const promos = [];
+        if (part === 'happy') promos.push('happy-hour');
+        if (state.newDish) promos.push('new-dish');
+        if (state.sale || part === 'lunch') promos.push('combo');
+        if (part === 'last') promos.push('last');
+        if (!promos.length) return base;
+        // One promo after each menu scene, taking turns.
+        const out = [];
+        let turn = 0;
+        for (const id of base) {
+          out.push(id);
+          if (id.startsWith('menu')) out.push(promos[turn++ % promos.length]);
+        }
+        return out;
+      }
+      const REASON = {
+        'menu-classic': 'The menu is the base of the playlist. It always comes back.',
+        'menu-party': 'A second menu layout keeps the wall from looking frozen.',
+        spotlight: 'A different dish is featured on every loop.',
+        catering: 'A standing message that needs no dates.',
+        frozen: 'A standing message: frozen packs to take home.',
+        review: 'A gentle ask, once per loop.',
+        'happy-hour': 'It is between 3 and 5 PM, so happy hour takes turns with the menu.',
+        'new-dish': 'A new dish is switched on, so it takes turns with the menu.',
+        combo: 'A sale is on (or it is lunch time), so the combo takes turns with the menu.',
+        last: 'It is the last half hour, so “last call” takes turns with the menu.',
+        closed: 'Outside opening hours, only the idle screen plays.',
+      };
+
+      /* ------------------------------------------------------------ Stage */
+      const wall = $('wall');
+      let screens = [];
+      let queue = [];
+      let current = null;
+      let startedAt = 0;
+      let pausedAt = 0;
+
+      function buildWall() {
+        wall.style.setProperty('--n', state.n);
+        wall.innerHTML = Array.from({ length: state.n }, (_, i) => `<div class="tv"><div class="screen" style="--i:${i};--n:${state.n}">
+          <div class="ticker"><div class="span"><div class="run"></div></div><div class="alerts l"></div><div class="alerts r"></div></div></div></div>`).join('');
+        screens = [...wall.querySelectorAll('.screen')];
+        drawOverlays();
+      }
+      const sceneHtml = (id, i) => (SCENES[id].span ? `<div class="span">${SCENES[id].render(state.n)}</div>` : SCENES[id].render(i, state.n));
+
+      const MIX = ['sweep', 'push', 'stripes', 'wipe', 'drop', 'zoom'];
+      let mixTurn = 0;
+      function show(id, animate = true) {
+        const reduce = document.body.classList.contains('reduce');
+        const kind = !animate ? 'none' : reduce ? 'fade' : state.transition === 'mix' ? MIX[mixTurn++ % MIX.length] : state.transition;
+        const ms = (seconds) => (seconds * 1000) / state.speed;
+        const swap = (screen, i, inClass, outClass, delay) => {
+          const old = [...screen.querySelectorAll('.layer')];
+          const layer = document.createElement('div');
+          layer.className = `layer ${inClass}`;
+          layer.style.animationDelay = `${delay}ms`;
+          layer.style.zIndex = 2;
+          layer.innerHTML = sceneHtml(id, i);
+          screen.prepend(layer);
+          old.forEach((el) => { el.style.zIndex = 1; if (outClass) { el.className = `layer ${outClass}`; el.style.animationDelay = `${delay}ms`; } });
+          setTimeout(() => old.forEach((el) => el.remove()), delay + ms(1));
+        };
+        const cover = (html, cls, swapAt, life) => {
+          screens.forEach((screen) => {
+            const sheet = document.createElement('div');
+            sheet.className = cls;
+            sheet.innerHTML = html;
+            screen.append(sheet);
+            setTimeout(() => sheet.remove(), ms(life));
+          });
+          setTimeout(() => screens.forEach((screen, i) => swap(screen, i, '', '', 0)), ms(swapAt));
+        };
+        if (kind === 'sweep') cover(`<img class="inv" src="${mascot('mascot-delivery')}" alt="" />`, 'sweep', 0.8, 1.7);
+        else if (kind === 'stripes') cover(Array.from({ length: 8 }, (_, k) => `<i style="--k:${k}"></i>`).join(''), 'stripes', 0.97, 2.1);
+        else {
+          const [inClass, outClass] = { fade: ['in-fade', ''], push: ['in-push', 'out-push'], wipe: ['in-wipe', ''], zoom: ['in-zoom', 'out-zoom'], drop: ['in-drop', ''], none: ['', ''] }[kind];
+          screens.forEach((screen, i) => swap(screen, i, inClass, outClass, kind === 'none' || kind === 'fade' ? 0 : i * ms(0.14)));
+        }
+        if (id === 'spotlight') state.spot++;
+        current = id;
+        startedAt = performance.now();
+        pausedAt = 0;
+        drawQueue();
+        $('why').textContent = REASON[id];
+        $('status').textContent = `${clockText(state.time)} · ${PART[daypart()]} · now showing “${SCENES[id].title}”`;
+      }
+
+      /* ---------------------------------------------- Ticker and alerts */
+      const drawn = new WeakMap();
+      const setHtml = (el, html) => { if (drawn.get(el) !== html) { drawn.set(el, html); el.innerHTML = html; } };
+      function drawOverlays() {
+        const part = daypart();
+        const bits = ['Good food. Good mood.', 'Noodles at the heart', 'Made with Joy'];
+        if (state.newDish) bits.push('<b>New:</b> chili-oil broad noodles');
+        if (part === 'happy') bits.push('<b>Happy hour</b> until 5 PM');
+        if (state.sold) bits.push(`<b>Sold out today:</b> ${ALL.find((item) => item.id === state.sold).name}`);
+        if (part === 'last') bits.push('<b>Last call:</b> the kitchen closes at 9');
+        const run = bits.map((text) => `<span>${text}</span><span>✳</span>`).join('').repeat(8);
+        const left = [];
+        if (part === 'happy') left.push(`<div class="alert">Happy hour <span>${minutesLeft()} min left</span></div>`);
+        if (state.busy) left.push('<div class="alert cream">Busy kitchen <span>about 15 min</span></div>');
+        const right = state.orders.length ? `<div class="alert">Order ready ${state.orders.slice(-4).map((n) => `<span>${n}</span>`).join('')}</div>` : '';
+        screens.forEach((screen, i) => {
+          screen.querySelector('.ticker').hidden = part === 'closed';
+          setHtml(screen.querySelector('.run'), run);
+          setHtml(screen.querySelector('.alerts.l'), i === 0 ? left.join('') : '');
+          setHtml(screen.querySelector('.alerts.r'), i === state.n - 1 ? right : '');
+        });
+        // Keep a happy-hour takeover's countdown honest while it is on screen.
+        wall.querySelectorAll('.hh-left').forEach((el) => (el.textContent = `${minutesLeft()} minutes left`));
+        wall.querySelectorAll('.hh-meter').forEach((el) => (el.style.width = `${Math.min(100, (minutesLeft() / 120) * 100)}%`));
+      }
+      function toast(number) {
+        const screen = screens[state.n - 1];
+        screen.querySelectorAll('.toast').forEach((el) => el.remove());
+        screen.insertAdjacentHTML('beforeend', `<div class="toast">${sticker('mascot-takeout', 'hop', 24)}<p>Order ready<b>${number}</b></p></div>`);
+        const el = screen.querySelector('.toast');
+        setTimeout(() => el.remove(), 4300 / state.speed);
+      }
+
+      /* -------------------------------------------------------- Playback */
+      const events = [];
+      function log(text) {
+        events.unshift({ at: clockText(state.time), text });
+        events.length = Math.min(events.length, 7);
+        $('log').innerHTML = events.map((event) => `<li><time>${event.at}</time>${event.text}</li>`).join('');
+      }
+      function drawQueue() {
+        $('queue').innerHTML = queue.map((id, k) => `<button class="${SCENES[id].promo ? 'promo ' : ''}${k === state.index ? 'on' : ''}" data-k="${k}" ${k === state.index ? 'aria-current="true"' : ''}>${SCENES[id].title}${k === state.index ? '<i id="progress"></i>' : ''}</button>`).join('');
+      }
+      function go(k, animate = true) {
+        state.index = ((k % queue.length) + queue.length) % queue.length;
+        show(queue[state.index], animate);
+      }
+      // Something changed (the clock, a switch). Rebuild the playlist and decide what to show.
+      let lastPart = null;
+      function refresh({ redraw = false, jumpTo = null } = {}) {
+        const before = queue;
+        const part = daypart();
+        queue = buildQueue();
+        drawOverlays();
+        $('daypart').textContent = `${clockText(state.time)} · ${PART[part]}`;
+        if (lastPart && part !== lastPart) log(`The clock moved into “${PART[part]}”.`);
+        lastPart = part;
+        const joined = [...new Set(queue)].filter((id) => !before.includes(id));
+        const left = [...new Set(before)].filter((id) => !queue.includes(id));
+        if (before.length) {
+          joined.forEach((id) => log(`“${SCENES[id].title}” joined the playlist.`));
+          left.forEach((id) => log(`“${SCENES[id].title}” left the playlist.`));
+        }
+        const reopening = before.includes('closed') && !queue.includes('closed');
+        const takeover = jumpTo && queue.includes(jumpTo) ? jumpTo : reopening ? queue[0] : joined.find((id) => SCENES[id].promo || id === 'closed');
+        if (takeover) return go(queue.indexOf(takeover));
+        const at = queue.indexOf(current);
+        if (at < 0) return go(0); // what is on screen no longer belongs, so move on
+        state.index = queue[state.index] === current ? state.index : at;
+        if (redraw) show(current, false);
+        else drawQueue();
+      }
+      function tick(now) {
+        if (state.playing && current) {
+          const done = (now - startedAt) / ((SCENES[current].seconds * 1000) / state.speed);
+          const bar = $('progress');
+          if (bar) bar.style.width = `${Math.min(100, done * 100)}%`;
+          if (done >= 1) go(state.index + 1);
+        } else startedAt = now - pausedAt;
+        requestAnimationFrame(tick);
+      }
+
+      /* -------------------------------------------------------- Controls */
+      const press = (button, on) => button.setAttribute('aria-pressed', String(on));
+      const setTime = (t) => { state.time = t; $('clock').value = t; refresh(); };
+      $('queue').addEventListener('click', (event) => { const button = event.target.closest('button'); if (button) go(Number(button.dataset.k)); });
+      $('next').onclick = () => go(state.index + 1);
+      $('prev').onclick = () => go(state.index - 1);
+      $('play').onclick = () => {
+        state.playing = !state.playing;
+        pausedAt = performance.now() - startedAt;
+        $('play').textContent = state.playing ? 'Pause' : 'Play';
+        $('play').classList.toggle('primary', state.playing);
+      };
+      $('full').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : wall.requestFullscreen());
+      $('screens').onchange = (event) => { state.n = Number(event.target.value); buildWall(); show(current, false); log(`The wall now has ${state.n} screens. Every scene re-flows.`); };
+      $('speed').onchange = (event) => { state.speed = Number(event.target.value); document.documentElement.style.setProperty('--speed', state.speed); };
+      $('transition').onchange = (event) => { state.transition = event.target.value; go(state.index + 1); };
+      $('clock').oninput = (event) => setTime(Number(event.target.value));
+      document.querySelectorAll('[data-time]').forEach((button) => (button.onclick = () => setTime(Number(button.dataset.time))));
+      let dayTimer = null;
+      $('runDay').onclick = () => {
+        const on = !dayTimer;
+        press($('runDay'), on);
+        if (on) dayTimer = setInterval(() => setTime(state.time >= 1320 ? 600 : state.time + 10), 500);
+        else { clearInterval(dayTimer); dayTimer = null; }
+      };
+      $('tNew').onclick = () => { state.newDish = !state.newDish; press($('tNew'), state.newDish); refresh(); };
+      $('tSale').onclick = () => { state.sale = !state.sale; press($('tSale'), state.sale); refresh({ jumpTo: state.sale ? 'combo' : null }); };
+      $('sold').innerHTML += ALL.map((item) => `<option value="${item.id}">${item.name}</option>`).join('');
+      $('sold').onchange = (event) => {
+        state.sold = event.target.value;
+        log(state.sold ? `${ALL.find((item) => item.id === state.sold).name} marked sold out. It is stamped on both menus and named in the ticker.` : 'Nothing is sold out now.');
+        refresh({ jumpTo: current && current.startsWith('menu') ? null : 'menu-classic', redraw: true });
+      };
+      let orderNumber = 40;
+      $('callOrder').onclick = () => { state.orders.push(++orderNumber); drawOverlays(); toast(orderNumber); log(`Order ${orderNumber} called. It pops up, then waits in the bottom bar. The playlist keeps going.`); };
+      $('clearOrders').onclick = () => { state.orders = []; drawOverlays(); };
+      $('tBusy').onclick = () => { state.busy = !state.busy; press($('tBusy'), state.busy); drawOverlays(); log(state.busy ? 'Busy kitchen notice on (sample wait time).' : 'Busy kitchen notice off.'); };
+      $('tZh').onclick = () => { state.zhFirst = !state.zhFirst; press($('tZh'), state.zhFirst); refresh({ redraw: true }); };
+      $('tReduce').onclick = () => { const on = document.body.classList.toggle('reduce'); press($('tReduce'), on); };
+      $('tSample').onclick = () => { const off = document.body.classList.toggle('no-sample'); press($('tSample'), !off); };
+      document.addEventListener('keydown', (event) => {
+        if (event.target.matches('input, select')) return;
+        if (event.key === ' ') { event.preventDefault(); $('play').click(); }
+        if (event.key === 'ArrowRight') go(state.index + 1);
+        if (event.key === 'ArrowLeft') go(state.index - 1);
+        if (event.key.toLowerCase() === 'f') $('full').click();
+      });
+
+      // Start. A link can open a state directly: ?scene=happy-hour&time=930&screens=3&paused=1
+      const query = new URLSearchParams(location.search);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { document.body.classList.add('reduce'); press($('tReduce'), true); }
+      if (query.get('screens') === '3') { state.n = 3; $('screens').value = '3'; }
+      if (query.get('time')) { state.time = Number(query.get('time')); $('clock').value = state.time; }
+      if (query.get('new')) { state.newDish = true; press($('tNew'), true); }
+      if (query.get('sold')) { state.sold = query.get('sold'); $('sold').value = state.sold; }
+      if (query.get('zh')) { state.zhFirst = true; press($('tZh'), true); }
+      if (query.get('busy')) { state.busy = true; press($('tBusy'), true); }
+      if (query.get('orders')) state.orders = [41, 42];
+      if (query.get('transition')) { state.transition = query.get('transition'); $('transition').value = state.transition; }
+      if (query.get('paused')) $('play').click();
+      buildWall();
+      queue = buildQueue();
+      lastPart = daypart();
+      $('daypart').textContent = `${clockText(state.time)} · ${PART[lastPart]}`;
+      go(Math.max(0, queue.indexOf(query.get('scene'))), false);
+      log('The wall started. The playlist follows the clock.');
+      requestAnimationFrame(tick);
+    </script>
+  </body>
+</html>

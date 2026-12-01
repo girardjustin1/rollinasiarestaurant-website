@@ -27,7 +27,7 @@ const preview: Preview = {
         //   Start here        what this is, where everything lives, where the work stands
         //   Foundations       colour, type, shape and motion, voice
         //   Brand             logo, mascot, icons, photography, how the look was found
-        //   Menus & signage   TV menu boards and the printed fold-out menu
+        //   Menus & signage   TV menu boards, livelier concepts, the moving prototype, the printed menu
         //   Packaging         takeaway containers and the review cards that go in the bag
         //   Marketing         link banners, Instagram, Google Business Profile
         //   Components        the website's building blocks
@@ -51,7 +51,13 @@ const preview: Preview = {
             'Delivery badge',
           ],
           'Menus & signage',
-          ['Overview', 'TV menu boards', 'Printed menu'],
+          [
+            'Overview',
+            'TV menu boards',
+            'TV menu concepts',
+            'TV signage prototype',
+            'Printed menu',
+          ],
           'Packaging',
           ['Takeaway packaging', 'Review cards'],
           'Marketing',

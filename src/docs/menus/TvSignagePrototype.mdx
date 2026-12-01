@@ -1,0 +1,127 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, Lead, Page, PageHeader, Points, Table } from '../components/Doc';
+
+export const proto = './prototypes/tv-signage/index.html';
+
+<Meta title="Menus & signage/TV signage prototype" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Menus & signage"
+  title={<>The wall, <em>moving.</em></>}
+  lead="A working mock-up of the TVs as a living sign. It plays a list of scenes, changes with the time of day, and reacts when something happens in the shop."
+  chips={['Two or three screens', 'One file, no internet needed', 'Sample offers only']}
+/>
+
+<Lead>
+  A picture on a TV can only show the menu. A sign that moves can also push a new dish, run happy hour for two hours and
+  stop, cross out a dish that sold out, and call an order number. This prototype shows how that would look and how one
+  scene hands over to the next. Use the controls under the screens to try each case.
+</Lead>
+
+<div className="sb-unstyled" style={{ margin: '24px 0 12px', border: '1px solid #d9b6a0' }}>
+  <iframe
+    src={proto}
+    title="Rollin’ Asia TV signage prototype"
+    loading="lazy"
+    style={{ display: 'block', width: '100%', height: 1240, border: 0 }}
+  />
+</div>
+
+<CtaRow>
+  <Cta href={proto} kind="primary">Open it on its own page</Cta>
+  <Cta href={`${proto}?screens=3`}>Three screens</Cta>
+  <Cta href={`${proto}?time=930&scene=happy-hour`}>Happy hour</Cta>
+  <Cta href={`${proto}?new=1&scene=new-dish`}>A new dish</Cta>
+  <Cta href={`${proto}?time=1300`}>Closed</Cta>
+</CtaRow>
+
+## The scenes
+
+<Table
+  head={['Scene', 'What it is', 'When it plays']}
+  rows={[
+    ['Menu, classic', 'The calm menu: photo, name in two languages, price.', 'Always. It is the base.'],
+    ['Menu, colour blocks', 'The same dishes in bold bands with round photos and the mascot peeking in.', 'Always, taking turns with the classic menu.'],
+    ['Dish spotlight', 'One dish across the whole wall. A different dish each time round.', 'Once per loop.'],
+    ['Catering', 'Trays photo, the three-day notice, email and phone.', 'Once per loop.'],
+    ['Frozen packs', 'Take some home.', 'Once per loop.'],
+    ['Review ask', 'A thank-you and a QR code (a placeholder for now).', 'Once per loop.'],
+    ['Lunch combo sale', 'Bowl plus dumplings, the old price struck through, the new one large.', 'At lunch, or when the sale switch is on.'],
+    ['Happy hour', 'Big type, the offer, and a bar that counts down the time left.', 'Only inside happy hour.'],
+    ['New dish launch', 'A starburst, a NEW tag, the dish and the mascot.', 'While the new-dish switch is on.'],
+    ['Last call', 'The kitchen is about to close.', 'The last half hour.'],
+    ['Closed', 'The mascot rides a noodle road across the wall. No menu, no prices.', 'Outside opening hours.'],
+  ]}
+/>
+
+## What happens when…
+
+<Table
+  head={['In the shop', 'On the wall']}
+  rows={[
+    ['A new dish launches', 'It takes over the wall once, straight away. After that it takes turns with the menu, and its name runs in the bottom bar.'],
+    ['A sale starts', 'The same: one takeover, then a turn after every menu scene.'],
+    ['Happy hour begins', 'The happy hour scene joins by itself. A badge in the bottom bar counts the minutes down. At the end it leaves by itself.'],
+    ['A dish sells out', 'It is greyed and stamped “Sold out today” on both menus, and named in the bottom bar. The price disappears so nobody orders it.'],
+    ['An order is ready', 'The number pops up large for a few seconds, then waits in the bottom bar. The menu never stops.'],
+    ['The kitchen is busy', 'A wait-time note sits in the bottom bar.'],
+    ['Closing time', 'Last call joins for the final half hour. Then everything is replaced by the closed screen.'],
+    ['Two promos at once', 'They take turns. There is never more than one promo between two menu scenes.'],
+    ['A customer reads Chinese first', 'One switch puts the Chinese names first and the English second, on every scene.'],
+    ['The wall has three TVs, not two', 'Every scene re-flows. Words and pictures stay inside one screen each, so the gap between TVs never cuts through them.'],
+  ]}
+/>
+
+## How one scene hands over to the next
+
+<Points
+  items={[
+    ['Scooter sweep:', 'a red sheet crosses the whole wall with the mascot on his scooter at the front. The scene changes behind it.'],
+    ['Noodle stripes:', 'red and yellow bars drop in one after another, hold, and drop away.'],
+    ['Push:', 'the new scene slides in and pushes the old one out, one screen a beat after the other.'],
+    ['Circle wipe:', 'the new scene opens from the middle of each screen.'],
+    ['Drop:', 'the new scene falls in from the top with a small bounce.'],
+    ['Zoom and fade:', 'the two quiet ones, for when the sign should not shout.'],
+  ]}
+/>
+
+Inside a scene, prices pop in, dish rows rise one after another, the mascot bobs or hops, and photos drift slowly. The “Less motion” switch turns all of that down to a simple fade.
+
+## The rules it follows
+
+<Points
+  items={[
+    ['1. Closed beats everything.', 'One quiet screen, nothing else.'],
+    ['2. Alerts never stop the menu.', 'Orders ready, sold out and busy kitchen live in the bottom bar.'],
+    ['3. Timed offers follow the clock.', 'They join and leave by themselves.'],
+    ['4. A push takes over once, then waits its turn.', 'New dishes and sales.'],
+    ['5. The menu always comes back.', 'A customer never waits more than one scene to see it.'],
+  ]}
+/>
+
+<Callout tone="caution" title="Everything on offer here is a sample">
+  The happy hour, the lunch combo, the opening hours, the wait time and the “chili-oil broad noodles” dish are made up to
+  show how the sign behaves. Every price reads $00. The catering details and the eleven menu dishes are the real ones.
+  The yellow is not a brand colour yet.
+</Callout>
+
+<Callout title="What this is, and is not">
+  It is one web page, <code>prototypes/tv-signage/index.html</code>, that runs in any browser with no internet. It is a
+  mock-up to agree on behaviour and style. It is not connected to a till or an ordering system, and the switches are
+  flipped by hand. A real version would need a small player behind each TV and a simple page for staff to flip the
+  switches.
+</Callout>
+
+<Callout tone="owner" title="What we need from Joy">
+  Which of these cases matter in the shop, real opening hours, and whether there will be a happy hour or a lunch deal at
+  all. With that, the made-up scenes are replaced by real ones.
+</Callout>
+
+<CtaRow>
+  <Cta href="?path=/docs/menus-signage-tv-menu-concepts--docs">The five still concepts</Cta>
+  <Cta href="?path=/docs/menus-signage-tv-menu-boards--docs">The first, calmer boards</Cta>
+</CtaRow>
+
+</Page>

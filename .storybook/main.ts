@@ -6,7 +6,11 @@ const config: StorybookConfig = {
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y'],
   framework: { name: '@storybook/react-vite', options: {} },
   // brand-library/ is Storybook-only: the website build never copies it.
-  staticDirs: ['../public', { from: '../brand-library', to: '/library' }],
+  staticDirs: [
+    '../public',
+    { from: '../brand-library', to: '/library' },
+    { from: '../prototypes', to: '/prototypes' },
+  ],
   core: { disableTelemetry: true },
 };
 export default config;

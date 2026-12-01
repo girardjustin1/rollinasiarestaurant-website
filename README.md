@@ -36,6 +36,7 @@ This page is a directory. It says what is in the repository and where to find it
 | Packaging system, empty containers | `brand-library/packaging-system/`   | 10    |
 | TV menu boards                     | `brand-library/tv-menu-boards/`     | 5     |
 | TV menu boards on the wall         | `brand-library/tv-in-place/`        | 2     |
+| TV menu concepts, livelier         | `brand-library/tv-menu-concepts/`   | 5     |
 | Fold-out printed menu              | `brand-library/printed-menu/`       | 6     |
 | Google review print pieces         | `brand-library/review-cards/`       | 5     |
 | Link-sharing banners               | `brand-library/sharing-banners/`    | 3     |
@@ -47,13 +48,15 @@ Almost every food and packaging image is a generated mockup, not a photograph of
 
 ### Menus and signage
 
-| What                                                   | Where                         | In Storybook                     |
-| ------------------------------------------------------ | ----------------------------- | -------------------------------- |
-| The dish list (one source for the website and the TVs) | `src/data/menu.ts`            | Menus & signage → Overview       |
-| TV menu boards, drawn in code                          | `src/signage/`                | Menus & signage → TV menu boards |
-| TV screens as 1920 × 1080 pictures                     | `tv-menu-boards/`             | Menus & signage → TV menu boards |
-| Fold-out printed menu concepts                         | `brand-library/printed-menu/` | Menus & signage → Printed menu   |
-| Catering dishes, portions and prices                   | `src/data/catering.ts`        | Components → Catering menu       |
+| What                                                   | Where                             | In Storybook                           |
+| ------------------------------------------------------ | --------------------------------- | -------------------------------------- |
+| The dish list (one source for the website and the TVs) | `src/data/menu.ts`                | Menus & signage → Overview             |
+| TV menu boards, drawn in code                          | `src/signage/`                    | Menus & signage → TV menu boards       |
+| TV screens as 1920 × 1080 pictures                     | `tv-menu-boards/`                 | Menus & signage → TV menu boards       |
+| Five livelier two-screen concepts (generated)          | `brand-library/tv-menu-concepts/` | Menus & signage → TV menu concepts     |
+| The moving sign: scenes, transitions, what-if cases    | `prototypes/tv-signage/`          | Menus & signage → TV signage prototype |
+| Fold-out printed menu concepts                         | `brand-library/printed-menu/`     | Menus & signage → Printed menu         |
+| Catering dishes, portions and prices                   | `src/data/catering.ts`            | Components → Catering menu             |
 
 ### The website
 
@@ -84,17 +87,17 @@ Almost every food and packaging image is a generated mockup, not a photograph of
 
 Storybook opens on _Start here → Overview_. Nine folders, in this order:
 
-| Folder          | Contents                                                                                           |
-| --------------- | -------------------------------------------------------------------------------------------------- |
-| Start here      | Overview, Directory (where every file lives), Status board (what is done and what is waiting)      |
-| Foundations     | Colour with contrast figures, typography, shape and motion, voice                                  |
-| Brand           | Logo, mascot, icons, photography, the record of each exploration round, and the live asset stories |
-| Menus & signage | TV menu boards for two or three screens, and the printed fold-out menu concepts                    |
-| Packaging       | Takeaway containers and the Google review cards that go in the bag                                 |
-| Marketing       | Link banners, Instagram posts, Google Business Profile pictures                                    |
-| Components      | The website’s building blocks                                                                      |
-| Pages           | Menu, catering and our story at desktop, tablet and phone sizes                                    |
-| Concepts        | Ideas that are built and switched off, such as the Google review prompts                           |
+| Folder          | Contents                                                                                                                              |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Start here      | Overview, Directory (where every file lives), Status board (what is done and what is waiting)                                         |
+| Foundations     | Colour with contrast figures, typography, shape and motion, voice                                                                     |
+| Brand           | Logo, mascot, icons, photography, the record of each exploration round, and the live asset stories                                    |
+| Menus & signage | TV menu boards for two or three screens, five livelier concepts, the moving signage prototype, and the printed fold-out menu concepts |
+| Packaging       | Takeaway containers and the Google review cards that go in the bag                                                                    |
+| Marketing       | Link banners, Instagram posts, Google Business Profile pictures                                                                       |
+| Components      | The website’s building blocks                                                                                                         |
+| Pages           | Menu, catering and our story at desktop, tablet and phone sizes                                                                       |
+| Concepts        | Ideas that are built and switched off, such as the Google review prompts                                                              |
 
 The written pages share one set of building blocks in `src/docs/components/Doc.tsx`.
 
@@ -134,7 +137,9 @@ npm run storybook        # Storybook at http://127.0.0.1:6006
 | Website   | https://rollinasiarestaurant.com (Vercel) | Every merge to `main` deploys. Every pull request gets a preview link. |
 | Storybook | Local only                                | `npm run storybook`. Not hosted yet.                                   |
 
-`brand-library/` and `tv-menu-boards/` are not part of the website build, so they never ship to the live site.
+`brand-library/`, `tv-menu-boards/` and `prototypes/` are not part of the website build, so they never ship to the live site.
+
+The TV signage prototype is one web page with its own copies of the fonts, photos and mascot. Open `prototypes/tv-signage/index.html` in a browser; it needs no server and no internet. Its offers, hours and prices are samples.
 
 ## Rules worth knowing
 
@@ -151,5 +156,6 @@ npm run storybook        # Storybook at http://127.0.0.1:6006
 - The final name and recipe for “Shaanxi mixed noodles”, and which dishes are spicy.
 - DoorDash and Uber Eats links.
 - Real food photographs to replace the generated ones.
-- Two TV screens or three, and the container sizes from the packaging supplier.
+- Two TV screens or three, which TV menu concept to build, and the container sizes from the packaging supplier.
+- Whether there will be a happy hour or a lunch deal, for the TV signage.
 - A fluent reader’s check of the Simplified Chinese text.

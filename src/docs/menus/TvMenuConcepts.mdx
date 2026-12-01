@@ -1,0 +1,116 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Cta, CtaRow, Lead, Page, PageHeader, Table } from '../components/Doc';
+import { libraryUrl } from '../library';
+
+export const Shot = ({ name, alt }) => (
+  <a
+    className="sb-unstyled"
+    href={libraryUrl('tv-menu-concepts', name)}
+    target="_blank"
+    rel="noreferrer"
+    style={{ display: 'block', margin: '18px 0 10px' }}
+  >
+    <img
+      src={libraryUrl('tv-menu-concepts', name)}
+      alt={alt}
+      loading="lazy"
+      style={{ display: 'block', width: '100%', height: 'auto' }}
+    />
+  </a>
+);
+
+<Meta title="Menus & signage/TV menu concepts" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Menus & signage"
+  title={<>Five livelier menus, <em>with more of the mascot.</em></>}
+  lead="A second round for the two TV screens: bolder colour, bigger food, a price badge on every dish, and the mascot doing something in every corner."
+  chips={['Two screens', 'Generated concepts', '1 December 2026']}
+/>
+
+<Lead>
+  The first boards are calm and easy to read. These five go the other way, towards the loud, colour-blocked boards of a
+  fast-casual counter. Each one is a picture made with an image generator, so treat it as a sketch of a direction. The
+  one you pick gets built properly in code, like the first boards.
+</Lead>
+
+## 1. Colour-block party
+
+Bands of red, yellow and cream, one food group in each. Big tubs of food, a round price badge on every dish, and the mascot slurping, hugging a dumpling and giving a thumbs-up.
+
+<Shot name="01-colour-block-party" alt="Two TV screens with red, yellow and cream bands, food in branded tubs and the mascot in three poses" />
+
+**Good for:** reading from far away. It is the closest to the reference boards you sent.
+
+## 2. Comic strip
+
+Each food group is a comic panel with halftone dots. The mascot reacts in a speech bubble: Slurp, Yum, So good, Crunch.
+
+<Shot name="02-comic-strip" alt="Two TV screens drawn as comic panels, with the mascot and speech bubbles beside each food group" />
+
+**Good for:** personality. The mascot does the selling. The dish names are smaller than in concept 1.
+
+## 3. The noodle road
+
+One noodle runs across both screens like a road. The mascot rides it on a scooter, and each food group is a signpost along the way.
+
+<Shot name="03-the-noodle-road" alt="Two red TV screens joined by a cream noodle road, with the mascot on a scooter and signposts for each food group" />
+
+**Good for:** tying the two screens into one picture, and for the name: things are rollin’.
+
+## 4. Sticker sheet
+
+Everything is a sticker on a cream sheet: dishes, ribbon headings, starburst prices and six mascot poses.
+
+<Shot name="04-sticker-sheet" alt="Two cream TV screens covered in sticker-style dishes, ribbons and six mascot poses" />
+
+**Good for:** warmth. It is the lightest and friendliest of the five, and the nearest to the website.
+
+## 5. The wok star
+
+A giant chef mascot tosses noodles and dumplings out of a flaming wok, right across the join between the two screens. The menu sits in cream cards at the two ends.
+
+<Shot name="05-the-wok-star" alt="Two dark red TV screens with a giant chef mascot tossing food from a flaming wok across both screens" />
+
+**Good for:** stopping people in the doorway. It gives the menu the least room.
+
+## Side by side
+
+<Table
+  head={['', 'Mascot', 'Food size', 'Reads from far', 'Room for more dishes']}
+  rows={[
+    ['1. Colour-block party', 'Three poses', 'Large', 'Best', 'Some'],
+    ['2. Comic strip', 'Five poses, with speech', 'Medium', 'Good', 'Some'],
+    ['3. The noodle road', 'Three poses, one story', 'Medium', 'Good', 'Tight'],
+    ['4. Sticker sheet', 'Six poses', 'Medium', 'Good', 'Most'],
+    ['5. The wok star', 'One giant, two small', 'Small', 'Fair', 'Least'],
+  ]}
+  caption="My reading of the five pictures. Nothing here was measured on a real TV."
+/>
+
+<Callout tone="caution" title="What is not real in these pictures">
+  Every price reads $00 because no price is confirmed. The dish names were checked and all eleven are right on every
+  concept. The pictures leave out the Chinese names, because image generators draw Chinese characters wrongly; the built
+  version takes them from the dish list. Concept 3 has a stray label in its bottom corner, concept 5 shows one extra
+  noodle bowl with no name, and the fried chicken photo in concept 2 stands in for all three crispy dishes.
+</Callout>
+
+<Callout tone="caution" title="The yellow is new">
+  All five use an egg-yolk yellow for the price badges and some of the bands. That yellow is not in the brand colours
+  today, which are red, cream and oxblood. If you like it, it gets added to the palette properly and checked for
+  contrast. If you do not, the same layouts work with cream badges.
+</Callout>
+
+<Callout tone="owner" title="What we need from Joy">
+  One or two favourites. The pick is then built in code so it reads the real dish list, shows the Chinese names, takes
+  real prices, and can move. The moving version already has a first try at concept 1 and concept 4.
+</Callout>
+
+<CtaRow>
+  <Cta href="?path=/docs/menus-signage-tv-signage-prototype--docs" kind="primary">See the moving prototype</Cta>
+  <Cta href="?path=/docs/menus-signage-tv-menu-boards--docs">The first, calmer boards</Cta>
+</CtaRow>
+
+</Page>

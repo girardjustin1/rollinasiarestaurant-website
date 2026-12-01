@@ -206,6 +206,20 @@ const collections = [
       })),
   },
   {
+    id: 'tv-menu-concepts',
+    title: 'TV menu concepts, livelier',
+    made: '2026-12-01',
+    items: async () =>
+      (await gallery('tv-menu-concepts')).map((item) => ({
+        name: `${pad(item.index)}-${slug(item.title)}`,
+        title: item.title,
+        note: item.description,
+        group: item.category,
+        source: `tv-menu-concepts/${item.file}`,
+        jobId: item.job_id,
+      })),
+  },
+  {
     id: 'printed-menu',
     title: 'Fold-out printed menu',
     made: '2026-10-19',
