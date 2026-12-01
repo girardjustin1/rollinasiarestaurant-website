@@ -4,3 +4,5 @@ storybook-static
 package-lock.json
 public
 artifacts
+*.mdx
+brand-library/

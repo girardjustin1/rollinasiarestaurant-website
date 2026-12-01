@@ -1,0 +1,1289 @@
+[
+  {
+    "id": "mascot-scenes",
+    "title": "Mascot scenes",
+    "made": "2026-10-15",
+    "items": [
+      {
+        "name": "01-hey-lets-roll",
+        "title": "Hey, let’s roll",
+        "note": "Welcome, homepage and about section",
+        "group": "Scene",
+        "jobId": "1f053745-d9fd-4b12-8d9b-539f016ea585",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "02-roll-with-it",
+        "title": "Roll with it",
+        "note": "Rolls category and menu accents",
+        "group": "Scene",
+        "jobId": "3d4de4d1-ce2f-4f05-ad0b-e09d4b22446f",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "03-wok-star",
+        "title": "Wok star",
+        "note": "Kitchen story and fresh preparation",
+        "group": "Scene",
+        "jobId": "9ccf9607-cc57-4469-9c8f-82cab2670554",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "04-dumpling-love",
+        "title": "Dumpling love",
+        "note": "Dumplings category and comfort-food sections",
+        "group": "Scene",
+        "jobId": "127b8d31-c271-4485-ba27-e91b7a3877fb",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "05-on-a-roll",
+        "title": "On a roll",
+        "note": "Delivery-partner section and takeout accents",
+        "group": "Scene",
+        "jobId": "50c9f9c2-20c7-426c-aa67-90d60214d59d",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "06-your-order-is-ready",
+        "title": "Your order is ready",
+        "note": "Takeout information and packaging accents",
+        "group": "Scene",
+        "jobId": "6adc75e9-54ac-402e-aa97-069dbb9a47d5",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "07-bring-the-heat",
+        "title": "Bring the heat",
+        "note": "Spice choices and spicy menu sections",
+        "group": "Scene",
+        "jobId": "ad89d2cb-bd6d-495d-a5fa-4f085c971f76",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "08-fresh-pick",
+        "title": "Fresh pick",
+        "note": "Vegetarian options and ingredient story",
+        "group": "Scene",
+        "jobId": "57f50b97-fe27-47f5-afbd-f9d2ef293c1e",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "09-better-together",
+        "title": "Better together",
+        "note": "Catering and sharing-meal sections",
+        "group": "Scene",
+        "jobId": "ef58fa79-9b5f-43f6-9bd9-05704ba87788",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "10-you-made-our-day",
+        "title": "You made our day",
+        "note": "Footer thank-you and community messages",
+        "group": "Scene",
+        "jobId": "e8e747c2-6dc7-4537-b232-1a44f409be3b",
+        "width": 2000,
+        "height": 2000
+      }
+    ]
+  },
+  {
+    "id": "icon-directions",
+    "title": "Icon directions",
+    "made": "2026-10-15",
+    "items": [
+      {
+        "name": "01-fine-line-badges",
+        "title": "Fine-line badges",
+        "note": "Light, elegant menu legend",
+        "group": "Icon sheet",
+        "jobId": "d7593741-cdda-48d6-bc26-1733fdbb7886",
+        "width": 1498,
+        "height": 2000
+      },
+      {
+        "name": "02-rounded-originals",
+        "title": "Rounded originals",
+        "note": "Closest match to your mascot",
+        "group": "Icon sheet",
+        "jobId": "ec0b9cc5-2d4d-43f5-9144-3d7d77fec4e7",
+        "width": 1498,
+        "height": 2000
+      },
+      {
+        "name": "03-retro-takeout-stamps",
+        "title": "Retro takeout stamps",
+        "note": "Bolder editorial and packaging accents",
+        "group": "Icon sheet",
+        "jobId": "11f251eb-22e5-45ad-968e-c04132c22f0d",
+        "width": 1498,
+        "height": 2000
+      }
+    ]
+  },
+  {
+    "id": "packaging",
+    "title": "Takeaway packaging",
+    "made": "2026-10-15",
+    "items": [
+      {
+        "name": "01-the-signature-noodle-bowl",
+        "title": "The signature noodle bowl",
+        "note": "Zha jiang mian in the signature cream bowl, with a vermilion lid and the bilingual seal.",
+        "detail": "Wide paper bowl · printed lid · chopstick sleeve",
+        "group": "Noodles",
+        "jobId": "7cebae9d-01be-4834-8dfb-07c920a78b3d",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "name": "02-the-noodle-counter-tub",
+        "title": "The noodle-counter tub",
+        "note": "A taller mixed-noodle container with graphic red printing and a peel-away lid.",
+        "detail": "Tall round tub · wraparound band · lid seal",
+        "group": "Noodles",
+        "jobId": "11a8d14b-4a54-4c84-958f-82d0b617edb1",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "03-dumplings-tucked-in",
+        "title": "Dumplings, tucked in",
+        "note": "A paper dumpling box with a mascot seal and room for a separate dipping cup.",
+        "detail": "Low folding box · greaseproof liner · sauce pot",
+        "group": "Dumplings",
+        "jobId": "ea992d7f-2aa8-4bd6-ac6f-cedf8bae9367",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "04-the-homestyle-rice-box",
+        "title": "The homestyle rice box",
+        "note": "Lu rou fan with egg in a practical takeaway tray, wrapped in Rollin’ Asia’s paper sleeve.",
+        "detail": "Rectangular meal bin · fitted lid · printed sleeve",
+        "group": "Rice & crispy",
+        "jobId": "b48d0aa6-1b1d-45b3-8f0d-81d8f27ca34c",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "05-the-crispy-lunch-tray",
+        "title": "The crispy lunch tray",
+        "note": "Pork tonkatsu in a rectangular foil tray with a printed paper lid and bold noodle-line band.",
+        "detail": "Foil takeaway tray · paper lid · red belly band",
+        "group": "Rice & crispy",
+        "jobId": "449f1117-7789-46b4-b5bd-bbfdacbc1743",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "name": "06-crunch-meets-slurp",
+        "title": "Crunch meets slurp",
+        "note": "A fried-chicken carton paired with the signature noodle bowl as a coordinated takeaway set.",
+        "detail": "Vented chicken bin · noodle bowl · matching sleeves",
+        "group": "Rice & crispy",
+        "jobId": "1f8ae476-ef6f-4dd0-9798-2816c56dd14a",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "07-a-little-joy-for-later",
+        "title": "A little Joy for later",
+        "note": "Frozen dumpling packaging with an ivory label, red noodle motif, and a clear product window.",
+        "detail": "Freezer pouch · dumpling window · branded label",
+        "group": "Frozen & sets",
+        "jobId": "f66ca2e5-7220-497b-ad62-73c976fecb59",
+        "width": 1498,
+        "height": 2000
+      },
+      {
+        "name": "08-the-whole-table-to-go",
+        "title": "The whole table, to go",
+        "note": "The full brand family: noodles lead a spread of dumplings, rice, and fried chicken with a branded carrier bag.",
+        "detail": "Complete takeaway family · paper carrier · container system",
+        "group": "Frozen & sets",
+        "jobId": "13a144c4-ed8c-4121-9863-1698f62c464a",
+        "width": 2000,
+        "height": 1125
+      }
+    ]
+  },
+  {
+    "id": "packaging-system",
+    "title": "Packaging system",
+    "made": "2026-12-01",
+    "items": [
+      {
+        "name": "01-the-meal-bin",
+        "title": "The meal bin",
+        "note": "Rectangular meal bin with a clear lid and a printed sleeve, closed and open.",
+        "group": "Bins",
+        "jobId": "54b4b28a-72cb-41ca-8972-abfeb45e3059",
+        "width": 2000,
+        "height": 1328
+      },
+      {
+        "name": "02-noodle-bowls-in-three-sizes",
+        "title": "Noodle bowls in three sizes",
+        "note": "Round paper noodle bowls, small, medium and large, with fitted printed lids.",
+        "group": "Bowls",
+        "jobId": "609282d5-8156-4b37-8591-84ec00e91929",
+        "width": 2000,
+        "height": 1328
+      },
+      {
+        "name": "03-the-dumpling-box",
+        "title": "The dumpling box",
+        "note": "Low folding box with a greaseproof liner and a sauce pot, closed and open.",
+        "group": "Boxes",
+        "jobId": "7cc421c9-9227-45b7-9f3a-9bdc68d539ee",
+        "width": 2000,
+        "height": 1328
+      },
+      {
+        "name": "04-the-katsu-tray",
+        "title": "The katsu tray",
+        "note": "Foil tray with a printed paperboard lid, closed and open.",
+        "group": "Trays",
+        "jobId": "818f3232-c6a5-44cc-a280-27e3e40d7a40",
+        "width": 2000,
+        "height": 1328
+      },
+      {
+        "name": "05-the-fried-chicken-carton",
+        "title": "The fried chicken carton",
+        "note": "Vented red carton with a fold-over top, closed and open.",
+        "group": "Boxes",
+        "jobId": "97fde04e-f91f-4a31-be1b-42c136005fdd",
+        "width": 2000,
+        "height": 1328
+      },
+      {
+        "name": "06-carrier-bags",
+        "title": "Carrier bags",
+        "note": "Large and small paper carrier bags with sticker seals.",
+        "group": "Bags",
+        "jobId": "be52d3d3-e345-4c3e-8ad2-b0ac9121bdbc",
+        "width": 2000,
+        "height": 1328
+      },
+      {
+        "name": "07-the-small-things",
+        "title": "The small things",
+        "note": "Sauce pots, chopstick sleeve, napkin, sticker seals, belly band, cutlery kit and cup.",
+        "group": "Extras",
+        "jobId": "c3c0b60c-bf1e-41e8-9855-36067b3aecd6",
+        "width": 2000,
+        "height": 1328
+      },
+      {
+        "name": "08-the-whole-family",
+        "title": "The whole family",
+        "note": "Every container in one line-up.",
+        "group": "Line-up",
+        "jobId": "87be7683-ac6c-45eb-8667-b4c9a467b2b4",
+        "width": 2000,
+        "height": 1131
+      },
+      {
+        "name": "09-ready-for-pickup",
+        "title": "Ready for pickup",
+        "note": "Packed orders waiting on the pickup shelf.",
+        "group": "In use",
+        "jobId": "c3cbaa2a-469e-4df6-8a37-6ea22ebe729e",
+        "width": 2000,
+        "height": 1328
+      },
+      {
+        "name": "10-catering-trays",
+        "title": "Catering trays",
+        "note": "Half and full foil catering trays with lids and belly bands.",
+        "group": "Trays",
+        "jobId": "811505ec-ea66-4cd1-83f1-28a0a61170d1",
+        "width": 2000,
+        "height": 1328
+      }
+    ]
+  },
+  {
+    "id": "food",
+    "title": "Menu food photography",
+    "made": "2026-10-15",
+    "items": [
+      {
+        "name": "01-shaanxi-mixed-noodles",
+        "title": "Shaanxi mixed noodles",
+        "note": "An illustrative mixed-noodle presentation for the clipped Shaanxi menu entry; exact recipe and full name remain open.",
+        "detail": "Wide noodle bowl · working dish name",
+        "group": "Noodles",
+        "concept": false,
+        "jobId": "453157b6-4a55-4cea-b7c0-5e180085ff36",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "02-frozen-dumpling-pack",
+        "title": "Frozen dumpling pack",
+        "note": "A branded frozen dumpling pouch with a clear window and a few uncooked dumplings alongside.",
+        "detail": "Freezer pouch · window · uncooked dumplings",
+        "group": "Dumplings",
+        "concept": false,
+        "jobId": "9a464634-aafc-4621-99b2-7bcd16789943",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "03-pork-dumplings",
+        "title": "Pork dumplings",
+        "note": "Pork dumplings with a softly pleated wrapper and golden pan-fried bases.",
+        "detail": "Dumpling box · separate dipping cup",
+        "group": "Dumplings",
+        "concept": false,
+        "jobId": "f7e6bfde-a181-424a-82b9-e7afde04ffeb",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "04-beef-dumplings",
+        "title": "Beef dumplings",
+        "note": "Beef dumplings with a visible cooked filling and a matching red packaging sleeve.",
+        "detail": "Dumpling box · red sleeve · sauce cup",
+        "group": "Dumplings",
+        "concept": false,
+        "jobId": "52d10395-e7c4-45d6-bf7d-8281f2df5228",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "05-vegetable-dumplings",
+        "title": "Vegetable dumplings",
+        "note": "Vegetable dumplings with a colorful illustrative filling; ingredients are not a final recipe.",
+        "detail": "Ivory folding box · circular mascot seal",
+        "group": "Dumplings",
+        "concept": false,
+        "jobId": "3deb78f6-16cd-4229-9da9-d0de533ad6a0",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "06-bok-choy-dumplings",
+        "title": "Bok choy dumplings",
+        "note": "A distinct bok choy dumpling image with leafy green filling visible in the foreground.",
+        "detail": "Dumpling box · noodle-pattern liner",
+        "group": "Dumplings",
+        "concept": false,
+        "jobId": "385c5968-3cc5-46cd-9d6b-776b3c5ab098",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "07-pork-tonkatsu",
+        "title": "Pork tonkatsu",
+        "note": "A sliced pork cutlet in a takeaway meal tray, with rice and cabbage as illustrative sides.",
+        "detail": "Rectangular meal tray · paper lid · sauce pot",
+        "group": "Rice & crispy",
+        "concept": false,
+        "jobId": "2336ba30-4471-486c-b8bc-1c30baefc1f0",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "08-chicken-katsu",
+        "title": "Chicken katsu",
+        "note": "Chicken katsu, confirmed from the abbreviated “chicken” entry, shown in a branded takeaway meal bin.",
+        "detail": "Rectangular meal bin · branded sleeve",
+        "group": "Rice & crispy",
+        "concept": false,
+        "jobId": "4d455eec-c3a8-4a22-a2ff-720983ac0435",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "09-lu-rou-fan-with-egg",
+        "title": "Lu rou fan with egg",
+        "note": "Braised pork over rice with egg in the coordinated takeaway meal bin.",
+        "detail": "Rice bin · fitted lid · red sleeve",
+        "group": "Rice & crispy",
+        "concept": false,
+        "jobId": "8af5372a-78b1-4202-bc4b-7b3c2f835794",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "10-zha-jiang-mian",
+        "title": "Zha jiang mian",
+        "note": "Wheat noodles with a rich minced-meat sauce and cucumber in the signature bowl.",
+        "detail": "Signature ivory noodle bowl · vermilion lid",
+        "group": "Noodles",
+        "concept": false,
+        "jobId": "82132629-b3b4-4b9d-8bd2-51d64d62b2a5",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "11-fried-chicken",
+        "title": "Fried chicken",
+        "note": "Golden fried chicken in a vented red takeaway carton with the mascot seal.",
+        "detail": "Vented red carton · greaseproof liner",
+        "group": "Rice & crispy",
+        "concept": false,
+        "jobId": "3ea03333-8ab9-4f24-8de2-f1abb7010309",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "12-scallion-oil-noodles",
+        "title": "Scallion-oil noodles",
+        "note": "Additional noodle concept 1 of 5: glossy thin wheat noodles with scallions.",
+        "detail": "Signature bowl · scallion-oil noodle idea",
+        "group": "Noodle concepts",
+        "concept": true,
+        "jobId": "fb58f23c-cd16-4c4a-af21-cb11b7ec2cd9",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "13-chili-oil-broad-noodles",
+        "title": "Chili-oil broad noodles",
+        "note": "Additional noodle concept 2 of 5: folded broad noodles with chili oil and greens.",
+        "detail": "Wide bowl · broad-noodle idea",
+        "group": "Noodle concepts",
+        "concept": true,
+        "jobId": "2345885b-3718-4fee-ae5c-90ea5e7dcd39",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "14-braised-beef-noodles",
+        "title": "Braised-beef noodles",
+        "note": "Additional noodle concept 3 of 5: thick wheat noodles with tender braised beef.",
+        "detail": "Deep noodle tub · braised-beef noodle idea",
+        "group": "Noodle concepts",
+        "concept": true,
+        "jobId": "d78c8c0a-ec6d-4e98-8afb-a97d40994867",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "15-mushroom-bok-choy-noodles",
+        "title": "Mushroom & bok choy noodles",
+        "note": "Additional noodle concept 4 of 5: wheat noodles with mushrooms and bok choy.",
+        "detail": "Signature bowl · mushroom-and-greens noodle idea",
+        "group": "Noodle concepts",
+        "concept": true,
+        "jobId": "5d31ee9b-7493-4e34-834c-1c1ad30e93a2",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "16-ginger-scallion-chicken-noodles",
+        "title": "Ginger-scallion chicken noodles",
+        "note": "Additional noodle concept 5 of 5: wheat noodles with chicken, ginger, and scallion.",
+        "detail": "Signature bowl · chicken noodle idea",
+        "group": "Noodle concepts",
+        "concept": true,
+        "jobId": "2da3ae02-3d8e-43b3-b236-41694857b651",
+        "width": 2000,
+        "height": 2000
+      }
+    ]
+  },
+  {
+    "id": "campaign",
+    "title": "Made for good company",
+    "made": "2026-10-15",
+    "items": [
+      {
+        "name": "01-one-bowl-one-good-bite",
+        "title": "One bowl, one good bite",
+        "note": "One hand cradles the signature bowl while the other lifts a small bundle of noodles.",
+        "detail": "Zha jiang mian · hand-held bowl · chopstick lift",
+        "group": "Hands & lifts",
+        "jobId": "a0954289-d576-41a2-9c8c-72a2b133d26a",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "02-the-long-noodle-lift",
+        "title": "The long noodle lift",
+        "note": "Broad noodles rise into a tall frame above the same branded bowl.",
+        "detail": "Chili-oil broad noodles · vertical lift",
+        "group": "Hands & lifts",
+        "jobId": "ffd45af3-3253-4f92-b956-f712f0465b95",
+        "width": 1498,
+        "height": 2000
+      },
+      {
+        "name": "03-lunch-straight-overhead",
+        "title": "Lunch, straight overhead",
+        "note": "An overhead lunch moment with two relaxed hands and a compact tabletop.",
+        "detail": "Scallion-oil noodles · overhead hands",
+        "group": "Tabletop & sharing",
+        "jobId": "eb2222df-0d67-416b-9d5f-784386b22863",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "04-a-bowl-in-good-hands",
+        "title": "A bowl in good hands",
+        "note": "A portrait crop of a beef-noodle bowl supported by two hands.",
+        "detail": "Braised-beef noodles · cupped bowl portrait",
+        "group": "Hands & lifts",
+        "jobId": "957650f6-1d09-4da0-b19c-579084045605",
+        "width": 1498,
+        "height": 2000
+      },
+      {
+        "name": "05-across-the-counter",
+        "title": "Across the counter",
+        "note": "A small-counter handoff with two hands and a consistent noodle bowl.",
+        "detail": "Mushroom & bok choy noodles · handoff",
+        "group": "Counter moments",
+        "jobId": "74cf8aa8-fdf9-48b9-a972-3698155441a1",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "name": "06-a-little-noodle-twirl",
+        "title": "A little noodle twirl",
+        "note": "A close crop of chopsticks gathering chicken noodles above the bowl.",
+        "detail": "Ginger-scallion chicken noodles · chopstick gather",
+        "group": "Hands & lifts",
+        "jobId": "8275733c-0c29-4db3-9877-f9a5eed8792b",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "07-fold-shine-texture",
+        "title": "Fold, shine, texture",
+        "note": "A close food crop focused on broad noodle folds, sauce, and the bowl rim.",
+        "detail": "Shaanxi mixed noodles · tight food detail",
+        "group": "Detail crops",
+        "jobId": "50dcbaf4-c91d-4f1a-b9c7-540ee6b48e2e",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "name": "08-that-first-look-inside",
+        "title": "That first look inside",
+        "note": "A hand lifts the fitted lid to reveal the noodle bowl.",
+        "detail": "Zha jiang mian · opening the lid",
+        "group": "Counter moments",
+        "jobId": "71a80ea3-1dc7-4397-bce0-5683ba8fd0cf",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "09-two-bowls-a-small-table",
+        "title": "Two bowls, a small table",
+        "note": "A wide overhead composition with two noodle bowls and hands entering from opposite sides.",
+        "detail": "Zha jiang mian & scallion noodles · overhead pair",
+        "group": "Tabletop & sharing",
+        "jobId": "d6d18bce-767d-41a0-a1f8-b32b1edd75aa",
+        "width": 2000,
+        "height": 1125
+      },
+      {
+        "name": "10-one-perfect-dumpling",
+        "title": "One perfect dumpling",
+        "note": "A single pork dumpling lifted from the familiar takeaway box.",
+        "detail": "Pork dumplings · chopstick pickup",
+        "group": "Hands & lifts",
+        "jobId": "d802601e-1cd4-47e9-b79f-21d47e594d22",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "11-the-sauce-dip",
+        "title": "The sauce dip",
+        "note": "An intimate dipping shot with a thin crescent beef dumpling and sauce cup.",
+        "detail": "Beef dumplings · dipping detail",
+        "group": "Detail crops",
+        "jobId": "f5a130e7-eeaf-4b3e-9e55-fc2f797e16bf",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "name": "12-passed-with-care",
+        "title": "Passed with care",
+        "note": "A vertical handoff of the vegetable-dumpling box across a narrow counter.",
+        "detail": "Vegetable dumplings · box handoff",
+        "group": "Counter moments",
+        "jobId": "6952c3a9-8236-4c24-8917-9f860727e9a5",
+        "width": 1498,
+        "height": 2000
+      },
+      {
+        "name": "13-green-filling-golden-edge",
+        "title": "Green filling, golden edge",
+        "note": "A close crop of a bok choy dumpling, held above its takeaway box.",
+        "detail": "Bok choy dumplings · filling close-up",
+        "group": "Detail crops",
+        "jobId": "5707176a-b964-4a40-8cb8-5b687a63e010",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "14-lunch-tray-ready-to-go",
+        "title": "Lunch tray, ready to go",
+        "note": "A sliced pork-katsu meal supported by two hands, with the same foil tray and printed lid.",
+        "detail": "Pork tonkatsu · two-hand tray hold",
+        "group": "Hands & lifts",
+        "jobId": "11348a60-ecee-4e5f-a8fa-4336975f70f7",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "name": "15-open-for-lunch",
+        "title": "Open for lunch",
+        "note": "One hand opens a chicken-katsu takeaway bin on the countertop.",
+        "detail": "Chicken katsu · lid opening on counter",
+        "group": "Counter moments",
+        "jobId": "3f51f8d2-697d-42cf-b5da-e75bfc6873d4",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "16-a-spoonful-of-home",
+        "title": "A spoonful of home",
+        "note": "A close spoonful of braised pork and rice above the branded meal bin.",
+        "detail": "Lu rou fan with egg · spoon close-up",
+        "group": "Detail crops",
+        "jobId": "a17e7fe3-d4f2-4db4-8af5-c45a38284265",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "17-your-rice-bowl-is-ready",
+        "title": "Your rice bowl is ready",
+        "note": "A vertical counter moment as the rice meal is slid toward the viewer.",
+        "detail": "Lu rou fan with egg · counter slide",
+        "group": "Counter moments",
+        "jobId": "ec360ce8-5a3c-4705-b904-c0f9b6817234",
+        "width": 1498,
+        "height": 2000
+      },
+      {
+        "name": "18-hear-the-crunch",
+        "title": "Hear the crunch",
+        "note": "Two hands split a piece of fried chicken above the vented red carton.",
+        "detail": "Fried chicken · tear-apart moment",
+        "group": "Hands & lifts",
+        "jobId": "8387e139-f51f-4106-8b1a-2876aeedfabf",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "19-a-little-joy-for-later",
+        "title": "A little Joy for later",
+        "note": "A hand-held frozen dumpling pouch with a few uncooked dumplings on parchment.",
+        "detail": "Frozen dumpling pack · hand-held pouch",
+        "group": "Hands & lifts",
+        "jobId": "8da32b60-2de7-4d1a-93e8-222e3715c80e",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "20-good-food-good-company",
+        "title": "Good food, good company",
+        "note": "A wide takeaway-table spread with four hands reaching naturally for the food.",
+        "detail": "Noodles, dumplings, rice & chicken · compact spread",
+        "group": "Tabletop & sharing",
+        "jobId": "e044c7ea-4dbc-4217-817f-0e0c457b5ef7",
+        "width": 2000,
+        "height": 1125
+      }
+    ]
+  },
+  {
+    "id": "instagram",
+    "title": "Instagram · Good mood",
+    "made": "2026-10-15",
+    "items": [
+      {
+        "name": "01-slurp-into-a-good-mood",
+        "title": "Slurp into a good mood",
+        "note": "The sunglasses mascot slurps beside a close noodle photograph, with a bold cream-and-red headline.",
+        "detail": "A little slurp. A lot of joy. Good food. Good mood. 🍜",
+        "group": "Noodles",
+        "jobId": "5f32a0fa-10b1-41a0-9be0-11a7cdac9e18",
+        "width": 1498,
+        "height": 2000
+      },
+      {
+        "name": "02-dumpling-love",
+        "title": "Dumpling love",
+        "note": "A red-led dumpling ad pairs a hugging mascot with the branded paper box and a real dumpling pickup.",
+        "detail": "Little pockets of happiness. Good food. Good mood. 🥟",
+        "group": "Dumplings",
+        "jobId": "4bc55b86-7e54-4732-b21b-ca52cc3e5e27",
+        "width": 1498,
+        "height": 2000
+      },
+      {
+        "name": "03-crunch-then-happy-dance",
+        "title": "Crunch, then happy dance",
+        "note": "A dancing mascot and crisp food close-up make a bolder, energetic ad direction.",
+        "detail": "Crunch. Smile. Repeat. Good food. Good mood.",
+        "group": "Crispy favorites",
+        "jobId": "4a6c5077-ea23-4309-97b3-9150fa7278a1",
+        "width": 1498,
+        "height": 2000
+      },
+      {
+        "name": "04-bring-the-good-mood-home",
+        "title": "Bring the good mood home",
+        "note": "The mascot carries a branded bag beside a candid photograph of the noodle bowl being opened.",
+        "detail": "Bring a little Joy home. Good food. Good mood. 🍜",
+        "group": "Noodles",
+        "jobId": "d528eb39-3cee-4f69-aedd-18d01130391e",
+        "width": 1498,
+        "height": 2000
+      },
+      {
+        "name": "05-good-mood-shared",
+        "title": "Good mood, shared",
+        "note": "A welcoming mascot brings together a photographic spread of noodles, dumplings, rice, and chicken.",
+        "detail": "More bowls. More good company. Good food. Good mood.",
+        "group": "Together",
+        "jobId": "6e2934ad-4b53-4c3a-b673-940fd37f3e74",
+        "width": 1498,
+        "height": 2000
+      }
+    ]
+  },
+  {
+    "id": "tv-menu-boards",
+    "title": "TV menu boards",
+    "made": "2026-12-01",
+    "items": [
+      {
+        "name": "two-screens-1-noodles-and-rice-bowls",
+        "title": "Two screens · 1",
+        "note": "Noodles and rice bowls.",
+        "group": "Two screens",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "name": "two-screens-2-dumplings-crispy-and-frozen",
+        "title": "Two screens · 2",
+        "note": "Dumplings, crispy favorites and frozen packs.",
+        "group": "Two screens",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "name": "three-screens-1-noodles",
+        "title": "Three screens · 1",
+        "note": "Noodles.",
+        "group": "Three screens",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "name": "three-screens-2-dumplings-and-rice-bowls",
+        "title": "Three screens · 2",
+        "note": "Dumplings and rice bowls.",
+        "group": "Three screens",
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "name": "three-screens-3-crispy-and-frozen",
+        "title": "Three screens · 3",
+        "note": "Crispy favorites and frozen packs.",
+        "group": "Three screens",
+        "width": 1920,
+        "height": 1080
+      }
+    ]
+  },
+  {
+    "id": "tv-in-place",
+    "title": "TV menu boards on the wall",
+    "made": "2026-12-01",
+    "items": [
+      {
+        "name": "two-screens-on-the-wall",
+        "title": "Two screens on the wall",
+        "note": "The two-screen set above a counter. The room is generated; the screens are the real files.",
+        "group": "Two screens",
+        "width": 2000,
+        "height": 1131
+      },
+      {
+        "name": "three-screens-on-the-wall",
+        "title": "Three screens on the wall",
+        "note": "The three-screen set above a counter. The room is generated; the screens are the real files.",
+        "group": "Three screens",
+        "width": 2000,
+        "height": 857
+      }
+    ]
+  },
+  {
+    "id": "printed-menu",
+    "title": "Fold-out printed menu",
+    "made": "2026-10-19",
+    "items": [
+      {
+        "name": "01-the-family-table",
+        "title": "The family table",
+        "note": "Cream pages, red serif headings and small food cut-outs.",
+        "group": "Round 1",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "name": "02-good-food-bold-mood",
+        "title": "Good food. Bold mood.",
+        "note": "A red cover with cream lettering and red heading bands inside.",
+        "group": "Round 1",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "name": "03-the-noodle-edition",
+        "title": "The noodle edition",
+        "note": "Illustrated noodle widths and styles lead the menu.",
+        "group": "Round 2",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "name": "04-your-bowl-your-way",
+        "title": "Your bowl, your way",
+        "note": "Build-your-bowl panels with proposed add-ons.",
+        "group": "Round 2",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "name": "05-the-staggered-classic",
+        "title": "The staggered classic",
+        "note": "Photo and text rows alternate dish by dish.",
+        "group": "Round 3",
+        "width": 2000,
+        "height": 1333
+      },
+      {
+        "name": "06-the-playful-zigzag",
+        "title": "The playful zigzag",
+        "note": "A looser zigzag of photos and dish notes.",
+        "group": "Round 3",
+        "width": 2000,
+        "height": 1333
+      }
+    ]
+  },
+  {
+    "id": "review-cards",
+    "title": "Google review print pieces",
+    "made": "2026-10-19",
+    "items": [
+      {
+        "name": "01-thanks-for-rolling",
+        "title": "Thanks for rolling with us.",
+        "note": "80 mm receipt footer, one colour.",
+        "group": "Receipt",
+        "width": 2000,
+        "height": 1493
+      },
+      {
+        "name": "02-a-little-review",
+        "title": "A little review. A lot of Joy.",
+        "note": "3 × 3 inch square bag sticker.",
+        "group": "Sticker",
+        "width": 2000,
+        "height": 1493
+      },
+      {
+        "name": "03-how-did-we-roll",
+        "title": "How did we roll?",
+        "note": "2.5 × 4.5 inch bag hangtag.",
+        "group": "Hangtag",
+        "width": 2000,
+        "height": 1493
+      },
+      {
+        "name": "04-made-with-joy",
+        "title": "Made with Joy. / Tell us how it was.",
+        "note": "4 × 6 inch two-sided insert.",
+        "group": "Insert",
+        "width": 2000,
+        "height": 1493
+      },
+      {
+        "name": "05-your-thoughts-mean-a-lot",
+        "title": "Your thoughts mean a lot.",
+        "note": "3.5 × 2 inch card in English and Simplified Chinese.",
+        "group": "Card",
+        "width": 2000,
+        "height": 1493
+      }
+    ]
+  },
+  {
+    "id": "sharing-banners",
+    "title": "Link-sharing banners",
+    "made": "2026-10-16",
+    "items": [
+      {
+        "name": "01-good-food-good-mood",
+        "title": "Good food. Good mood.",
+        "note": "The approved banner, used on every page of the website.",
+        "group": "Approved",
+        "width": 2000,
+        "height": 1131
+      },
+      {
+        "name": "02-from-our-family",
+        "title": "From our family",
+        "note": "A family-led alternative.",
+        "group": "Alternative",
+        "width": 2000,
+        "height": 1131
+      },
+      {
+        "name": "03-good-things-are-rollin",
+        "title": "Good things are rollin’",
+        "note": "An opening-announcement alternative.",
+        "group": "Alternative",
+        "width": 2000,
+        "height": 1131
+      }
+    ]
+  },
+  {
+    "id": "google-profile",
+    "title": "Google Business Profile",
+    "made": "2026-10-16",
+    "items": [
+      {
+        "name": "logo-01-signature",
+        "title": "L1 · The signature",
+        "note": "Stacked brush lettering and a noodle bowl on red. Selected.",
+        "group": "Logo",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "logo-02-mascot",
+        "title": "L2 · A little Joy",
+        "note": "The sunglasses mascot in an ivory seal.",
+        "group": "Logo",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "logo-03-delivery",
+        "title": "L3 · On a roll",
+        "note": "The delivery scooter mascot in a red and ivory badge.",
+        "group": "Logo",
+        "width": 2000,
+        "height": 2000
+      },
+      {
+        "name": "cover-01-noodles",
+        "title": "C1 · Noodles at heart",
+        "note": "A noodle bowl on a wooden table with dumplings. Selected.",
+        "group": "Cover",
+        "width": 2000,
+        "height": 1131
+      },
+      {
+        "name": "cover-02-sharing",
+        "title": "C2 · Better together",
+        "note": "Noodles, dumplings and chicken katsu as a sharing spread.",
+        "group": "Cover",
+        "width": 2000,
+        "height": 1131
+      },
+      {
+        "name": "cover-03-takeout",
+        "title": "C3 · Good food to go",
+        "note": "A red backdrop with a branded bag, noodles and dumplings.",
+        "group": "Cover",
+        "width": 2000,
+        "height": 1131
+      }
+    ]
+  },
+  {
+    "id": "website-directions",
+    "title": "Early website directions",
+    "made": "2026-10-15",
+    "items": [
+      {
+        "name": "homepage-a-warm-welcoming",
+        "title": "Homepage A · Warm & welcoming",
+        "note": "One of three blended homepage directions from the first round.",
+        "group": "Homepage",
+        "jobId": "27ee13cd-77de-476e-8a3b-2d2c914db738",
+        "width": 1498,
+        "height": 2000
+      },
+      {
+        "name": "homepage-b-the-happy-medium",
+        "title": "Homepage B · The happy medium",
+        "note": "One of three blended homepage directions from the first round.",
+        "group": "Homepage",
+        "jobId": "54818fbe-027a-4918-848e-6f8acaff3252",
+        "width": 1498,
+        "height": 2000
+      },
+      {
+        "name": "homepage-c-bold-homestyle",
+        "title": "Homepage C · Bold & homestyle",
+        "note": "One of three blended homepage directions from the first round.",
+        "group": "Homepage",
+        "jobId": "30ede8d3-9233-4cc5-b48b-dcb0d5f2ec3c",
+        "width": 1498,
+        "height": 2000
+      },
+      {
+        "name": "menu-01-the-classic-noodle-menu",
+        "title": "Menu 01 · The classic noodle menu",
+        "note": "A noodles-first menu page direction. The live menu page grew out of these.",
+        "group": "Menu page",
+        "jobId": "a6832092-a0f2-41a6-a787-726f3ba85011",
+        "width": 1498,
+        "height": 2000
+      },
+      {
+        "name": "menu-02-the-illustrated-noodle-shop",
+        "title": "Menu 02 · The illustrated noodle shop",
+        "note": "A noodles-first menu page direction. The live menu page grew out of these.",
+        "group": "Menu page",
+        "jobId": "7c912dac-8c0a-4d94-86a7-afff8682b9b9",
+        "width": 1498,
+        "height": 2000
+      },
+      {
+        "name": "menu-03-the-takeout-counter",
+        "title": "Menu 03 · The takeout counter",
+        "note": "A noodles-first menu page direction. The live menu page grew out of these.",
+        "group": "Menu page",
+        "jobId": "0b573aa9-b9ab-4bed-882b-6fb2ce075ca0",
+        "width": 1498,
+        "height": 2000
+      },
+      {
+        "name": "story-01-the-family-story",
+        "title": "Our story 01 · The family story",
+        "note": "A direction for the family story page.",
+        "group": "Our story",
+        "jobId": "0533f8a1-333d-4718-a504-964f9b86e904",
+        "width": 1333,
+        "height": 2000
+      },
+      {
+        "name": "story-02-a-little-joy-at-home",
+        "title": "Our story 02 · A little Joy at home",
+        "note": "A direction for the family story page.",
+        "group": "Our story",
+        "jobId": "427f50d6-880f-41e7-81c1-cebb99262eec",
+        "width": 1333,
+        "height": 2000
+      }
+    ]
+  },
+  {
+    "id": "icons",
+    "title": "Rounded icon set",
+    "made": "2026-10-15",
+    "vector": true,
+    "items": [
+      {
+        "name": "accent-chili",
+        "title": "Chili",
+        "group": "Accent"
+      },
+      {
+        "name": "accent-dumpling",
+        "title": "Dumpling",
+        "group": "Accent"
+      },
+      {
+        "name": "accent-mascot",
+        "title": "Mascot",
+        "group": "Accent"
+      },
+      {
+        "name": "accent-noodle-bowl",
+        "title": "Noodle bowl",
+        "group": "Accent"
+      },
+      {
+        "name": "accent-sparkle",
+        "title": "Sparkle",
+        "group": "Accent"
+      },
+      {
+        "name": "accent-spring-roll",
+        "title": "Spring roll",
+        "group": "Accent"
+      },
+      {
+        "name": "dietary-dairy-free-option",
+        "title": "Dairy free option",
+        "group": "Dietary"
+      },
+      {
+        "name": "dietary-gluten-free-option",
+        "title": "Gluten free option",
+        "group": "Dietary"
+      },
+      {
+        "name": "dietary-vegan",
+        "title": "Vegan",
+        "group": "Dietary"
+      },
+      {
+        "name": "dietary-vegetarian",
+        "title": "Vegetarian",
+        "group": "Dietary"
+      },
+      {
+        "name": "guidance-allergen-info",
+        "title": "Allergen info",
+        "group": "Guidance"
+      },
+      {
+        "name": "guidance-ask-our-team",
+        "title": "Ask our team",
+        "group": "Guidance"
+      },
+      {
+        "name": "heat-adjustable",
+        "title": "Adjustable",
+        "group": "Heat"
+      },
+      {
+        "name": "heat-extra-hot",
+        "title": "Extra hot",
+        "group": "Heat"
+      },
+      {
+        "name": "heat-hot",
+        "title": "Hot",
+        "group": "Heat"
+      },
+      {
+        "name": "heat-medium",
+        "title": "Medium",
+        "group": "Heat"
+      },
+      {
+        "name": "heat-mild",
+        "title": "Mild",
+        "group": "Heat"
+      },
+      {
+        "name": "heat-not-spicy",
+        "title": "Not spicy",
+        "group": "Heat"
+      },
+      {
+        "name": "ingredient-eggs",
+        "title": "Eggs",
+        "group": "Ingredient"
+      },
+      {
+        "name": "ingredient-fish",
+        "title": "Fish",
+        "group": "Ingredient"
+      },
+      {
+        "name": "ingredient-garlic",
+        "title": "Garlic",
+        "group": "Ingredient"
+      },
+      {
+        "name": "ingredient-milk",
+        "title": "Milk",
+        "group": "Ingredient"
+      },
+      {
+        "name": "ingredient-mustard",
+        "title": "Mustard",
+        "group": "Ingredient"
+      },
+      {
+        "name": "ingredient-peanuts",
+        "title": "Peanuts",
+        "group": "Ingredient"
+      },
+      {
+        "name": "ingredient-sesame",
+        "title": "Sesame",
+        "group": "Ingredient"
+      },
+      {
+        "name": "ingredient-shellfish",
+        "title": "Shellfish",
+        "group": "Ingredient"
+      },
+      {
+        "name": "ingredient-soy",
+        "title": "Soy",
+        "group": "Ingredient"
+      },
+      {
+        "name": "ingredient-sulfites",
+        "title": "Sulfites",
+        "group": "Ingredient"
+      },
+      {
+        "name": "ingredient-tree-nuts",
+        "title": "Tree nuts",
+        "group": "Ingredient"
+      },
+      {
+        "name": "ingredient-wheat-gluten",
+        "title": "Wheat gluten",
+        "group": "Ingredient"
+      },
+      {
+        "name": "service-call-us",
+        "title": "Call us",
+        "group": "Service"
+      },
+      {
+        "name": "service-catering",
+        "title": "Catering",
+        "group": "Service"
+      },
+      {
+        "name": "service-delivery",
+        "title": "Delivery",
+        "group": "Service"
+      },
+      {
+        "name": "service-find-us",
+        "title": "Find us",
+        "group": "Service"
+      },
+      {
+        "name": "service-menu",
+        "title": "Menu",
+        "group": "Service"
+      },
+      {
+        "name": "service-pickup",
+        "title": "Pickup",
+        "group": "Service"
+      }
+    ]
+  }
+]

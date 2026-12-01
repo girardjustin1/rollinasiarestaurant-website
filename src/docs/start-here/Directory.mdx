@@ -1,0 +1,83 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Lead, Page, PageHeader, Table, To } from '../components/Doc';
+import { library, libraryCount } from '../library';
+
+export const pages = {
+  'mascot-scenes': ['Brand → Mascot', '?path=/docs/brand-mascot--docs'],
+  'icon-directions': ['Brand → Icons', '?path=/docs/brand-icons--docs'],
+  icons: ['Brand → Icons', '?path=/docs/brand-icons--docs'],
+  food: ['Brand → Photography', '?path=/docs/brand-photography--docs'],
+  campaign: ['Brand → Photography', '?path=/docs/brand-photography--docs'],
+  'website-directions': ['Brand → Brand exploration', '?path=/docs/brand-brand-exploration--docs'],
+  'tv-menu-boards': ['Menus & signage → TV menu boards', '?path=/docs/menus-signage-tv-menu-boards--docs'],
+  'tv-in-place': ['Menus & signage → TV menu boards', '?path=/docs/menus-signage-tv-menu-boards--docs'],
+  'printed-menu': ['Menus & signage → Printed menu', '?path=/docs/menus-signage-printed-menu--docs'],
+  packaging: ['Packaging → Takeaway packaging', '?path=/docs/packaging-takeaway-packaging--docs'],
+  'packaging-system': ['Packaging → Takeaway packaging', '?path=/docs/packaging-takeaway-packaging--docs'],
+  'review-cards': ['Packaging → Review cards', '?path=/docs/packaging-review-cards--docs'],
+  'sharing-banners': ['Marketing → Link banners', '?path=/docs/marketing-link-banners--docs'],
+  instagram: ['Marketing → Instagram', '?path=/docs/marketing-instagram--docs'],
+  'google-profile': ['Marketing → Google Business Profile', '?path=/docs/marketing-google-business-profile--docs'],
+};
+
+<Meta title="Start here/Directory" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Start here"
+  title={<>Where everything <em>lives.</em></>}
+  lead="A list of what exists and where to find it."
+  chips={[`${libraryCount} images and icons`, `${library.length} collections`]}
+/>
+
+<Lead>
+  Each collection below is a folder inside <code>brand-library</code>. Every image is saved twice: a large web copy, up to
+  2000 pixels on its long edge, and a small preview. The full-size originals stay on the studio computer because they
+  are too heavy to keep here.
+</Lead>
+
+## The brand library
+
+<Table
+  head={['Collection', 'Folder', 'Items', 'Made', 'Shown in']}
+  rows={library.map((entry) => [
+    entry.title,
+    <code>brand-library/{entry.id}/</code>,
+    entry.items.length,
+    entry.made,
+    pages[entry.id] ? <To href={pages[entry.id][1]}>{pages[entry.id][0]}</To> : '',
+  ])}
+  caption="Read from brand-library/manifest.json, which npm run library:build writes."
+/>
+
+## Everything else
+
+<Table
+  head={['What', 'Where', 'Notes']}
+  rows={[
+    ['Logos', <code>public/brand/</code>, 'English, English in cream, Chinese, and the favicon. SVG.'],
+    ['Mascot illustrations', <code>public/illustrations/</code>, 'Eleven SVGs in one red, used on the website.'],
+    ['Website photos', <code>public/images/</code>, 'The photos the live site uses, each in five widths.'],
+    ['TV menu boards', <code>tv-menu-boards/</code>, 'One 1920 × 1080 PNG per screen, made by npm run tv:export.'],
+    ['Menu and catering data', <code>src/data/</code>, 'Dishes, catering trays and prices, address and phone.'],
+    ['Website components', <code>src/components/</code>, 'Shown under Components and Pages in the sidebar.'],
+    ['These written pages', <code>src/docs/</code>, 'One MDX file per page.'],
+    ['TV menu board code', <code>src/signage/</code>, 'The boards are drawn in code, so a menu change updates every screen.'],
+  ]}
+/>
+
+## Naming
+
+File names start with a two-digit number, then a short plain name in lower case with hyphens, such as `03-the-dumpling-box`. The preview has the same name with `-thumb` at the end. When a picture is replaced, give the new one a new name instead of saving over the old one, so nobody is left with an out-of-date copy.
+
+## Adding pictures
+
+Put them in a folder beside this project, add the folder to `scripts/build-brand-library.mjs`, and run `npm run library:build`. The script makes both sizes and rewrites the list these pages read.
+
+<Callout tone="caution" title="This repository is public">
+  Anything added here can be seen by anyone. Keep contracts, supplier quotes, private contact details and unapproved
+  family photos out of it.
+</Callout>
+
+</Page>

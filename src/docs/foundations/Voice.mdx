@@ -1,0 +1,61 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, DoDont, Lead, Page, PageHeader, Points, Table } from '../components/Doc';
+
+<Meta title="Foundations/Voice" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Foundations"
+  title={<>A warm host <em>with a quick joke.</em></>}
+  lead="How Rollin’ Asia sounds on the website, on the menu board and on the bag."
+/>
+
+<Lead>
+  Short sentences. Plain words. A small joke is welcome. The food is described honestly, and nothing is promised that
+  the kitchen has not confirmed.
+</Lead>
+
+## Lines we already use
+
+<Table
+  head={['Line', 'Where', 'Simplified Chinese']}
+  rows={[
+    ['Good food. Good mood.', 'The main tagline: banners, the slogan strip, the bag', '好美食，好心情。'],
+    ['Good noodles. Good mood.', 'The menu page headline', '好面条。好心情。'],
+    ['Made with Joy.', 'Signing off; the family story', ''],
+    ['A little Joy in every bowl.', 'Under the menu headline', ''],
+    ['Noodles at the heart.', 'Wherever noodles lead', ''],
+    ['Bring a little Joy home.', 'Takeout and frozen packs', ''],
+    ['That’s how we roll.', 'The footer', ''],
+    ['Thanks for rolling with us.', 'Receipts and review cards', ''],
+  ]}
+  caption="Chinese versions are from src/i18n/zh-CN.json and still need a fluent reader’s check."
+/>
+
+## Rules
+
+<Points
+  items={[
+    ['Joy has a capital J.', 'Her name is also the feeling, and the line works both ways.'],
+    ['Say what it is first.', 'Name the dish plainly, then add the playful line.'],
+    ['Lines come in twos.', 'A short statement, then a second one that turns it.'],
+    ['Write “Rollin’ Asia”', 'with the apostrophe. The Google listing says “Rollin Asia Restaurant”; that spelling stays on Google only.'],
+    ['Two languages.', 'Every line on the website has a Simplified Chinese version. New lines need one too.'],
+  ]}
+/>
+
+<DoDont
+  rule="Describing a dish"
+  doSample={<span>Golden breaded chicken cutlet. A crispy kind of comfort.</span>}
+  doNote="What it is, then a line with some personality."
+  dontSample={<span>Our world-famous hand-breaded gluten-free chicken!</span>}
+  dontNote="Claims nobody has confirmed, and a tone that shouts."
+/>
+
+<Callout tone="caution" title="Do not claim what is not confirmed">
+  Do not say a dish is handmade, hand-pulled, vegan or gluten-free until Joy confirms it. Do not name delivery areas,
+  waiting times or prices that have not been confirmed.
+</Callout>
+
+</Page>

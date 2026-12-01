@@ -1,0 +1,56 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Card, CardGrid, Gallery, IconSet, Lead, Page, PageHeader } from '../components/Doc';
+
+<Meta title="Brand/Icons" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Brand"
+  title={<>A common <em>language.</em></>}
+  lead="Rounded line icons that match the mascot: thick, friendly and one colour."
+  chips={['36 SVG icons', 'Rounded originals']}
+/>
+
+<Lead>
+  Three icon styles were tried in October. The rounded one won because it sits closest to the mascot. The set below is
+  that style drawn out in full: accents, service, heat levels, dietary marks and ingredients.
+</Lead>
+
+## Accents and service
+
+<IconSet groups={['Accent', 'Service']} />
+
+## Heat
+
+Five levels plus “adjustable”. On the website the peppers also dance.
+
+<IconSet groups={['Heat']} />
+
+## Dietary and guidance
+
+<IconSet groups={['Dietary', 'Guidance']} />
+
+## Ingredients
+
+<IconSet groups={['Ingredient']} />
+
+<Callout tone="caution" title="Dietary and ingredient icons are not on any dish yet">
+  The icons exist so the menu can show them one day. No dish is marked vegetarian, vegan or gluten-free, and no
+  allergens are listed, because recipes have not been confirmed. Do not put one beside a dish until Joy confirms it.
+</Callout>
+
+## On the website
+
+The website draws its own lighter line icons in code, so they can change colour and animate.
+
+<CardGrid>
+  <Card title="Website icon family" href="?path=/story/brand-asset-library--icons" cta="See them">Category, dietary and interface icons, drawn as code.</Card>
+  <Card title="Category bar" href="?path=/story/components-menu-system--categories" cta="See them move">The five menu categories with their small animations.</Card>
+</CardGrid>
+
+## The three directions we tried
+
+<Gallery id="icon-directions" min={260} fit="contain" surface="white" />
+
+</Page>

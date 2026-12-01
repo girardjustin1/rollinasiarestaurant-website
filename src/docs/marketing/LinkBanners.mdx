@@ -1,0 +1,37 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Gallery, Lead, Page, PageHeader, Points } from '../components/Doc';
+
+<Meta title="Marketing/Link banners" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Marketing"
+  title={<>What a shared link <em>looks like.</em></>}
+  lead="When someone sends the website in a message or posts it, this picture appears with the link."
+  chips={['1200 × 633', '1 approved, 2 alternatives']}
+/>
+
+<Lead>
+  The approved banner is “Good food. Good mood.”: noodles, dumplings and crispy chicken beside cream lettering on red. The
+  website sends it with every page, along with that page’s own title and description.
+</Lead>
+
+<Gallery id="sharing-banners" min={340} ratio="1200 / 633" />
+
+## How it is wired up
+
+<Points
+  items={[
+    ['The live file', 'is public/images/social/rollinasia-good-food-good-mood-v1.jpg.'],
+    ['Titles and descriptions', 'for each page are in src/data/pages.ts.'],
+    ['To change the banner,', 'save the new one under a new file name and update scripts/sharing-metadata.ts. Apps keep old previews for a while.'],
+  ]}
+/>
+
+<Callout>
+  The other two banners are ready if a page ever needs its own: “From our family” suits the story page, and “Good things
+  are rollin’” suits an opening or an announcement.
+</Callout>
+
+</Page>

@@ -1,0 +1,53 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Gallery, Lead, Page, PageHeader, Points } from '../components/Doc';
+
+<Meta title="Menus & signage/Printed menu" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Menus & signage"
+  title={<>A menu that <em>folds into a pocket.</em></>}
+  lead="Six concepts for a six-panel fold-out menu, made over three rounds on October 19, 2026."
+  chips={['6 concepts', 'None chosen', 'Not print-ready']}
+/>
+
+<Lead>
+  The fold-out has six tall, narrow panels. Five carry food and one is the cover with the address. Each picture shows the
+  menu open, the folded cover, and the back.
+</Lead>
+
+## Round 1 · Two moods
+
+A quiet cream version and a bold red one.
+
+<Gallery id="printed-menu" groups={['Round 1']} min={420} fit="contain" surface="white" />
+
+## Round 2 · Noodles lead
+
+Illustrated noodle widths and styles, and a build-your-bowl idea. The add-ons shown are proposals, not confirmed menu items.
+
+<Gallery id="printed-menu" groups={['Round 2']} min={420} fit="contain" surface="white" />
+
+## Round 3 · Photo and text, side by side
+
+Each dish gets a photo and its description, alternating down the panel.
+
+<Gallery id="printed-menu" groups={['Round 3']} min={420} fit="contain" surface="white" />
+
+## Before anything is printed
+
+<Points
+  items={[
+    ['Pick one concept.', 'It then has to be redrawn as real artwork with the SVG logos and typed text.'],
+    ['Check every word.', 'Text inside these pictures was drawn by the image model and can contain mistakes.'],
+    ['Add prices', 'and the confirmed dish names.'],
+    ['Ask the printer', 'for the panel size, the paper and the fold before the artwork is drawn.'],
+  ]}
+/>
+
+<Callout tone="caution" title="These are pictures of a menu, not a menu">
+  They show layout and mood. They cannot be sent to a printer.
+</Callout>
+
+</Page>

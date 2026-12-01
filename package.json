@@ -13,6 +13,8 @@
     "test": "vitest run",
     "assets:prepare": "node scripts/prepare-assets.mjs",
     "assets:sizes": "node scripts/image-sizes.mjs",
+    "library:build": "node scripts/build-brand-library.mjs",
+    "tv:export": "node scripts/export-tv-boards.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "assets:vectorize": "node scripts/vectorize-illustrations.mjs"
