@@ -1,166 +1,221 @@
-# Rollin’ Asia — website and brand kitchen
+# Rollin’ Asia: website and brand kitchen
 
-The website for Rollin’ Asia, Joy’s Chinese comfort food restaurant at 486 Main Street in Woburn, MA, together with everything the brand is made of: logos, mascot, photography, packaging mockups and in-store menu boards.
+**Live website: [rollinasiarestaurant.com](https://rollinasiarestaurant.com)**
 
-This page is a directory. It says what is in the repository and where to find it. The detail lives in Storybook.
+Everything for Rollin’ Asia, Joy’s Chinese comfort food restaurant at 486 Main Street, Woburn, MA. The website lives here, and so does the brand: logos, mascot, photos, packaging, menus and TV signage.
 
-|                                   |                                                                |
-| --------------------------------- | -------------------------------------------------------------- |
-| **Live website**                  | https://rollinasiarestaurant.com                               |
-| **Storybook (the brand kitchen)** | `npm run storybook`, then http://127.0.0.1:6006                |
-| **Stack**                         | React 19 · Vite · TypeScript · Storybook 10 · hosted on Vercel |
+[![The Rollin’ Asia mascot presenting a noodle bowl, a box of dumplings and a katsu tray](brand-library/brand-scenes/04-the-mascot-hosts-the-table.webp)](https://rollinasiarestaurant.com)
 
-## Directory
+## Jump to what you need
 
-### The brand
+| I want to…                         | Go here                                                                                                                                                    |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **See the live site**              | [Menu](https://rollinasiarestaurant.com) · [Catering](https://rollinasiarestaurant.com/catering) · [Our story](https://rollinasiarestaurant.com/our-story) |
+| **Open the brand kitchen**         | [Run it in three steps](#run-it-in-three-steps), then open Storybook                                                                                       |
+| **Grab a logo**                    | [`public/brand/`](public/brand)                                                                                                                            |
+| **Grab the mascot**                | [`public/illustrations/`](public/illustrations)                                                                                                            |
+| **Find any picture**               | [`brand-library/`](brand-library), listed [below](#the-brand-library)                                                                                      |
+| **Change a dish**                  | [`src/data/menu.ts`](src/data/menu.ts)                                                                                                                     |
+| **Change the address or phone**    | [`src/data/business.ts`](src/data/business.ts)                                                                                                             |
+| **Change catering dishes, prices** | [`src/data/catering.ts`](src/data/catering.ts)                                                                                                             |
+| **See the TV menus**               | [Menus and signage](#menus-and-signage)                                                                                                                    |
+| **Play the moving TV sign**        | Open [`prototypes/tv-signage/index.html`](prototypes/tv-signage/index.html) in a browser                                                                   |
+| **See what is waiting on Joy**     | [Still to confirm](#still-to-confirm-with-the-restaurant)                                                                                                  |
+| **Publish a change**               | [How changes go live](#how-changes-go-live)                                                                                                                |
 
-| What                                                                             | Where                            | In Storybook           |
-| -------------------------------------------------------------------------------- | -------------------------------- | ---------------------- |
-| Logos (English, cream, Chinese, favicon)                                         | `public/brand/`                  | Brand → Logo           |
-| Mascot illustrations, 11 SVGs                                                    | `public/illustrations/`          | Brand → Mascot         |
-| Every gathered image: mascot scenes, food, campaign, packaging, menus, marketing | `brand-library/`                 | Start here → Directory |
-| Rounded icon set, 36 SVGs                                                        | `brand-library/icons/`           | Brand → Icons          |
-| Colour, type, shape and motion rules                                             | `src/styles/global.css`          | Foundations            |
-| How the brand sounds                                                             | `src/docs/foundations/Voice.mdx` | Foundations → Voice    |
+## Run it in three steps
 
-`brand-library/manifest.json` lists every image with its title, note and size. Each image is saved as `<name>.webp` (long edge up to 2000 px) and `<name>-thumb.webp` (640 px).
-
-| Collection                           | Folder                               | Items |
-| ------------------------------------ | ------------------------------------ | ----- |
-| Mascot scenes                        | `brand-library/mascot-scenes/`       | 10    |
-| Icon directions                      | `brand-library/icon-directions/`     | 3     |
-| Rounded icon set                     | `brand-library/icons/`               | 36    |
-| Menu food photography                | `brand-library/food/`                | 16    |
-| Made for good company (campaign)     | `brand-library/campaign/`            | 20    |
-| Brand scenes                         | `brand-library/brand-scenes/`        | 4     |
-| Takeaway packaging, with food        | `brand-library/packaging/`           | 8     |
-| Packaging system, empty containers   | `brand-library/packaging-system/`    | 10    |
-| TV menu boards                       | `brand-library/tv-menu-boards/`      | 5     |
-| TV menu boards on the wall           | `brand-library/tv-in-place/`         | 2     |
-| TV menu concepts, livelier           | `brand-library/tv-menu-concepts/`    | 5     |
-| Tall screen storyboards, on the wall | `brand-library/tall-screen-on-wall/` | 20    |
-| Tall screen storyboards, the frames  | `brand-library/tall-screen-frames/`  | 20    |
-| Fold-out printed menu                | `brand-library/printed-menu/`        | 6     |
-| Google review print pieces           | `brand-library/review-cards/`        | 5     |
-| Link-sharing banners                 | `brand-library/sharing-banners/`     | 3     |
-| Instagram · Good mood                | `brand-library/instagram/`           | 5     |
-| Google Business Profile              | `brand-library/google-profile/`      | 6     |
-| Early website directions             | `brand-library/website-directions/`  | 8     |
-
-Almost every food and packaging image is a generated mockup, not a photograph of the real dish or container. Storybook marks each one.
-
-### Menus and signage
-
-| What                                                   | Where                                | In Storybook                              |
-| ------------------------------------------------------ | ------------------------------------ | ----------------------------------------- |
-| The dish list (one source for the website and the TVs) | `src/data/menu.ts`                   | Menus & signage → Overview                |
-| TV menu boards, drawn in code                          | `src/signage/`                       | Menus & signage → TV menu boards          |
-| TV screens as 1920 × 1080 pictures                     | `tv-menu-boards/`                    | Menus & signage → TV menu boards          |
-| Five livelier two-screen concepts (generated)          | `brand-library/tv-menu-concepts/`    | Menus & signage → TV menu concepts        |
-| Storyboards for the upright screen (generated)         | `brand-library/tall-screen-on-wall/` | Menus & signage → Tall screen storyboards |
-| The moving sign: scenes, transitions, what-if cases    | `prototypes/tv-signage/`             | Menus & signage → TV signage prototype    |
-| Fold-out printed menu concepts                         | `brand-library/printed-menu/`        | Menus & signage → Printed menu            |
-| Catering dishes, portions and prices                   | `src/data/catering.ts`               | Components → Catering menu                |
-
-### The website
-
-| What                                                | Where                         | In Storybook                      |
-| --------------------------------------------------- | ----------------------------- | --------------------------------- |
-| Pages: menu (home), catering, our story             | `src/pages/`                  | Pages                             |
-| Components                                          | `src/components/`             | Components                        |
-| Address, phone, review link, hours                  | `src/data/business.ts`        |                                   |
-| Page titles and descriptions for search and sharing | `src/data/pages.ts`           |                                   |
-| Restaurant details for Google (structured data)     | `src/data/structured-data.ts` |                                   |
-| English and Simplified Chinese text                 | `src/i18n/`                   |                                   |
-| Styles                                              | `src/styles/`                 | Foundations                       |
-| Photos the live site uses, five widths each         | `public/images/`              | Brand → Asset library             |
-| Newsletter signup (Resend)                          | `api/`, `server/`             | Components → Newsletter & marquee |
-| Tests                                               | `src/test/`                   |                                   |
-
-### Written guides
-
-| Guide                              | File                                                         |
-| ---------------------------------- | ------------------------------------------------------------ |
-| How the pages are built and behave | [docs/website-notes.md](docs/website-notes.md)               |
-| Newsletter and deployment setup    | [docs/newsletter-setup.md](docs/newsletter-setup.md)         |
-| Google Analytics setup             | [docs/analytics-setup.md](docs/analytics-setup.md)           |
-| Search Console setup               | [docs/search-console-setup.md](docs/search-console-setup.md) |
-| Storybook’s written pages          | `src/docs/` (one MDX file per page)                          |
-
-## Storybook folders
-
-Storybook opens on _Start here → Overview_. Nine folders, in this order:
-
-| Folder          | Contents                                                                                                                              |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Start here      | Overview, Directory (where every file lives), Status board (what is done and what is waiting)                                         |
-| Foundations     | Colour with contrast figures, typography, shape and motion, voice                                                                     |
-| Brand           | Logo, mascot, icons, photography, the record of each exploration round, and the live asset stories                                    |
-| Menus & signage | TV menu boards for two or three screens, five livelier concepts, the moving signage prototype, and the printed fold-out menu concepts |
-| Packaging       | Takeaway containers and the Google review cards that go in the bag                                                                    |
-| Marketing       | Link banners, Instagram posts, Google Business Profile pictures                                                                       |
-| Components      | The website’s building blocks                                                                                                         |
-| Pages           | Menu, catering and our story at desktop, tablet and phone sizes                                                                       |
-| Concepts        | Ideas that are built and switched off, such as the Google review prompts                                                              |
-
-The written pages share one set of building blocks in `src/docs/components/Doc.tsx`.
-
-## Run it
-
-Requires Node 22.12 or newer.
+You need [Node](https://nodejs.org) 22.12 or newer.
 
 ```sh
-npm ci
-npm run dev              # website at http://127.0.0.1:5180
-npm run storybook        # Storybook at http://127.0.0.1:6006
+npm ci                # 1. install, once
+npm run storybook     # 2. the brand kitchen → http://127.0.0.1:6006
+npm run dev           # 3. the website       → http://127.0.0.1:5180
 ```
+
+- **Storybook** is the brand kitchen. It opens on _Start here → Overview_.
+- **The website** reloads by itself when you save a file.
+- Storybook runs on your computer only. It is not hosted online yet.
+
+## What is in this repository
+
+| Folder                              | What it is                                                 |
+| ----------------------------------- | ---------------------------------------------------------- |
+| [`src/`](src)                       | The website and the Storybook pages                        |
+| [`public/`](public)                 | Files the live site serves: logos, mascot, photos, icons   |
+| [`brand-library/`](brand-library)   | Every brand picture, gathered in one place. Storybook only |
+| [`prototypes/`](prototypes)         | The moving TV sign prototype                               |
+| [`tv-menu-boards/`](tv-menu-boards) | The TV menu screens as pictures, ready for a TV            |
+| [`docs/`](docs)                     | Short written guides                                       |
+| [`assets/`](assets)                 | Records of where each picture came from                    |
+| [`scripts/`](scripts)               | Helper commands                                            |
+| [`api/`](api) · [`server/`](server) | The newsletter signup                                      |
+
+## The brand
+
+| What                   | Where                                                               | Quick context                                   |
+| ---------------------- | ------------------------------------------------------------------- | ----------------------------------------------- |
+| Logos                  | [`public/brand/`](public/brand)                                     | English, cream, Chinese and the favicon, as SVG |
+| Mascot, 11 drawings    | [`public/illustrations/`](public/illustrations)                     | One colour, transparent, SVG                    |
+| Icons, 36              | [`brand-library/icons/`](brand-library/icons)                       | Rounded line icons, SVG                         |
+| Colour                 | [Colour page](src/docs/foundations/Colour.mdx)                      | Red, cream, oxblood, with contrast figures      |
+| Type                   | [Typography page](src/docs/foundations/Typography.mdx)              | DM Serif Display, DM Sans, Anton                |
+| Shape and motion       | [Shape and motion page](src/docs/foundations/ShapeMotion.mdx)       | Hard edges, short animations                    |
+| How the brand sounds   | [Voice page](src/docs/foundations/Voice.mdx)                        | Warm, playful, plain                            |
+| Photography            | [Photography page](src/docs/brand/Photography.mdx)                  | Food, campaign and brand scenes                 |
+| Packaging              | [Takeaway packaging page](src/docs/packaging/TakeawayPackaging.mdx) | Bowls, boxes, trays, bags                       |
+| How the look was found | [Brand exploration page](src/docs/brand/BrandExploration.mdx)       | Each round of exploration, in order             |
+
+The colours and type rules themselves are in [`src/styles/global.css`](src/styles/global.css).
+
+## Menus and signage
+
+| What                      | Where                                                                   | Quick context                                             |
+| ------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------- |
+| The dish list             | [`src/data/menu.ts`](src/data/menu.ts)                                  | One list. The website and the TV boards both read it      |
+| TV menu boards            | [`src/signage/`](src/signage) · [page](src/docs/menus/TvMenuBoards.mdx) | Calm boards for two or three wide screens, drawn in code  |
+| TV boards as pictures     | [`tv-menu-boards/`](tv-menu-boards)                                     | One 1920 × 1080 picture per screen                        |
+| Five livelier TV concepts | [page](src/docs/menus/TvMenuConcepts.mdx)                               | Bolder, with more of the mascot. Generated sketches       |
+| Tall screen storyboards   | [page](src/docs/menus/TallScreenStoryboards.mdx)                        | The five concepts on the upright screen, four frames each |
+| Moving TV sign            | [`prototypes/tv-signage/`](prototypes/tv-signage)                       | Scenes, transitions, happy hour, new dish, sold out       |
+| Printed fold-out menu     | [page](src/docs/menus/PrintedMenu.mdx)                                  | Six concepts, none chosen                                 |
+| Catering menu             | [`src/data/catering.ts`](src/data/catering.ts)                          | Dishes, portions and prices from the restaurant           |
+
+A peek at the tall screen storyboards:
+
+|                                      Colour-block party                                      |                                      Comic strip                                      |                                      The noodle road                                      |                                      Sticker sheet                                      |                                      The wok star                                      |
+| :------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------: |
+| ![Colour-block party on the tall screen](brand-library/tall-screen-on-wall/c1-f2-thumb.webp) | ![Comic strip on the tall screen](brand-library/tall-screen-on-wall/c2-f2-thumb.webp) | ![The noodle road on the tall screen](brand-library/tall-screen-on-wall/c3-f2-thumb.webp) | ![Sticker sheet on the tall screen](brand-library/tall-screen-on-wall/c4-f2-thumb.webp) | ![The wok star on the tall screen](brand-library/tall-screen-on-wall/c5-f2-thumb.webp) |
+
+## The website
+
+| What                               | Where                                                        | Quick context                          |
+| ---------------------------------- | ------------------------------------------------------------ | -------------------------------------- |
+| Pages                              | [`src/pages/`](src/pages)                                    | Menu (home), catering, our story       |
+| Building blocks                    | [`src/components/`](src/components)                          | Header, footer, menu sections, mascots |
+| Address, phone, hours, review link | [`src/data/business.ts`](src/data/business.ts)               | One place for every business detail    |
+| Titles and descriptions for Google | [`src/data/pages.ts`](src/data/pages.ts)                     | One entry per page                     |
+| Restaurant details for Google      | [`src/data/structured-data.ts`](src/data/structured-data.ts) | Built from the files above             |
+| English and Simplified Chinese     | [`src/i18n/`](src/i18n)                                      | Every customer-facing line has both    |
+| Styles                             | [`src/styles/`](src/styles)                                  | One file per part of the site          |
+| Photos on the live site            | [`public/images/`](public/images)                            | Five widths of each photo              |
+| Newsletter signup                  | [`api/`](api) · [`server/`](server)                          | Sends a confirmation email first       |
+| Tests                              | [`src/test/`](src/test)                                      | Run with `npm test`                    |
+
+## The brand library
+
+192 pictures and icons in 19 folders. Each picture is saved twice: `name.webp` (large) and `name-thumb.webp` (small). The full list, with titles and notes, is in [`brand-library/manifest.json`](brand-library/manifest.json).
+
+| Folder                                                      | What is in it                                 | Items |
+| ----------------------------------------------------------- | --------------------------------------------- | ----: |
+| [`brand-scenes/`](brand-library/brand-scenes)               | The whole brand in one picture                |     4 |
+| [`mascot-scenes/`](brand-library/mascot-scenes)             | The mascot in ten moods                       |    10 |
+| [`icons/`](brand-library/icons)                             | The rounded icon set                          |    36 |
+| [`icon-directions/`](brand-library/icon-directions)         | Three icon styles that were tried             |     3 |
+| [`food/`](brand-library/food)                               | Every menu dish, plus five noodle ideas       |    16 |
+| [`campaign/`](brand-library/campaign)                       | “Made for good company” photos                |    20 |
+| [`packaging/`](brand-library/packaging)                     | Takeaway packaging, with food                 |     8 |
+| [`packaging-system/`](brand-library/packaging-system)       | The empty containers, as a family             |    10 |
+| [`tv-menu-boards/`](brand-library/tv-menu-boards)           | The calm TV menu screens                      |     5 |
+| [`tv-in-place/`](brand-library/tv-in-place)                 | Those screens on a wall                       |     2 |
+| [`tv-menu-concepts/`](brand-library/tv-menu-concepts)       | Five livelier TV concepts                     |     5 |
+| [`tall-screen-on-wall/`](brand-library/tall-screen-on-wall) | Storyboards on the upright screen in the shop |    20 |
+| [`tall-screen-frames/`](brand-library/tall-screen-frames)   | The same storyboard frames, flat              |    20 |
+| [`printed-menu/`](brand-library/printed-menu)               | Fold-out printed menu concepts                |     6 |
+| [`review-cards/`](brand-library/review-cards)               | Google review cards for the bag               |     5 |
+| [`sharing-banners/`](brand-library/sharing-banners)         | The picture shown when a link is shared       |     3 |
+| [`instagram/`](brand-library/instagram)                     | Instagram posts                               |     5 |
+| [`google-profile/`](brand-library/google-profile)           | Google Business Profile pictures              |     6 |
+| [`website-directions/`](brand-library/website-directions)   | Early website designs                         |     8 |
+
+> **Good to know:** almost every food and packaging picture is a generated mockup, not a photo of the real dish or container. Storybook labels each one.
+
+## Storybook, folder by folder
+
+| Folder          | What you will find                                                                                                                                                                                                                                                                                                                         |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Start here      | [Overview](src/docs/start-here/Overview.mdx) · [Directory](src/docs/start-here/Directory.mdx) · [Status board](src/docs/start-here/StatusBoard.mdx)                                                                                                                                                                                        |
+| Foundations     | [Colour](src/docs/foundations/Colour.mdx) · [Typography](src/docs/foundations/Typography.mdx) · [Shape and motion](src/docs/foundations/ShapeMotion.mdx) · [Voice](src/docs/foundations/Voice.mdx)                                                                                                                                         |
+| Brand           | [Logo](src/docs/brand/Logo.mdx) · [Mascot](src/docs/brand/Mascot.mdx) · [Icons](src/docs/brand/Icons.mdx) · [Photography](src/docs/brand/Photography.mdx) · [Brand exploration](src/docs/brand/BrandExploration.mdx)                                                                                                                       |
+| Menus & signage | [Overview](src/docs/menus/Overview.mdx) · [TV menu boards](src/docs/menus/TvMenuBoards.mdx) · [TV menu concepts](src/docs/menus/TvMenuConcepts.mdx) · [Tall screen storyboards](src/docs/menus/TallScreenStoryboards.mdx) · [TV signage prototype](src/docs/menus/TvSignagePrototype.mdx) · [Printed menu](src/docs/menus/PrintedMenu.mdx) |
+| Packaging       | [Takeaway packaging](src/docs/packaging/TakeawayPackaging.mdx) · [Review cards](src/docs/packaging/ReviewCards.mdx)                                                                                                                                                                                                                        |
+| Marketing       | [Overview](src/docs/marketing/Overview.mdx) · [Link banners](src/docs/marketing/LinkBanners.mdx) · [Instagram](src/docs/marketing/Instagram.mdx) · [Google Business Profile](src/docs/marketing/GoogleBusinessProfile.mdx)                                                                                                                 |
+| Components      | The website’s building blocks, in [`src/stories/`](src/stories)                                                                                                                                                                                                                                                                            |
+| Pages           | Menu, catering and our story at desktop, tablet and phone sizes                                                                                                                                                                                                                                                                            |
+| Concepts        | Ideas that are built but switched off, such as the Google review prompts                                                                                                                                                                                                                                                                   |
+
+The links open each page’s source file. To read a page as designed, run Storybook.
 
 ## Commands
 
-| Command                                  | What it does                                                                                                                              |
-| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run dev`                            | The website, with live reload                                                                                                             |
-| `npm run storybook`                      | Storybook                                                                                                                                 |
-| `npm run build`                          | Type-check, build the website into `dist/`, and pre-render each page’s HTML                                                               |
-| `npm run build-storybook`                | A static Storybook in `storybook-static/`                                                                                                 |
-| `npm test`                               | The test suite                                                                                                                            |
-| `npm run typecheck`                      | TypeScript only                                                                                                                           |
-| `npm run format` / `format:check`        | Prettier                                                                                                                                  |
-| `npm run library:build`                  | Rebuild `brand-library/` from the studio folders (add `-- --force` to redo every image)                                                   |
-| `npm run tv:export`                      | Save each TV menu screen as a 1920 × 1080 PNG in `tv-menu-boards/` (Storybook must be running; add `-- --prices` to draw the price slots) |
-| `node scripts/place-portrait-frames.mjs` | Place tall-screen artwork on the photo of the upright TV in the shop (reads the studio folder `portrait-screen/`)                         |
-| `npm run assets:sizes`                   | Make the missing widths for photos in `public/images/`                                                                                    |
-| `npm run assets:prepare`                 | Re-download the website’s generated photos from their recorded sources                                                                    |
-| `npm run assets:vectorize`               | Re-trace the mascot illustrations into SVG                                                                                                |
+**Every day**
 
-`library:build` reads working folders that sit beside this repository on the studio computer, so it only runs there. Its output is committed.
+| Command             | What it does             |
+| ------------------- | ------------------------ |
+| `npm run storybook` | Open the brand kitchen   |
+| `npm run dev`       | Open the website         |
+| `npm test`          | Run the tests            |
+| `npm run format`    | Tidy the code formatting |
 
-## Deploys
+**Before publishing**
 
-| What      | Where                                     | How                                                                    |
-| --------- | ----------------------------------------- | ---------------------------------------------------------------------- |
-| Website   | https://rollinasiarestaurant.com (Vercel) | Every merge to `main` deploys. Every pull request gets a preview link. |
-| Storybook | Local only                                | `npm run storybook`. Not hosted yet.                                   |
+| Command                   | What it does                                   |
+| ------------------------- | ---------------------------------------------- |
+| `npm run build`           | Build the website exactly as it will go live   |
+| `npm run typecheck`       | Check the code for type mistakes               |
+| `npm run format:check`    | Check the formatting without changing files    |
+| `npm run build-storybook` | Build a copy of Storybook that could be hosted |
 
-`brand-library/`, `tv-menu-boards/` and `prototypes/` are not part of the website build, so they never ship to the live site.
+**Pictures**
 
-The TV signage prototype is one web page with its own copies of the fonts, photos and mascot. Open `prototypes/tv-signage/index.html` in a browser; it needs no server and no internet. Its offers, hours and prices are samples.
+| Command                                  | What it does                                                     |
+| ---------------------------------------- | ---------------------------------------------------------------- |
+| `npm run library:build`                  | Rebuild `brand-library/`. Add `-- --force` to redo every picture |
+| `npm run tv:export`                      | Save each TV menu screen as a picture. Storybook must be running |
+| `node scripts/place-portrait-frames.mjs` | Place tall-screen artwork on the photo of the shop’s upright TV  |
+| `npm run assets:sizes`                   | Make the missing sizes of website photos                         |
+| `npm run assets:prepare`                 | Download the website’s generated photos again                    |
+| `npm run assets:vectorize`               | Trace the mascot drawings into SVG again                         |
 
-## Rules worth knowing
+`library:build` and `place-portrait-frames` read working folders that sit beside this repository on the studio computer, so they only run there. Their results are saved here.
+
+## How changes go live
+
+1. Make a branch and open a pull request.
+2. Vercel builds a private preview of the website for that pull request.
+3. Merge to `main`. The live site at [rollinasiarestaurant.com](https://rollinasiarestaurant.com) updates in about a minute.
+
+`brand-library/`, `tv-menu-boards/` and `prototypes/` are never part of the live site.
+
+## Six rules worth knowing
 
 - **This repository is public.** Keep contracts, supplier quotes, private contact details and unapproved photos out of it.
-- **New image, new name.** Browsers keep images for 30 days. When replacing one, save it under a new file name and update the reference.
-- **One dish list.** The website and the TV menu boards both read `src/data/menu.ts`. After changing it, run `npm run tv:export` and reload the TVs.
-- **Pre-rendered pages.** Anything that depends on the visitor (the clock, the saved language, the analytics choice) must render the same on the server and in the first browser render. See [docs/website-notes.md](docs/website-notes.md).
-- **Two languages.** Every customer-facing line needs a Simplified Chinese entry in `src/i18n/zh-CN.json`.
+- **New picture, new name.** Browsers keep pictures for 30 days. To replace one, save it under a new file name and point the page at the new name.
+- **One dish list.** After changing [`src/data/menu.ts`](src/data/menu.ts), run `npm run tv:export` and reload the TVs.
+- **Two languages.** Every customer-facing line needs a Simplified Chinese entry in [`src/i18n/zh-CN.json`](src/i18n/zh-CN.json).
 - **No unconfirmed claims.** No prices, hours, dietary or allergen claims until the restaurant confirms them.
+- **Same on the server and in the browser.** Anything that depends on the visitor, such as the clock or the saved language, must render the same both times. Details in the [website notes](docs/website-notes.md#how-the-site-is-built).
 
 ## Still to confirm with the restaurant
 
-- Opening hours, pickup instructions and regular-menu prices.
-- The final name and recipe for “Shaanxi mixed noodles”, and which dishes are spicy.
-- DoorDash and Uber Eats links.
-- Real food photographs to replace the generated ones.
-- Two TV screens or three, which TV menu concept to build, and the container sizes from the packaging supplier.
-- Whether there will be a happy hour or a lunch deal, for the TV signage.
-- A fluent reader’s check of the Simplified Chinese text.
+- [ ] Opening hours and pickup instructions
+- [ ] Regular-menu prices
+- [ ] The final name and recipe for “Shaanxi mixed noodles”, and which dishes are spicy
+- [ ] DoorDash and Uber Eats links
+- [ ] Real food photographs to replace the generated ones
+- [ ] Which TV menu concept to build, and how many screens there will be
+- [ ] Whether there will be a happy hour or a lunch deal
+- [ ] Container sizes from the packaging supplier
+- [ ] A fluent reader’s check of the Simplified Chinese text
+
+## More guides
+
+| Guide                                                | Read it when…                                             |
+| ---------------------------------------------------- | --------------------------------------------------------- |
+| [Website notes](docs/website-notes.md)               | You want to know how a part of the website behaves        |
+| [Newsletter setup](docs/newsletter-setup.md)         | The signup emails or the domain’s mail settings need work |
+| [Analytics setup](docs/analytics-setup.md)           | You are checking Google Analytics or the consent banner   |
+| [Search Console setup](docs/search-console-setup.md) | You are checking how Google sees the site                 |
+| [Where the pictures came from](assets/README.md)     | You need the source of a logo, photo or drawing           |
+
+**Stack:** React 19 · Vite · TypeScript · Storybook 10 · hosted on Vercel

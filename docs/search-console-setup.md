@@ -1,5 +1,11 @@
 # Google Search Console
 
+How Google finds the pages of the [live website](https://rollinasiarestaurant.com).
+
+[← Back to the README](../README.md)
+
+**In short:** the sitemap lists three pages. Submit it once in Search Console, then use URL inspection to ask Google to look again after big changes.
+
 The production sitemap is https://rollinasiarestaurant.com/sitemap.xml.
 It lists the three canonical pages: the menu at `/`, `/catering`, and `/our-story`.
 The aliases `/menu` and `/home` point to the menu's canonical URL and are omitted

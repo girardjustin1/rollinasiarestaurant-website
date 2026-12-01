@@ -1,5 +1,11 @@
 # Google Analytics and visitor consent
 
+How visits to the [live website](https://rollinasiarestaurant.com) are counted, and how visitors choose.
+
+[← Back to the README](../README.md)
+
+**In short:** nothing is sent to Google until a visitor presses **Accept**. Deny is remembered. The choice can be changed from the footer at any time.
+
 The GA4 web stream is `G-WRPE10PWXQ` for `https://rollinasiarestaurant.com`.
 The public measurement ID lives in `src/data/analytics.ts`. It is not a secret and
 does not require a server API key or a Vercel environment variable.
@@ -53,7 +59,7 @@ The branch can be reviewed and tested before merging to `main`. The GA4 property
 and web stream must exist in the user's Google Analytics account; this code does
 not create or change them.
 
-References: [Google consent mode](https://developers.google.com/tag-platform/security/concepts/consent-mode),
+More from Google: [consent mode](https://developers.google.com/tag-platform/security/concepts/consent-mode),
 [consent setup](https://developers.google.com/tag-platform/security/guides/consent),
 [GA4 opt-out](https://developers.google.com/tag-platform/security/guides/privacy),
 and [page views](https://developers.google.com/analytics/devguides/collection/ga4/views).

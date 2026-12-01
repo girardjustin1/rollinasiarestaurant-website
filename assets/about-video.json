@@ -34,15 +34,5 @@
     "Original file unchanged.",
     "Silent decorative loop. Cropping frames the kitchen and removes the source captions from the selected shots.",
     "Motion defaults to a poster until the browser preference is checked. Reduced motion does not request the MP4 until explicit play."
-  ],
-  "designReferences": [
-    {
-      "url": "https://squareup.com/us/en/about",
-      "inspiration": "Oversized mission headline across a centered rounded video, followed by a brand introduction."
-    },
-    {
-      "url": "https://www.momofuku.com/pages/about",
-      "inspiration": "Clear restaurant origin and people profiles followed by relevant next steps."
-    }
   ]
 }
