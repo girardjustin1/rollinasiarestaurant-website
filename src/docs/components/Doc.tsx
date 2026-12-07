@@ -103,12 +103,12 @@ const STATUS_LABEL: Record<Status, string> = {
   now: 'In progress',
   next: 'Next',
   open: 'Open',
-  owner: 'Needs Joy',
+  owner: 'Waiting on the restaurant',
   draft: 'Concept',
   hold: 'On hold',
 };
 
-/** Where something stands. Always a word, never colour alone. */
+/** Where something stands. Always a word, never color alone. */
 export const StatusTag = ({ status, children }: { status: Status; children?: ReactNode }) => (
   <span className={cx('sb-unstyled', 'ra-status', `ra-status--${status}`)}>
     {children ?? STATUS_LABEL[status]}
@@ -258,7 +258,7 @@ export function Card({
 
 /**
  *   note     context worth knowing
- *   owner    something Joy has to decide or send
+ *   owner    something the restaurant has to decide or send
  *   caution  a limit or a risk
  */
 export function Callout({
@@ -270,7 +270,7 @@ export function Callout({
   title?: string;
   children: ReactNode;
 }) {
-  const label = { note: 'Note', owner: 'For Joy', caution: 'Careful' }[tone];
+  const label = { note: 'Note', owner: 'Still open', caution: 'Careful' }[tone];
   return (
     <aside className={cx('sb-unstyled', 'ra-callout', `ra-callout--${tone}`)}>
       <div className="ra-callout-label">{title ?? label}</div>
@@ -420,7 +420,7 @@ export function DoDont({
 
 /* ---------------------------------------------------------- Style samples --- */
 
-/** A colour: the swatch, its name, its one job, and how it reads on cream. */
+/** A color: the swatch, its name, its one job, and how it reads on cream. */
 export const Swatch = ({
   name,
   hex,
@@ -599,7 +599,7 @@ function GalleryTile({
   );
 }
 
-/** The rounded icon set, grouped, on a surface that shows their single colour. */
+/** The rounded icon set, grouped, on a surface that shows their single color. */
 export function IconSet({ groups }: { groups?: string[] }) {
   const icons = collection('icons').items.filter(
     (item) => !groups || (item.group && groups.includes(item.group)),

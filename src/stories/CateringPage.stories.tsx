@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CateringPage } from '../pages/CateringPage';
 
 const meta = {
-  title: 'Pages/Catering',
+  title: 'Website/Catering',
   component: CateringPage,
   parameters: {
     layout: 'fullscreen',

@@ -1,6 +1,6 @@
 import { create } from 'storybook/theming/create';
 
-// Storybook's own chrome (sidebar, toolbar, docs pages) in Rollin’ Asia's colours.
+// Storybook's own chrome (sidebar, toolbar, docs pages) in Rollin’ Asia's colors.
 // Values mirror src/styles/global.css; the theme cannot read CSS variables.
 const cream = '#F8F0DD';
 const white = '#FFFDF7';

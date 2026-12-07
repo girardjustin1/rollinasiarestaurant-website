@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { MenuPage } from '../pages/MenuPage';
 const meta = {
-  title: 'Pages/Menu',
+  title: 'Website/Menu',
   component: MenuPage,
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof MenuPage>;

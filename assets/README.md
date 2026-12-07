@@ -8,7 +8,7 @@ A record of the source of every logo, drawing, photo and video on the [live webs
 
 ## Logos
 
-- English and Chinese SVG logos keep the outlines that were supplied, recoloured to `#C63B16`.
+- English and Chinese SVG logos keep the outlines that were supplied, recolored to `#C63B16`.
 - Files: [`public/brand/`](../public/brand).
 
 ## Family photo
@@ -20,7 +20,7 @@ A record of the source of every logo, drawing, photo and video on the [live webs
 
 ## Mascot drawings
 
-- **Eleven drawings**, traced from the supplied artwork into single-colour `#C63B16` SVG paths. Backgrounds and inner gaps are transparent.
+- **Eleven drawings**, traced from the supplied artwork into single-color `#C63B16` SVG paths. Backgrounds and inner gaps are transparent.
 - Files: [`public/illustrations/`](../public/illustrations). The original PNGs are kept outside the repository.
 - **Dumpling mascot:** the traced drawing, with its heart and steam grouped for a short hover animation. Added by [`scripts/dumpling-motion.mjs`](../scripts/dumpling-motion.mjs).
 - **Delivery mascot:** the traced drawing, with its speed lines and wheel grouped for a short scooter ride. Added by [`scripts/delivery-motion.mjs`](../scripts/delivery-motion.mjs).

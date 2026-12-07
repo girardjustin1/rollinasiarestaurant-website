@@ -67,7 +67,7 @@ const collections = [
   },
   {
     id: 'packaging',
-    title: 'Takeaway packaging',
+    title: 'Takeout packaging',
     made: '2026-10-15',
     items: async () =>
       (await gallery('takeout-packaging')).map((item) => ({
@@ -206,6 +206,19 @@ const collections = [
       })),
   },
   {
+    id: 'website-mockups',
+    title: 'The website on a phone',
+    made: '2026-12-01',
+    items: async () =>
+      (await gallery('website-mockups')).map((item) => ({
+        name: `${pad(item.index)}-${slug(item.title)}`,
+        title: item.title,
+        note: item.description,
+        group: item.category,
+        source: `website-mockups/${item.file}`,
+      })),
+  },
+  {
     id: 'brand-scenes',
     title: 'Brand scenes',
     made: '2026-12-01',
@@ -320,7 +333,7 @@ const collections = [
         [
           '01-thanks-for-rolling',
           'Thanks for rolling with us.',
-          '80 mm receipt footer, one colour.',
+          '80 mm receipt footer, one color.',
           'Receipt',
         ],
         [

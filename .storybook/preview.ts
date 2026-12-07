@@ -23,33 +23,36 @@ const preview: Preview = {
     docs: { theme: rollinAsiaTheme },
     options: {
       storySort: {
-        // Nine folders, top to bottom:
-        //   Start here        what this is, where everything lives, where the work stands
-        //   Foundations       colour, type, shape and motion, voice
+        // Nine folders, top to bottom. Finished work first, concepts last:
+        //   Start here        the short version, what's inside, what is still open
+        //   Website           the three live pages at every size
         //   Brand             logo, mascot, icons, photography, how the look was found
+        //   Foundations       color, type, shape and motion, voice
         //   Menus & signage   TV menu boards, livelier concepts, the moving prototype, the printed menu
-        //   Packaging         takeaway containers and the review cards that go in the bag
+        //   Packaging         takeout containers and the review cards that go in the bag
         //   Marketing         link banners, Instagram, Google Business Profile
         //   Components        the website's building blocks
-        //   Pages             the three website pages at every size
         //   Concepts          ideas that are not live yet
         order: [
           'Start here',
-          ['Overview', 'Directory', 'Status board'],
-          'Foundations',
-          ['Colour', 'Typography', 'Shape & motion', 'Voice'],
+          ['Overview', 'What’s inside', 'Status board'],
+          'Website',
+          ['Menu', 'Catering', 'Our story'],
           'Brand',
           [
             'Logo',
             'Mascot',
             'Icons',
             'Photography',
+            'Imagery',
             'Brand exploration',
             'Asset library',
             'Dumpling mascot motion',
             'Delivery mascot motion',
             'Delivery badge',
           ],
+          'Foundations',
+          ['Color', 'Typography', 'Shape & motion', 'Voice'],
           'Menus & signage',
           [
             'Overview',
@@ -60,12 +63,10 @@ const preview: Preview = {
             'Printed menu',
           ],
           'Packaging',
-          ['Takeaway packaging', 'Review cards'],
+          ['Takeout packaging', 'Review cards'],
           'Marketing',
           ['Overview', 'Link banners', 'Instagram', 'Google Business Profile'],
           'Components',
-          'Pages',
-          ['Menu', 'Catering', 'Our story'],
           'Concepts',
         ],
       },
