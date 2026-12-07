@@ -8,22 +8,25 @@ import { Callout, Lead, Page, PageHeader, StatusTag, Table, To } from '../compon
 <PageHeader
   eyebrow="Start here"
   title={<>Where the work <em>stands.</em></>}
-  lead="One row for each piece of work. Updated December 1, 2026."
+  lead="One row for each piece of work, and a plain list of what is still open. Updated December 6, 2026."
 />
 
 <Lead>
-  A tag says whether something is done, in progress, a concept that nobody has approved yet, or waiting on Joy. Nothing
-  on this page is a promise of a date.
+  This is real client work, so some of it is finished and live, and some of it is waiting on a decision. A tag says
+  which: done, in progress, a concept nobody has approved yet, or waiting on the restaurant.
 </Lead>
 
-## Waiting on Joy
+## Waiting on the restaurant
 
 <Table
   head={['Decision', 'Why it matters', 'Status']}
   rows={[
     ['Opening hours', 'The website and Google both show “to be confirmed”.', <StatusTag status="owner" />],
     ['Menu prices', 'The TV menu boards and the printed menu have price slots but no prices.', <StatusTag status="owner" />],
-    ['Two TV screens or three', 'Both sets are built. One needs to be picked before the screens are bought or mounted.', <StatusTag status="owner" />],
+    ['How many screens, and which way up', 'Boards exist for two and three wide screens, and storyboards for one upright screen. The wall decides.', <StatusTag status="owner" />],
+    ['Which TV menu concept to build', 'Five livelier concepts are sketched. The pick gets built in code with real names and prices.', <StatusTag status="owner" />],
+    ['Happy hour or a lunch deal', 'The moving sign shows both as samples. Real offers replace them, or the scenes are removed.', <StatusTag status="owner" />],
+    ['Which dishes are spicy', 'The heat marks on the website are labeled as suggestions until this is confirmed.', <StatusTag status="owner" />],
     ['The name for “Shaanxi mixed noodles”', 'It is a working name taken from a clipped menu line.', <StatusTag status="owner" />],
     ['Container sizes from the supplier', 'Packaging artwork cannot be drawn to size without them.', <StatusTag status="owner" />],
     ['Real food photographs', 'Every dish photo is a generated stand-in.', <StatusTag status="owner" />],
@@ -56,7 +59,7 @@ import { Callout, Lead, Page, PageHeader, StatusTag, Table, To } from '../compon
 <Callout title="How to read the tags">
   <StatusTag status="done" /> finished and in use. <StatusTag status="now" /> being worked on.{' '}
   <StatusTag status="next" /> planned next. <StatusTag status="draft" /> a concept, not approved.{' '}
-  <StatusTag status="owner" /> waiting on a decision or a file from Joy. <StatusTag status="hold" /> built and parked.
+  <StatusTag status="owner" /> waiting on a decision or a file from the restaurant. <StatusTag status="hold" /> built and parked.
 </Callout>
 
 </Page>

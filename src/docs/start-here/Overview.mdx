@@ -1,5 +1,5 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { Callout, Card, CardGrid, Cta, Facts, Hero, Lead, Page, StatusTag, Table } from '../components/Doc';
+import { Callout, Card, CardGrid, Cta, Facts, Hero, Lead, Page, Points, Table, To } from '../components/Doc';
 import { library, libraryCount } from '../library';
 
 <Meta title="Start here/Overview" />
@@ -9,12 +9,12 @@ import { library, libraryCount } from '../library';
 <Hero
   eyebrow="Rollin’ Asia · Brand kitchen"
   title={<>Good food. <em>Good mood.</em> All in one place.</>}
-  lead="The logo, the mascot, the colors, every photo and mockup, the menu boards and the website, kept together."
-  chips={['486 Main Street, Woburn, MA', 'Updated December 1, 2026']}
+  lead="A website and a brand system for a family-run Chinese comfort food restaurant in Woburn, Massachusetts."
+  chips={['Website live', 'English and Simplified Chinese', 'Updated December 6, 2026']}
   actions={
     <>
-      <Cta kind="primary" href="?path=/docs/start-here-directory--docs">Find a file</Cta>
-      <Cta kind="secondary" href="?path=/docs/start-here-status-board--docs">See what is open</Cta>
+      <Cta kind="primary" href="?path=/story/pages-menu--desktop">See the live pages</Cta>
+      <Cta kind="secondary" href="?path=/docs/start-here-directory--docs">What’s inside</Cta>
     </>
   }
   image="./library/brand-scenes/04-the-mascot-hosts-the-table.webp"
@@ -22,24 +22,69 @@ import { library, libraryCount } from '../library';
 />
 
 <Lead>
-  This is the one place where the Rollin’ Asia brand is kept. It holds the logo, the mascot, the colors and the type. It
-  holds every food photo and packaging mockup made so far, the menu boards for the TVs in the shop, and the pages and
-  parts of the website. Open it to find a file, check a rule, or see what still needs a decision.
+  Rollin’ Asia is Joy’s restaurant at 486 Main Street. This Storybook holds everything made for it: the website that is
+  live today, the rules behind its look, the mascot and the packaging, and the menus for the screens in the restaurant.
+  This page is the short version.
 </Lead>
 
-<Facts
+## The work in four lines
+
+<Points
   items={[
-    [libraryCount, 'images and icons in the brand library'],
-    [library.length, 'collections, one folder each'],
-    [11, 'dishes on the menu'],
-    [5, 'TV menu screens, in a set of two and a set of three'],
-    [3, 'website pages, live'],
+    ['Built and live.', <>Three pages in English and Simplified Chinese: <To href="?path=/story/pages-menu--desktop">the menu</To>, <To href="?path=/story/pages-catering--editorial">catering</To> and <To href="?path=/story/pages-our-story--desktop">our story</To>. The same code runs at <a href="https://rollinasiarestaurant.com" target="_blank" rel="noreferrer">rollinasiarestaurant.com</a>.</>],
+    ['One system.', <>One red, one cream, one mascot and three typefaces, used the same way on a phone, a takeout bag and a TV. See <To href="?path=/docs/foundations-color--docs">Color</To>, <To href="?path=/docs/foundations-typography--docs">Typography</To> and <To href="?path=/docs/brand-mascot--docs">the mascot</To>.</>],
+    ['Small, friendly motion.', <>Chili marks that dance, a mascot that hugs a dumpling, a scooter that rides. All of it stops for people who ask for less motion. See <To href="?path=/story/components-chili-animations--all-levels">the chili animations</To>.</>],
+    ['Explored, not final.', <>Menus for the restaurant’s screens, as <To href="?path=/docs/menus-signage-tv-menu-boards--docs">boards built in code</To>, <To href="?path=/docs/menus-signage-tall-screen-storyboards--docs">storyboards</To> and <To href="?path=/docs/menus-signage-tv-signage-prototype--docs">a moving prototype</To>. These are concepts, waiting on the restaurant’s choices.</>],
   ]}
 />
 
-## Where to go
+## Where to look
 
-<CardGrid>
+<Table
+  head={['If you have', 'Open']}
+  rows={[
+    ['1 minute', <>This page, then <a href="https://rollinasiarestaurant.com" target="_blank" rel="noreferrer">the live website</a> on your phone.</>],
+    ['5 minutes', <><To href="?path=/story/pages-menu--desktop">The menu page</To> and <To href="?path=/story/pages-menu--mobile">its phone size</To>, then <To href="?path=/story/components-chili-animations--all-levels">the chili animations</To> and <To href="?path=/docs/brand-mascot--docs">the mascot</To>.</>],
+    ['15 minutes', <>Add <To href="?path=/docs/foundations-color--docs">the foundations</To>, <To href="?path=/docs/packaging-takeout-packaging--docs">the packaging</To> and <To href="?path=/docs/menus-signage-tall-screen-storyboards--docs">the tall screen storyboards</To>, then play with <To href="?path=/docs/menus-signage-tv-signage-prototype--docs">the moving sign</To>.</>],
+    ['A specific question', <><To href="?path=/docs/start-here-directory--docs">What’s inside</To> lists every folder and file. <To href="?path=/docs/start-here-status-board--docs">The status board</To> says what is finished and what is still open.</>],
+  ]}
+/>
+
+<Facts
+  items={[
+    [3, 'website pages, live'],
+    [2, 'languages on every page'],
+    [11, 'dishes on the menu'],
+    [libraryCount, 'pictures and icons in the brand library'],
+    [library.length, 'collections, one folder each'],
+  ]}
+/>
+
+## What is real, and what is not
+
+Most of the food pictures here were made with an image generator, and some of the menu work uses placeholder prices. Each page says so. This is the whole list.
+
+<Table
+  head={['What you see', 'Is it real?']}
+  rows={[
+    ['The three website pages and their words', 'Real. The same code and text as the live site.'],
+    ['Catering dishes, portions and prices', 'Real. Copied from the restaurant’s own catering menu.'],
+    ['The family story and the family photo', 'Real. The family’s own words and picture, as published on the site.'],
+    ['The logo and the mascot drawings', 'Real brand artwork, traced into clean vector files.'],
+    ['Food and packaging pictures', 'Generated mockups. They show a direction, not the real dish or container.'],
+    ['TV menu concepts and storyboards', 'Generated sketches. Every price reads $00 on purpose.'],
+    ['Offers and hours in the moving sign', 'Samples, labeled on screen. Happy hour and the lunch deal are made up.'],
+    ['Regular menu prices and opening hours', 'Not confirmed yet, so they are not shown anywhere.'],
+  ]}
+/>
+
+## The sections
+
+<CardGrid min={300}>
+  <Card eyebrow="Website" title="Pages and parts" status="done" statusLabel="Live" href="?path=/story/pages-menu--desktop" cta="The menu page"
+    links={[['Catering', '?path=/story/pages-catering--editorial'], ['Our story', '?path=/story/pages-our-story--desktop']]}>
+    The three live pages at every screen size, and the components they are built from.
+  </Card>
   <Card eyebrow="Foundations" title="The rules" href="?path=/docs/foundations-color--docs" cta="Color"
     links={[['Typography', '?path=/docs/foundations-typography--docs'], ['Voice', '?path=/docs/foundations-voice--docs']]}>
     Color, type, shape, motion and how Rollin’ Asia sounds.
@@ -48,77 +93,36 @@ import { library, libraryCount } from '../library';
     links={[['Mascot', '?path=/docs/brand-mascot--docs'], ['Photography', '?path=/docs/brand-photography--docs']]}>
     The marks and pictures, with the files to download.
   </Card>
-  <Card eyebrow="Menus & signage" title="TV menu boards" status="draft" statusLabel="New" href="?path=/docs/menus-signage-overview--docs" cta="Menus & signage">
-    The in-store menu for two or three TVs, and the printed fold-out menu.
+  <Card eyebrow="Menus & signage" title="Menus for the screens" status="draft" href="?path=/docs/menus-signage-overview--docs" cta="Menus & signage">
+    Menu boards built in code, five livelier concepts, storyboards and a moving prototype.
   </Card>
-  <Card eyebrow="Packaging" title="Takeout containers" status="draft" statusLabel="New" href="?path=/docs/packaging-takeout-packaging--docs" cta="Packaging">
+  <Card eyebrow="Packaging" title="Takeout containers" status="draft" href="?path=/docs/packaging-takeout-packaging--docs" cta="Packaging">
     Bins, bowls, boxes, trays and bags, plus the review cards that go in the bag.
   </Card>
   <Card eyebrow="Marketing" title="Out in the world" href="?path=/docs/marketing-overview--docs" cta="Marketing">
     Link banners, Instagram posts and the Google Business Profile pictures.
   </Card>
-  <Card eyebrow="Website" title="Pages and parts" href="?path=/story/pages-menu--desktop" cta="The menu page"
-    links={[['Catering', '?path=/story/pages-catering--editorial'], ['Our story', '?path=/story/pages-our-story--desktop']]}>
-    The three live pages at every screen size, and the components they are built from.
-  </Card>
 </CardGrid>
 
-## What is new this round
+## The menu at a glance
 
-Until now the brand work lived in a dozen separate folders on one computer. This round gathers it. Every image has a web-sized copy in the `brand-library` folder, with a name, a short note and a place in these pages.
-
-<CardGrid min={300}>
-  <Card tone="paper" eyebrow="1 · Packaging" title="A packaging system" image="./library/packaging-system/01-the-meal-bin-thumb.webp" imageAlt="An empty Rollin’ Asia meal bin, closed and open" href="?path=/docs/packaging-takeout-packaging--docs" cta="See the ten mockups">
-    Ten mockups of the empty containers, from the meal bin to the carrier bag.
-  </Card>
-  <Card tone="paper" eyebrow="2 · Signage" title="Menu boards for the TVs" image="./library/tv-menu-boards/two-screens-1-noodles-and-rice-bowls-thumb.webp" imageAlt="A TV menu board showing noodles and rice bowls" href="?path=/docs/menus-signage-tv-menu-boards--docs" cta="See the boards">
-    A set for two screens and a set for three, built from the same dish list as the website.
-  </Card>
-  <Card tone="paper" eyebrow="3 · Library" title="Everything gathered" image="./library/campaign/20-good-food-good-company-thumb.webp" imageAlt="Hands reaching for a spread of takeout dishes" href="?path=/docs/start-here-directory--docs" cta="Open the directory">
-    {libraryCount} images and icons in {library.length} collections, each with a page here.
-  </Card>
-</CardGrid>
-
-## Rollin’ Asia at a glance
-
-Rollin’ Asia is Joy’s Chinese comfort food restaurant at 486 Main Street in Woburn, Massachusetts. Noodles are the heart of the menu. Dumplings, rice bowls, crispy favorites and frozen dumpling packs sit around them. The website shows the menu, the catering menu and the family story. It does not take orders.
+Noodles are the heart of the menu. Dumplings, rice bowls, crispy favorites and frozen dumpling packs sit around them. The website and the TV menu boards read the same dish list, so a change is made once.
 
 <Table
   head={['Section', 'Dishes', 'Notes']}
   rows={[
-    ['Noodles', 'Shaanxi mixed noodles · Zha jiang mian', '“Shaanxi mixed noodles” is a working name until Joy confirms it'],
+    ['Noodles', 'Shaanxi mixed noodles · Zha jiang mian', '“Shaanxi mixed noodles” is a working name'],
     ['Dumplings', 'Pork · Beef · Vegetable · Bok choy', ''],
     ['Rice bowls', 'Lu rou fan with egg', ''],
     ['Crispy favorites', 'Pork tonkatsu · Chicken katsu · Fried chicken', ''],
     ['Frozen packs', 'Frozen dumpling packs', ''],
   ]}
-  caption="From src/data/menu.ts. Prices, recipes and allergen details are not confirmed."
+  caption="From the website’s dish list. Prices, recipes and allergen details are not confirmed."
 />
 
-<Callout tone="caution" title="Most pictures here are generated">
-  Almost every food and packaging picture here was made with an image generator. They show the direction, not the real
-  thing. Dishes, portions, garnishes and container shapes are illustrative. Before a picture is used as a final menu
-  photo or sent to a printer, match it to the real dish or the real container, or replace it with a photograph.
+<Callout title="What is still open">
+  Prices, opening hours, real food photographs and a choice of TV menu are with the restaurant. The{' '}
+  <a href="?path=/docs/start-here-status-board--docs" target="_top">status board</a> lists each one.
 </Callout>
-
-<Callout tone="owner" title="What we need from Joy">
-  A few things only Joy can settle. The menu boards need prices and a choice between two screens and three. The
-  packaging needs the real container sizes from the supplier before any artwork is drawn. The food pictures need real
-  photographs when the kitchen is ready. The <a href="?path=/docs/start-here-status-board--docs" target="_top">Status board</a> lists
-  each open item and who it is waiting on.
-</Callout>
-
-## Where things stand
-
-<Table
-  head={['Area', 'Where it stands', 'Status']}
-  rows={[
-    ['Website', 'Menu, catering and our story are live at rollinasiarestaurant.com.', <StatusTag status="done">Live</StatusTag>],
-    ['Brand library', 'Every image gathered, named and given a page.', <StatusTag status="done" />],
-    ['TV menu boards', 'Two layouts built. Waiting on prices and a layout choice.', <StatusTag status="owner" />],
-    ['Packaging', 'Ten container mockups. Not print-ready artwork.', <StatusTag status="draft" />],
-    ['Food photography', 'Generated stand-ins for all eleven dishes.', <StatusTag status="owner">Needs real photos</StatusTag>],
-  ]}
-/>
 
 </Page>

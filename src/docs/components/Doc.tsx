@@ -103,7 +103,7 @@ const STATUS_LABEL: Record<Status, string> = {
   now: 'In progress',
   next: 'Next',
   open: 'Open',
-  owner: 'Needs Joy',
+  owner: 'Waiting on the restaurant',
   draft: 'Concept',
   hold: 'On hold',
 };
@@ -258,7 +258,7 @@ export function Card({
 
 /**
  *   note     context worth knowing
- *   owner    something Joy has to decide or send
+ *   owner    something the restaurant has to decide or send
  *   caution  a limit or a risk
  */
 export function Callout({
@@ -270,7 +270,7 @@ export function Callout({
   title?: string;
   children: ReactNode;
 }) {
-  const label = { note: 'Note', owner: 'For Joy', caution: 'Careful' }[tone];
+  const label = { note: 'Note', owner: 'Still open', caution: 'Careful' }[tone];
   return (
     <aside className={cx('sb-unstyled', 'ra-callout', `ra-callout--${tone}`)}>
       <div className="ra-callout-label">{title ?? label}</div>
