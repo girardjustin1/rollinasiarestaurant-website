@@ -44,6 +44,7 @@ const preview: Preview = {
             'Mascot',
             'Icons',
             'Photography',
+            'Imagery',
             'Brand exploration',
             'Asset library',
             'Dumpling mascot motion',

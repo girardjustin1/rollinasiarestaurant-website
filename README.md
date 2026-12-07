@@ -60,7 +60,7 @@ npm run dev           # the website       → http://127.0.0.1:5180
 | The brand colors and type                        | [`src/styles/global.css`](src/styles/global.css)                                                                                                        |
 | The one dish list the site and the TV boards use | [`src/data/menu.ts`](src/data/menu.ts)                                                                                                                  |
 | How each part of the website behaves             | [Website notes](docs/website-notes.md)                                                                                                                  |
-| Where each picture came from                     | [Picture sources](assets/README.md)                                                                                                                     |
+| Where each picture came from                     | [Imagery](https://rollinasia-storybook.vercel.app/?path=/docs/brand-imagery--docs) in Storybook · [picture sources](assets/README.md)                   |
 | How Storybook wears the brand                    | [`.storybook/theme.ts`](.storybook/theme.ts)                                                                                                            |
 | The Start here pages as source                   | [Overview](src/docs/start-here/Overview.mdx) · [What’s inside](src/docs/start-here/Directory.mdx) · [Status board](src/docs/start-here/StatusBoard.mdx) |
 | The moving sign, on its own                      | [`prototypes/tv-signage/index.html`](prototypes/tv-signage/index.html)                                                                                  |

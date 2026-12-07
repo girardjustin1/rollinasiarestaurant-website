@@ -1,0 +1,150 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Callout, Lead, Page, PageHeader, Table, To } from '../components/Doc';
+import { iconUrl, library, libraryCount, libraryUrl } from '../library';
+
+export const sources = {
+  'website-mockups': ['Device mockup', 'Captures of the live site, placed on an iPhone 18 Pro mockup from ls.graphics.'],
+  'brand-scenes': ['Generated', 'Made with an image generator from the brand’s own packaging and mascot.'],
+  'mascot-scenes': ['Generated', 'Mascot pictures made with an image generator.'],
+  icons: ['Brand artwork', 'The brand’s rounded icon sheet, as vector files.'],
+  'icon-directions': ['Generated', 'Three icon styles that were tried before the rounded set was chosen.'],
+  food: ['Generated', 'Mockups of each dish in its container. Not photographs of the real food.'],
+  campaign: ['Generated', 'Mockups in the style planned for real photography.'],
+  packaging: ['Generated', 'Mockups of packaging with food. Not print-ready artwork.'],
+  'packaging-system': ['Generated', 'Mockups of the empty containers as one family.'],
+  'tv-menu-boards': ['Built in code', 'Drawn in code from the website’s dish list, then saved as pictures.'],
+  'tv-in-place': ['Mixed', 'A generated room, with the real code-built screens placed in it.'],
+  'tv-menu-concepts': ['Generated', 'Sketches of a direction. Every price is a $00 placeholder.'],
+  'tall-screen-frames': ['Generated', 'Sketches of a direction. Every price is a $00 placeholder.'],
+  'tall-screen-on-wall': ['Mixed', 'A photo of the restaurant’s wall, with the generated frames placed on its screen.'],
+  'printed-menu': ['Generated', 'Concept pictures of a fold-out menu.'],
+  'review-cards': ['Generated', 'Concept pictures of print pieces. The QR codes are placeholders.'],
+  'sharing-banners': ['Generated', 'The first is the banner the live site uses when a link is shared.'],
+  instagram: ['Generated', 'Concept posts.'],
+  'google-profile': ['Generated', 'Concept pictures for the Google listing.'],
+  'website-directions': ['Generated', 'Early pictures of how the website might look.'],
+};
+
+export const order = [
+  'website-mockups',
+  'brand-scenes',
+  'mascot-scenes',
+  'icons',
+  'icon-directions',
+  'food',
+  'campaign',
+  'packaging',
+  'packaging-system',
+  'tv-menu-boards',
+  'tv-in-place',
+  'tv-menu-concepts',
+  'tall-screen-frames',
+  'tall-screen-on-wall',
+  'printed-menu',
+  'review-cards',
+  'sharing-banners',
+  'instagram',
+  'google-profile',
+  'website-directions',
+];
+
+export const kindCount = (kind) =>
+  library.filter((entry) => sources[entry.id]?.[0] === kind).reduce((total, entry) => total + entry.items.length, 0);
+
+export const Tiles = ({ entry }) => (
+  <div
+    className="sb-unstyled"
+    style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(118px, 1fr))', gap: 10, margin: '14px 0 6px' }}
+  >
+    {entry.items.map((item) => {
+      const vector = entry.id === 'icons';
+      const full = vector ? iconUrl(item.name) : libraryUrl(entry.id, item.name);
+      return (
+        <a
+          key={item.name}
+          href={full}
+          target="_blank"
+          rel="noreferrer"
+          style={{ display: 'block', color: '#772622', textDecoration: 'none', fontSize: 11.5, lineHeight: 1.3 }}
+        >
+          <img
+            src={vector ? full : libraryUrl(entry.id, item.name, 'thumb')}
+            alt=""
+            loading="lazy"
+            style={{
+              display: 'block',
+              width: '100%',
+              aspectRatio: '1 / 1',
+              objectFit: vector ? 'contain' : 'cover',
+              padding: vector ? 18 : 0,
+              boxSizing: 'border-box',
+              border: '1px solid #d9b6a0',
+              background: '#fffdf7',
+            }}
+          />
+          <span style={{ display: 'block', marginTop: 5 }}>{item.title}</span>
+        </a>
+      );
+    })}
+  </div>
+);
+
+<Meta title="Brand/Imagery" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Brand"
+  title={<>Every picture, <em>and where it came from.</em></>}
+  lead="One list of all the pictures in this Storybook, sorted by how each was made."
+  chips={[`${libraryCount} pictures and icons`, `${library.length} collections`]}
+/>
+
+<Lead>
+  Some pictures here are the brand’s own artwork, some are captures of the live website, and many were made with an
+  image generator as mockups. This page says which is which, so nothing generated is mistaken for a photograph.
+</Lead>
+
+## By kind
+
+<Table
+  head={['Kind', 'What it means', 'Pictures']}
+  rows={[
+    ['Brand artwork', 'The brand’s logo, mascot drawings and icons, as vector files.', `${kindCount('Brand artwork')} icons here, plus 4 logos and 11 mascot drawings`],
+    ['The family’s own', 'The family photo and the kitchen film on the Our story page.', '1 photo and 1 short film, on the live site'],
+    ['Built in code', 'Screens drawn by the same code and dish list as the website.', String(kindCount('Built in code'))],
+    ['Device mockup', 'Captures of the live site placed on a phone.', String(kindCount('Device mockup'))],
+    ['Generated', 'Made with an image generator (Higgsfield). Mockups and sketches, not photographs.', String(kindCount('Generated'))],
+    ['Mixed', 'A real photo or real screens combined with generated pictures.', String(kindCount('Mixed'))],
+  ]}
+  caption="The logos and mascot drawings are on the Logo and Mascot pages. The food pictures on the live website are the same generated mockups listed under Menu food photography."
+/>
+
+<Callout tone="caution" title="No photograph of real food yet">
+  Every dish picture is a generated mockup. Real photographs replace them when the restaurant is ready. Until then, no
+  picture here should be read as the actual dish, portion or container.
+</Callout>
+
+## Every collection
+
+Select a picture to open it at full size. Related pages:{' '}
+<To href="?path=/docs/brand-logo--docs">Logo</To>, <To href="?path=/docs/brand-mascot--docs">Mascot</To>,{' '}
+<To href="?path=/docs/brand-photography--docs">Photography</To> and{' '}
+<To href="?path=/docs/start-here-what-s-inside--docs">What’s inside</To>.
+
+{order
+  .map((id) => library.find((entry) => entry.id === id))
+  .filter(Boolean)
+  .map((entry) => (
+    <section key={entry.id}>
+      <h3>
+        {entry.title} · {entry.items.length}
+      </h3>
+      <p>
+        <strong>{sources[entry.id][0]}.</strong> {sources[entry.id][1]}
+      </p>
+      <Tiles entry={entry} />
+    </section>
+  ))}
+
+</Page>
