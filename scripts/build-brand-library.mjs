@@ -206,6 +206,19 @@ const collections = [
       })),
   },
   {
+    id: 'website-mockups',
+    title: 'The website on a phone',
+    made: '2026-12-01',
+    items: async () =>
+      (await gallery('website-mockups')).map((item) => ({
+        name: `${pad(item.index)}-${slug(item.title)}`,
+        title: item.title,
+        note: item.description,
+        group: item.category,
+        source: `website-mockups/${item.file}`,
+      })),
+  },
+  {
     id: 'brand-scenes',
     title: 'Brand scenes',
     made: '2026-12-01',
