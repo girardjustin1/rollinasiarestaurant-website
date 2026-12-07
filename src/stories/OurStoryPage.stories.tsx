@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { OurStoryPage } from '../pages/OurStoryPage';
 const meta = {
-  title: 'Pages/Our story',
+  title: 'Website/Our story',
   component: OurStoryPage,
   args: { motion: 'auto' },
   argTypes: { motion: { control: 'radio', options: ['auto', 'off'] } },

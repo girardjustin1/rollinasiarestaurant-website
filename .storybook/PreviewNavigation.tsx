@@ -2,17 +2,17 @@ import type { Decorator } from '@storybook/react-vite';
 import { useEffect, type PropsWithChildren } from 'react';
 
 const pageStories: Record<string, string> = {
-  '/': 'pages-menu--desktop',
-  '/home': 'pages-menu--desktop',
-  '/menu': 'pages-menu--desktop',
-  '/catering': 'pages-catering--editorial',
-  '/our-story': 'pages-our-story--desktop',
+  '/': 'website-menu--desktop',
+  '/home': 'website-menu--desktop',
+  '/menu': 'website-menu--desktop',
+  '/catering': 'website-catering--editorial',
+  '/our-story': 'website-our-story--desktop',
 };
 
 function PreviewNavigation({ storyId, children }: PropsWithChildren<{ storyId: string }>) {
   useEffect(() => {
     const section = new URLSearchParams(window.parent.location.search).get('section');
-    if (section && storyId.startsWith('pages-menu--')) {
+    if (section && storyId.startsWith('website-menu--')) {
       document.getElementById(section)?.scrollIntoView({ block: 'start' });
     }
   }, [storyId]);
