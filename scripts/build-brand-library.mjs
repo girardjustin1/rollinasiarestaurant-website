@@ -67,7 +67,7 @@ const collections = [
   },
   {
     id: 'packaging',
-    title: 'Takeaway packaging',
+    title: 'Takeout packaging',
     made: '2026-10-15',
     items: async () =>
       (await gallery('takeout-packaging')).map((item) => ({
@@ -320,7 +320,7 @@ const collections = [
         [
           '01-thanks-for-rolling',
           'Thanks for rolling with us.',
-          '80 mm receipt footer, one colour.',
+          '80 mm receipt footer, one color.',
           'Receipt',
         ],
         [

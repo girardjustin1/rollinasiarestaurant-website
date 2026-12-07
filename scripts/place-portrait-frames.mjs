@@ -50,7 +50,7 @@ function perspective(from, to) {
 }
 
 async function place(wall, wallInfo, file) {
-  // Photo pixel → artwork pixel, so every screen pixel looks up its colour in the artwork.
+  // Photo pixel → artwork pixel, so every screen pixel looks up its color in the artwork.
   const art = await sharp(path.join(studio, 'frames', file))
     .resize(1080, 1920, { fit: 'cover' })
     .removeAlpha()

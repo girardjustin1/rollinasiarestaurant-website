@@ -132,7 +132,7 @@
   },
   {
     "id": "packaging",
-    "title": "Takeaway packaging",
+    "title": "Takeout packaging",
     "made": "2026-10-15",
     "items": [
       {
@@ -168,7 +168,7 @@
       {
         "name": "04-the-homestyle-rice-box",
         "title": "The homestyle rice box",
-        "note": "Lu rou fan with egg in a practical takeaway tray, wrapped in Rollin’ Asia’s paper sleeve.",
+        "note": "Lu rou fan with egg in a practical takeout tray, wrapped in Rollin’ Asia’s paper sleeve.",
         "detail": "Rectangular meal bin · fitted lid · printed sleeve",
         "group": "Rice & crispy",
         "jobId": "b48d0aa6-1b1d-45b3-8f0d-81d8f27ca34c",
@@ -179,7 +179,7 @@
         "name": "05-the-crispy-lunch-tray",
         "title": "The crispy lunch tray",
         "note": "Pork tonkatsu in a rectangular foil tray with a printed paper lid and bold noodle-line band.",
-        "detail": "Foil takeaway tray · paper lid · red belly band",
+        "detail": "Foil takeout tray · paper lid · red belly band",
         "group": "Rice & crispy",
         "jobId": "449f1117-7789-46b4-b5bd-bbfdacbc1743",
         "width": 2000,
@@ -188,7 +188,7 @@
       {
         "name": "06-crunch-meets-slurp",
         "title": "Crunch meets slurp",
-        "note": "A fried-chicken carton paired with the signature noodle bowl as a coordinated takeaway set.",
+        "note": "A fried-chicken carton paired with the signature noodle bowl as a coordinated takeout set.",
         "detail": "Vented chicken bin · noodle bowl · matching sleeves",
         "group": "Rice & crispy",
         "jobId": "1f8ae476-ef6f-4dd0-9798-2816c56dd14a",
@@ -209,7 +209,7 @@
         "name": "08-the-whole-table-to-go",
         "title": "The whole table, to go",
         "note": "The full brand family: noodles lead a spread of dumplings, rice, and fried chicken with a branded carrier bag.",
-        "detail": "Complete takeaway family · paper carrier · container system",
+        "detail": "Complete takeout family · paper carrier · container system",
         "group": "Frozen & sets",
         "jobId": "13a144c4-ed8c-4121-9863-1698f62c464a",
         "width": 2000,
@@ -388,7 +388,7 @@
       {
         "name": "07-pork-tonkatsu",
         "title": "Pork tonkatsu",
-        "note": "A sliced pork cutlet in a takeaway meal tray, with rice and cabbage as illustrative sides.",
+        "note": "A sliced pork cutlet in a takeout meal tray, with rice and cabbage as illustrative sides.",
         "detail": "Rectangular meal tray · paper lid · sauce pot",
         "group": "Rice & crispy",
         "concept": false,
@@ -399,7 +399,7 @@
       {
         "name": "08-chicken-katsu",
         "title": "Chicken katsu",
-        "note": "Chicken katsu, confirmed from the abbreviated “chicken” entry, shown in a branded takeaway meal bin.",
+        "note": "Chicken katsu, confirmed from the abbreviated “chicken” entry, shown in a branded takeout meal bin.",
         "detail": "Rectangular meal bin · branded sleeve",
         "group": "Rice & crispy",
         "concept": false,
@@ -410,7 +410,7 @@
       {
         "name": "09-lu-rou-fan-with-egg",
         "title": "Lu rou fan with egg",
-        "note": "Braised pork over rice with egg in the coordinated takeaway meal bin.",
+        "note": "Braised pork over rice with egg in the coordinated takeout meal bin.",
         "detail": "Rice bin · fitted lid · red sleeve",
         "group": "Rice & crispy",
         "concept": false,
@@ -432,7 +432,7 @@
       {
         "name": "11-fried-chicken",
         "title": "Fried chicken",
-        "note": "Golden fried chicken in a vented red takeaway carton with the mascot seal.",
+        "note": "Golden fried chicken in a vented red takeout carton with the mascot seal.",
         "detail": "Vented red carton · greaseproof liner",
         "group": "Rice & crispy",
         "concept": false,
@@ -595,7 +595,7 @@
       {
         "name": "10-one-perfect-dumpling",
         "title": "One perfect dumpling",
-        "note": "A single pork dumpling lifted from the familiar takeaway box.",
+        "note": "A single pork dumpling lifted from the familiar takeout box.",
         "detail": "Pork dumplings · chopstick pickup",
         "group": "Hands & lifts",
         "jobId": "d802601e-1cd4-47e9-b79f-21d47e594d22",
@@ -625,7 +625,7 @@
       {
         "name": "13-green-filling-golden-edge",
         "title": "Green filling, golden edge",
-        "note": "A close crop of a bok choy dumpling, held above its takeaway box.",
+        "note": "A close crop of a bok choy dumpling, held above its takeout box.",
         "detail": "Bok choy dumplings · filling close-up",
         "group": "Detail crops",
         "jobId": "5707176a-b964-4a40-8cb8-5b687a63e010",
@@ -645,7 +645,7 @@
       {
         "name": "15-open-for-lunch",
         "title": "Open for lunch",
-        "note": "One hand opens a chicken-katsu takeaway bin on the countertop.",
+        "note": "One hand opens a chicken-katsu takeout bin on the countertop.",
         "detail": "Chicken katsu · lid opening on counter",
         "group": "Counter moments",
         "jobId": "3f51f8d2-697d-42cf-b5da-e75bfc6873d4",
@@ -695,7 +695,7 @@
       {
         "name": "20-good-food-good-company",
         "title": "Good food, good company",
-        "note": "A wide takeaway-table spread with four hands reaching naturally for the food.",
+        "note": "A wide takeout-table spread with four hands reaching naturally for the food.",
         "detail": "Noodles, dumplings, rice & chicken · compact spread",
         "group": "Tabletop & sharing",
         "jobId": "e044c7ea-4dbc-4217-817f-0e0c457b5ef7",
@@ -857,7 +857,7 @@
       {
         "name": "03-the-brand-kitchen-flat-lay",
         "title": "The brand kitchen flat lay",
-        "note": "The bag, stickers, colour swatches, a mascot stamp, a brush stroke, a bowl of noodles and a dumpling box, laid out from above.",
+        "note": "The bag, stickers, color swatches, a mascot stamp, a brush stroke, a bowl of noodles and a dumpling box, laid out from above.",
         "group": "Brand scenes",
         "jobId": "b9c9e309-2032-466a-bc1b-7e313645977b",
         "width": 2000,
@@ -880,8 +880,8 @@
     "made": "2026-12-01",
     "items": [
       {
-        "name": "01-colour-block-party",
-        "title": "Colour-block party",
+        "name": "01-color-block-party",
+        "title": "Color-block party",
         "note": "Bold bands of red, yellow and cream, one food group per band, big tubs of food and a round price badge on every dish. The mascot slurps, hugs a dumpling and gives a thumbs-up.",
         "group": "Two screens",
         "jobId": "3b9e69fe-d7c0-4292-8303-44447781cf3f",
@@ -933,36 +933,36 @@
     "items": [
       {
         "name": "c1-f1",
-        "title": "Colour-block party · Frame 1, hello",
-        "note": "Colour-block party on the tall screen: frame 1 of 4.",
-        "group": "Colour-block party",
+        "title": "Color-block party · Frame 1, hello",
+        "note": "Color-block party on the tall screen: frame 1 of 4.",
+        "group": "Color-block party",
         "jobId": "fc2e2a87-0dad-45d3-9e6d-b6f7e555f144",
         "width": 900,
         "height": 1413
       },
       {
         "name": "c1-f2",
-        "title": "Colour-block party · Frame 2, noodles and rice bowls",
-        "note": "Colour-block party on the tall screen: frame 2 of 4.",
-        "group": "Colour-block party",
+        "title": "Color-block party · Frame 2, noodles and rice bowls",
+        "note": "Color-block party on the tall screen: frame 2 of 4.",
+        "group": "Color-block party",
         "jobId": "1d3f470a-1868-48b0-865c-d2a6735ea3c6",
         "width": 900,
         "height": 1413
       },
       {
         "name": "c1-f3",
-        "title": "Colour-block party · Frame 3, dumplings",
-        "note": "Colour-block party on the tall screen: frame 3 of 4.",
-        "group": "Colour-block party",
+        "title": "Color-block party · Frame 3, dumplings",
+        "note": "Color-block party on the tall screen: frame 3 of 4.",
+        "group": "Color-block party",
         "jobId": "f0a60940-95b0-4848-95e3-c75e53e71d5e",
         "width": 900,
         "height": 1413
       },
       {
         "name": "c1-f4",
-        "title": "Colour-block party · Frame 4, crispy favorites and frozen packs",
-        "note": "Colour-block party on the tall screen: frame 4 of 4.",
-        "group": "Colour-block party",
+        "title": "Color-block party · Frame 4, crispy favorites and frozen packs",
+        "note": "Color-block party on the tall screen: frame 4 of 4.",
+        "group": "Color-block party",
         "jobId": "346bfc55-b3c5-407e-8e8c-ed81824f28a1",
         "width": 900,
         "height": 1413
@@ -1120,36 +1120,36 @@
     "items": [
       {
         "name": "c1-f1",
-        "title": "Colour-block party · Frame 1, hello",
-        "note": "Colour-block party on the tall screen: frame 1 of 4.",
-        "group": "Colour-block party",
+        "title": "Color-block party · Frame 1, hello",
+        "note": "Color-block party on the tall screen: frame 1 of 4.",
+        "group": "Color-block party",
         "jobId": "fc2e2a87-0dad-45d3-9e6d-b6f7e555f144",
         "width": 1131,
         "height": 2000
       },
       {
         "name": "c1-f2",
-        "title": "Colour-block party · Frame 2, noodles and rice bowls",
-        "note": "Colour-block party on the tall screen: frame 2 of 4.",
-        "group": "Colour-block party",
+        "title": "Color-block party · Frame 2, noodles and rice bowls",
+        "note": "Color-block party on the tall screen: frame 2 of 4.",
+        "group": "Color-block party",
         "jobId": "1d3f470a-1868-48b0-865c-d2a6735ea3c6",
         "width": 1131,
         "height": 2000
       },
       {
         "name": "c1-f3",
-        "title": "Colour-block party · Frame 3, dumplings",
-        "note": "Colour-block party on the tall screen: frame 3 of 4.",
-        "group": "Colour-block party",
+        "title": "Color-block party · Frame 3, dumplings",
+        "note": "Color-block party on the tall screen: frame 3 of 4.",
+        "group": "Color-block party",
         "jobId": "f0a60940-95b0-4848-95e3-c75e53e71d5e",
         "width": 1131,
         "height": 2000
       },
       {
         "name": "c1-f4",
-        "title": "Colour-block party · Frame 4, crispy favorites and frozen packs",
-        "note": "Colour-block party on the tall screen: frame 4 of 4.",
-        "group": "Colour-block party",
+        "title": "Color-block party · Frame 4, crispy favorites and frozen packs",
+        "note": "Color-block party on the tall screen: frame 4 of 4.",
+        "group": "Color-block party",
         "jobId": "346bfc55-b3c5-407e-8e8c-ed81824f28a1",
         "width": 1131,
         "height": 2000
@@ -1363,7 +1363,7 @@
       {
         "name": "01-thanks-for-rolling",
         "title": "Thanks for rolling with us.",
-        "note": "80 mm receipt footer, one colour.",
+        "note": "80 mm receipt footer, one color.",
         "group": "Receipt",
         "width": 2000,
         "height": 1493

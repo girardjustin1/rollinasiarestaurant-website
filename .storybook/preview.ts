@@ -25,10 +25,10 @@ const preview: Preview = {
       storySort: {
         // Nine folders, top to bottom:
         //   Start here        what this is, where everything lives, where the work stands
-        //   Foundations       colour, type, shape and motion, voice
+        //   Foundations       color, type, shape and motion, voice
         //   Brand             logo, mascot, icons, photography, how the look was found
         //   Menus & signage   TV menu boards, livelier concepts, the moving prototype, the printed menu
-        //   Packaging         takeaway containers and the review cards that go in the bag
+        //   Packaging         takeout containers and the review cards that go in the bag
         //   Marketing         link banners, Instagram, Google Business Profile
         //   Components        the website's building blocks
         //   Pages             the three website pages at every size
@@ -37,7 +37,7 @@ const preview: Preview = {
           'Start here',
           ['Overview', 'Directory', 'Status board'],
           'Foundations',
-          ['Colour', 'Typography', 'Shape & motion', 'Voice'],
+          ['Color', 'Typography', 'Shape & motion', 'Voice'],
           'Brand',
           [
             'Logo',
@@ -60,7 +60,7 @@ const preview: Preview = {
             'Printed menu',
           ],
           'Packaging',
-          ['Takeaway packaging', 'Review cards'],
+          ['Takeout packaging', 'Review cards'],
           'Marketing',
           ['Overview', 'Link banners', 'Instagram', 'Google Business Profile'],
           'Components',

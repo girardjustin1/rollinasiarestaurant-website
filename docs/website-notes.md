@@ -8,7 +8,7 @@ How each part of the [live website](https://rollinasiarestaurant.com) behaves, a
 
 ## Header and navigation
 
-- **Links:** The Menu (home), Catering, Our Story and Follow Us. On desktop the links sit either side of the centred logo.
+- **Links:** The Menu (home), Catering, Our Story and Follow Us. On desktop the links sit either side of the centered logo.
 - **Follow Us** opens the [Instagram profile](https://www.instagram.com/rolling_asia_woburn/) in a new tab. It is in the header, the mobile menu and the footer.
 - **Announcement row:** fades between brand lines, playful food lines and the hours message. It changes every 6.5 seconds with a 240 ms fade.
   - It stays still for visitors who ask for reduced motion.
@@ -36,10 +36,10 @@ How each part of the [live website](https://rollinasiarestaurant.com) behaves, a
 ## Menu page
 
 - **Dishes:** the 11 dishes on the restaurant’s menu, in [`src/data/menu.ts`](../src/data/menu.ts). “Shaanxi mixed noodles” is a working name, and the descriptions are draft copy.
-- **Noodle ideas:** five extra noodle concepts live in `noodleConcepts`. They show only in the Storybook story labelled **With Noodle Concepts**, never on the live menu.
+- **Noodle ideas:** five extra noodle concepts live in `noodleConcepts`. They show only in the Storybook story labeled **With Noodle Concepts**, never on the live menu.
 - **Heat marks:** one pepper wiggles, two tango, three do a conga, and extra hot adds a flame.
   - Hover or keyboard focus plays the gesture once. A click or tap replays it.
-  - Each mark on the live menu is labelled **Heat idea**. The levels are suggestions, not confirmed recipes.
+  - Each mark on the live menu is labeled **Heat idea**. The levels are suggestions, not confirmed recipes.
   - Change the motion in [`heat-motion.css`](../src/styles/heat-motion.css) and the messages in [`src/data/heat.ts`](../src/data/heat.ts).
 - **Dumpling mascot:** a short happy-hug animation in the menu sidebar. Code: [`DumplingMascot.tsx`](../src/components/DumplingMascot.tsx).
 - **Delivery badge:** a round cream seal with “Good Food. Good Mood.” and the scooter rider, on the delivery photo. Code: [`DeliveryBadge.tsx`](../src/components/DeliveryBadge.tsx).
@@ -52,13 +52,13 @@ How each part of the [live website](https://rollinasiarestaurant.com) behaves, a
   - Dishes: [`src/data/catering.ts`](../src/data/catering.ts).
   - Layout: [`CateringMenu.tsx`](../src/components/CateringMenu.tsx) and [`catering-menu.css`](../src/styles/catering-menu.css).
 - **Notice:** catering needs at least three days’ notice.
-- **Enquiries** go by email or phone. There is no form, booking system or checkout.
+- **Inquiries** go by email or phone. There is no form, booking system or checkout.
 - **Not stated:** how many guests a tray feeds, and noodle tray prices. Nothing is guessed.
 - **Photos:** four generated tray pictures in the brand’s cream and red.
 
 ## Our story page
 
-- **Opening:** an oversized headline over a centred video, then the story of the food and the people behind it.
+- **Opening:** an oversized headline over a centered video, then the story of the food and the people behind it.
 - **Video:** an 18-second silent loop, about 2 MB, cut from the family’s own film. It plays muted with a pause button.
   - Visitors who ask for reduced motion get a still picture, and the video loads only if they press Play.
   - Code: [`StoryVideoHero.tsx`](../src/components/StoryVideoHero.tsx). Details of the cut: [`assets/about-video.json`](../assets/about-video.json).
@@ -99,7 +99,7 @@ This is a **display-only website**. DoorDash and Uber Eats will handle ordering 
 - **Five widths per photo:** `-tiny` (240 px), `-thumb` (400 px), `-small` (640 px), `-medium` (960 px) and the 1600 px original. Phones download a file close to the size they show.
   - After adding a photo, run `npm run assets:sizes`. A test fails if a width is missing.
 - **New picture, new name.** Browsers keep pictures for 30 days ([`vercel.json`](../vercel.json)). To replace one, save it under a new name, such as `food-01-v2`, and point the page at the new name.
-- **Mascot drawings** are real SVGs in [`public/illustrations/`](../public/illustrations), in one colour, `#C63B16`, with transparent backgrounds. Place one by name with [`BrandIllustration.tsx`](../src/components/BrandIllustration.tsx).
+- **Mascot drawings** are real SVGs in [`public/illustrations/`](../public/illustrations), in one color, `#C63B16`, with transparent backgrounds. Place one by name with [`BrandIllustration.tsx`](../src/components/BrandIllustration.tsx).
 - **Food pictures are generated mockups**, not photos of the real dishes.
 - Where each picture came from: [assets/README.md](../assets/README.md).
 
@@ -126,4 +126,4 @@ Prices, exact ingredients, allergens, opening hours and the delivery links still
 
 - The site shows “To be confirmed” for hours.
 - No regular-menu prices are shown.
-- The sample-hours story in Storybook is labelled as a sample and is not on the live site.
+- The sample-hours story in Storybook is labeled as a sample and is not on the live site.

@@ -108,7 +108,7 @@ const STATUS_LABEL: Record<Status, string> = {
   hold: 'On hold',
 };
 
-/** Where something stands. Always a word, never colour alone. */
+/** Where something stands. Always a word, never color alone. */
 export const StatusTag = ({ status, children }: { status: Status; children?: ReactNode }) => (
   <span className={cx('sb-unstyled', 'ra-status', `ra-status--${status}`)}>
     {children ?? STATUS_LABEL[status]}
@@ -420,7 +420,7 @@ export function DoDont({
 
 /* ---------------------------------------------------------- Style samples --- */
 
-/** A colour: the swatch, its name, its one job, and how it reads on cream. */
+/** A color: the swatch, its name, its one job, and how it reads on cream. */
 export const Swatch = ({
   name,
   hex,
@@ -599,7 +599,7 @@ function GalleryTile({
   );
 }
 
-/** The rounded icon set, grouped, on a surface that shows their single colour. */
+/** The rounded icon set, grouped, on a surface that shows their single color. */
 export function IconSet({ groups }: { groups?: string[] }) {
   const icons = collection('icons').items.filter(
     (item) => !groups || (item.group && groups.includes(item.group)),

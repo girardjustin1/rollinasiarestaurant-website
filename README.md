@@ -53,20 +53,20 @@ npm run dev           # 3. the website       → http://127.0.0.1:5180
 
 ## The brand
 
-| What                   | Where                                                               | Quick context                                   |
-| ---------------------- | ------------------------------------------------------------------- | ----------------------------------------------- |
-| Logos                  | [`public/brand/`](public/brand)                                     | English, cream, Chinese and the favicon, as SVG |
-| Mascot, 11 drawings    | [`public/illustrations/`](public/illustrations)                     | One colour, transparent, SVG                    |
-| Icons, 36              | [`brand-library/icons/`](brand-library/icons)                       | Rounded line icons, SVG                         |
-| Colour                 | [Colour page](src/docs/foundations/Colour.mdx)                      | Red, cream, oxblood, with contrast figures      |
-| Type                   | [Typography page](src/docs/foundations/Typography.mdx)              | DM Serif Display, DM Sans, Anton                |
-| Shape and motion       | [Shape and motion page](src/docs/foundations/ShapeMotion.mdx)       | Hard edges, short animations                    |
-| How the brand sounds   | [Voice page](src/docs/foundations/Voice.mdx)                        | Warm, playful, plain                            |
-| Photography            | [Photography page](src/docs/brand/Photography.mdx)                  | Food, campaign and brand scenes                 |
-| Packaging              | [Takeaway packaging page](src/docs/packaging/TakeawayPackaging.mdx) | Bowls, boxes, trays, bags                       |
-| How the look was found | [Brand exploration page](src/docs/brand/BrandExploration.mdx)       | Each round of exploration, in order             |
+| What                   | Where                                                             | Quick context                                   |
+| ---------------------- | ----------------------------------------------------------------- | ----------------------------------------------- |
+| Logos                  | [`public/brand/`](public/brand)                                   | English, cream, Chinese and the favicon, as SVG |
+| Mascot, 11 drawings    | [`public/illustrations/`](public/illustrations)                   | One color, transparent, SVG                     |
+| Icons, 36              | [`brand-library/icons/`](brand-library/icons)                     | Rounded line icons, SVG                         |
+| Color                  | [Color page](src/docs/foundations/Color.mdx)                      | Red, cream, oxblood, with contrast figures      |
+| Type                   | [Typography page](src/docs/foundations/Typography.mdx)            | DM Serif Display, DM Sans, Anton                |
+| Shape and motion       | [Shape and motion page](src/docs/foundations/ShapeMotion.mdx)     | Hard edges, short animations                    |
+| How the brand sounds   | [Voice page](src/docs/foundations/Voice.mdx)                      | Warm, playful, plain                            |
+| Photography            | [Photography page](src/docs/brand/Photography.mdx)                | Food, campaign and brand scenes                 |
+| Packaging              | [Takeout packaging page](src/docs/packaging/TakeoutPackaging.mdx) | Bowls, boxes, trays, bags                       |
+| How the look was found | [Brand exploration page](src/docs/brand/BrandExploration.mdx)     | Each round of exploration, in order             |
 
-The colours and type rules themselves are in [`src/styles/global.css`](src/styles/global.css).
+The colors and type rules themselves are in [`src/styles/global.css`](src/styles/global.css).
 
 ## Menus and signage
 
@@ -83,9 +83,9 @@ The colours and type rules themselves are in [`src/styles/global.css`](src/style
 
 A peek at the tall screen storyboards:
 
-|                                      Colour-block party                                      |                                      Comic strip                                      |                                      The noodle road                                      |                                      Sticker sheet                                      |                                      The wok star                                      |
-| :------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------: |
-| ![Colour-block party on the tall screen](brand-library/tall-screen-on-wall/c1-f2-thumb.webp) | ![Comic strip on the tall screen](brand-library/tall-screen-on-wall/c2-f2-thumb.webp) | ![The noodle road on the tall screen](brand-library/tall-screen-on-wall/c3-f2-thumb.webp) | ![Sticker sheet on the tall screen](brand-library/tall-screen-on-wall/c4-f2-thumb.webp) | ![The wok star on the tall screen](brand-library/tall-screen-on-wall/c5-f2-thumb.webp) |
+|                                      Color-block party                                      |                                      Comic strip                                      |                                      The noodle road                                      |                                      Sticker sheet                                      |                                      The wok star                                      |
+| :-----------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------: |
+| ![Color-block party on the tall screen](brand-library/tall-screen-on-wall/c1-f2-thumb.webp) | ![Comic strip on the tall screen](brand-library/tall-screen-on-wall/c2-f2-thumb.webp) | ![The noodle road on the tall screen](brand-library/tall-screen-on-wall/c3-f2-thumb.webp) | ![Sticker sheet on the tall screen](brand-library/tall-screen-on-wall/c4-f2-thumb.webp) | ![The wok star on the tall screen](brand-library/tall-screen-on-wall/c5-f2-thumb.webp) |
 
 ## The website
 
@@ -114,7 +114,7 @@ A peek at the tall screen storyboards:
 | [`icon-directions/`](brand-library/icon-directions)         | Three icon styles that were tried             |     3 |
 | [`food/`](brand-library/food)                               | Every menu dish, plus five noodle ideas       |    16 |
 | [`campaign/`](brand-library/campaign)                       | “Made for good company” photos                |    20 |
-| [`packaging/`](brand-library/packaging)                     | Takeaway packaging, with food                 |     8 |
+| [`packaging/`](brand-library/packaging)                     | Takeout packaging, with food                  |     8 |
 | [`packaging-system/`](brand-library/packaging-system)       | The empty containers, as a family             |    10 |
 | [`tv-menu-boards/`](brand-library/tv-menu-boards)           | The calm TV menu screens                      |     5 |
 | [`tv-in-place/`](brand-library/tv-in-place)                 | Those screens on a wall                       |     2 |
@@ -135,10 +135,10 @@ A peek at the tall screen storyboards:
 | Folder          | What you will find                                                                                                                                                                                                                                                                                                                         |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Start here      | [Overview](src/docs/start-here/Overview.mdx) · [Directory](src/docs/start-here/Directory.mdx) · [Status board](src/docs/start-here/StatusBoard.mdx)                                                                                                                                                                                        |
-| Foundations     | [Colour](src/docs/foundations/Colour.mdx) · [Typography](src/docs/foundations/Typography.mdx) · [Shape and motion](src/docs/foundations/ShapeMotion.mdx) · [Voice](src/docs/foundations/Voice.mdx)                                                                                                                                         |
+| Foundations     | [Color](src/docs/foundations/Color.mdx) · [Typography](src/docs/foundations/Typography.mdx) · [Shape and motion](src/docs/foundations/ShapeMotion.mdx) · [Voice](src/docs/foundations/Voice.mdx)                                                                                                                                           |
 | Brand           | [Logo](src/docs/brand/Logo.mdx) · [Mascot](src/docs/brand/Mascot.mdx) · [Icons](src/docs/brand/Icons.mdx) · [Photography](src/docs/brand/Photography.mdx) · [Brand exploration](src/docs/brand/BrandExploration.mdx)                                                                                                                       |
 | Menus & signage | [Overview](src/docs/menus/Overview.mdx) · [TV menu boards](src/docs/menus/TvMenuBoards.mdx) · [TV menu concepts](src/docs/menus/TvMenuConcepts.mdx) · [Tall screen storyboards](src/docs/menus/TallScreenStoryboards.mdx) · [TV signage prototype](src/docs/menus/TvSignagePrototype.mdx) · [Printed menu](src/docs/menus/PrintedMenu.mdx) |
-| Packaging       | [Takeaway packaging](src/docs/packaging/TakeawayPackaging.mdx) · [Review cards](src/docs/packaging/ReviewCards.mdx)                                                                                                                                                                                                                        |
+| Packaging       | [Takeout packaging](src/docs/packaging/TakeoutPackaging.mdx) · [Review cards](src/docs/packaging/ReviewCards.mdx)                                                                                                                                                                                                                          |
 | Marketing       | [Overview](src/docs/marketing/Overview.mdx) · [Link banners](src/docs/marketing/LinkBanners.mdx) · [Instagram](src/docs/marketing/Instagram.mdx) · [Google Business Profile](src/docs/marketing/GoogleBusinessProfile.mdx)                                                                                                                 |
 | Components      | The website’s building blocks, in [`src/stories/`](src/stories)                                                                                                                                                                                                                                                                            |
 | Pages           | Menu, catering and our story at desktop, tablet and phone sizes                                                                                                                                                                                                                                                                            |
